@@ -10,6 +10,9 @@ namespace ExamBooking.BusinessLogic
         // Unique user ID
         public string UserID { get; set; }
 
+        //User's login username
+        public string Username { get; set; }
+
         // Full name of user
         public string Name { get; set; }
 
@@ -22,11 +25,9 @@ namespace ExamBooking.BusinessLogic
         /// <summary>
         /// Constructor to initialize user attributes
         /// </summary>
-        public User(string userID, string name, string description)
+        public User(string userID, string username, string name, string description)
         {
-            UserID = userID;
-            Name = name;
-            Description = description;
+            // !!tODO: Initialize user properties!!
         }
 
         /// <summary>
