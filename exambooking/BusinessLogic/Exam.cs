@@ -25,12 +25,31 @@ namespace ExamBooking.BusinessLogic
         // Exam location
         public string Location { get; set; }
 
+        // List of students registered for the exam
+        public List<string> RegisteredStudents { get; set; }
+
         /// <summary>
         /// Constructor to initialize an exam event
         /// </summary>
         public Exam()
         {
-            // TODO: Initialize exam properties
+            // !!TODO: Initialize exam properties!!
+        }
+
+        /// <summary>
+        /// Registers a student for the exam
+        /// </summary>
+        public void RegisterStudent(string studentID)
+        {
+            // !!TODO: Implement student registration logic!!
+        }
+
+        /// <summary>
+        /// Removes a student from the exam
+        /// </summary>
+        public void RemoveStudent(string studentID)
+        {
+            // !!TODO: Implement student remove logic!!
         }
     }
 }
