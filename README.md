@@ -1,5 +1,10 @@
 # 2025winter_Csharp_Project
 
+## Description
+
+Our application will be a scheduling platform for exams at Dawson to be used by students and teachers.
+
+It will allow students to login using their username and password and choose their program, it will then allow them to see all the test/exams midterms they have, which teachers will be able to schedule. As for the final exam, it will take it from the pdf that the college posts online and store it in the database. Students can then see and maybe be notified about the exam and what time it will start and end.
 
 ## FAQ
 
@@ -50,3 +55,10 @@ Not that we can think of.
 
 
 ## Extra Features
+
+- Getting the final exam schedule from dawson as a pdf and storing it in our database 
+- Sending notifications/reminders to user about their exams
+- Warning users if two exams overlap in their schedule.
+    -  This will automatically check exam times for conflict when a student/teacher adds a new exam. If this conflict is raised, the system/program alerts the user and make them reschedule the exam.
+- Get possible previous exams online related to the course if they are available as a link or possibly as pdfs
+-  Implement calendar – for this, we can use API
