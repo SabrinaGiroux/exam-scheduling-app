@@ -35,7 +35,7 @@ We will write a unit test to make sure that it is working. We will also ensure t
 
 **How do you plan to test your code?**
 
-Create unit tests for every possible outcome.
+Create unit tests for every public method, as well as for any scenarios that might cause exceptions. We might use mocking for extra testing.
 
 **How do you plan to divide the work?**
 
