@@ -15,6 +15,12 @@ namespace ExamBooking.DataAccess
             return false;
         }
 
+        public bool Login(string username, string name, int age, string pronouns, string role, string password)
+        {
+            //!!ODO: Implement logic to login a user as a Student or Teacher!!
+            return false;
+        }
+
         /// <summary>
         /// Retrieves a user from the database by username
         /// </summary>
