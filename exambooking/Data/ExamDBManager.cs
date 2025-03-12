@@ -33,6 +33,6 @@ namespace ExamBooking.DataAccess
             return false;
         }
 
-        // similar logic for deleting, modifying
+        // similar logic for deleting, updating
     }
 }

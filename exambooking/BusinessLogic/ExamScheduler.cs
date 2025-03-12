@@ -34,5 +34,17 @@ namespace ExamBooking.BusinessLogic
             // !!TODO: Implement exam conflict detection logic!!
             return false;
         }
+
+        // Updates an existing exam
+        public void UpdateExam(string examID, Exam updatedExam)
+        {
+            // !!TODO:Implement logic to update an existing exam!
+        }
+
+        //Deletes an exam
+        public void DeleteExam(string examID)
+        {
+            //!!TODO: Implement logic to delete an exam!!
+        }
     }
 }
