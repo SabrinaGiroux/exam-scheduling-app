@@ -37,6 +37,11 @@ namespace ExamBooking.BusinessLogic
         }
 
         /// <summary>
+        ///Abstract method for user authentication and this must be implemented by Student and Teacher classes
+        /// </summary>
+        public abstract bool Authenticate(string password);
+
+        /// <summary>
         /// Updates user profile attributes
         /// </summary>
         public void UpdateProfile(string newName = null, string newPronouns = null, int newAge = null,

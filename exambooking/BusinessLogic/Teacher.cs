@@ -15,7 +15,7 @@ namespace ExamBooking.BusinessLogic
             // !!TODO: Initialize teacher specific properties!!
         }
 
-        public bool Authenticate(string password)
+        public override bool Authenticate(string password)
         {
             //!!TODo: Implement authentication logic!!
             return false;

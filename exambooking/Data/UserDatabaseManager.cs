@@ -7,6 +7,15 @@ namespace ExamBooking.DataAccess
     public class UserDatabaseManager
     {
         /// <summary>
+        ///Registers a new user as a Student or Teacher
+        /// </summary>
+        public bool RegisterUser(string userID, string username, string name, int age, string pronouns, string role, string password)
+        {
+            //!!ODO: Implement logic to register a user as a Student or Teacher!!
+            return false;
+        }
+
+        /// <summary>
         /// Retrieves a user from the database by username
         /// </summary>
         public User GetUserByUsername(string username)
@@ -30,6 +39,15 @@ namespace ExamBooking.DataAccess
         public bool UpdateUser(User updatedUser)
         {
             // !!TODO: Implement database update logic!!
+            return false;
+        }
+
+        /// <summary>
+        /// Delete a user account in the database
+        /// </summary>
+        public bool DeleteUser(User delUser)
+        {
+            // !!TODO: Implement database delete logic!!
             return false;
         }
     }
