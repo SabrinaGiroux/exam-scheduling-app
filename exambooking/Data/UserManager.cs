@@ -1,5 +1,8 @@
 namespace ExamBooking.DataAccess
+
 {
+    using ExamBooking.BusinessLogic;
+    
     /// Author: Sungeun Kim 
     // <summary>
     /// This class manages database operations related to user accounts

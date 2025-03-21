@@ -10,7 +10,7 @@ namespace ExamBooking.BusinessLogic
         bool Authenticate(string password);
 
         //update user profile attributes
-        void UpdateProfile(string newName = null, string newPronouns = null, int newAge = null,
+        void UpdateProfile(string newName = null, string newPronouns = null, int newAge = 0,
                            string newUsername = null, string newPassword = null, string newDescription = null);
     }
 }
