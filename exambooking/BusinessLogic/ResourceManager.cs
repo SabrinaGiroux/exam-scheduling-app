@@ -1,9 +1,11 @@
+using System.Collections.Generic;
 
 namespace ExamBooking.BusinessLogic
 {
     ///Author; SungeunKim 
+    /// 3/20/2025
     // <summary>
-    /// Manages resources such as classrooms, desk, and exam materials
+    /// Manages resources such as rooms, desk, and exam materials
     /// </summary>
     public class ResourceManager
     {
@@ -11,33 +13,98 @@ namespace ExamBooking.BusinessLogic
         private List<Resource> resources;
 
         // Constructor to initialize the resource manager
-        public ResourceManager()
+        public ResourceManager(List<Resource> resourceList)
         {
-            // TODO:initialize resource list!!
+            resources = resourceList;
         }
 
-        /// <summary>
-        /// Allocates a resource if available
-        /// </summary>
-        public bool AllocateResource(string resourceID)
+        // Returns a resource by id and returns resource object
+        public Resource GetResourceById(string id)
         {
-            // !!TODO: Implement logic to allocate a resource!!
+            return resources.Find(r => r.Id == id);
+        }
+
+        // Returns all resources
+        public List<Resource> GetAllResources() => new List<Resource>(resources);
+
+        // Checks if the resource is available.
+        //True if available, otherwise false
+        public bool IsAvailable(string id)
+        {
+            var resource = GetResourceById(id);
+            return resource != null && resource.IsAvailable && resource.Quantity > 0;
+        }
+
+        // Checks if a resource has enough quantity to be booked
+        public bool HasSufficientQuantity(string id, int requiredQuantity)
+        {
+            var resource = GetResourceById(id);
+            return resource != null && resource.Quantity >= requiredQuantity;
+        }
+
+        // Books a resource if sufficient quantity is available
+        public bool Book(string id, int quantity)
+        {
+            var resource = GetResourceById(id);
+            if (resource != null && resource.IsAvailable && resource.Quantity >= quantity)
+            {
+                resource.Quantity -= quantity;
+                if (resource.Quantity <= 0)
+                    resource.IsAvailable = false;
+                return true;
+            }
             return false;
         }
-
-        /// <summary>
-        /// Releases a previously allocated resource.
-        /// </summary>
-        public void ReleaseResource(string resourceID)
+        // Releases a specified quantity of a resource
+        public void Release(string id, int quantity)
         {
-            //!!TODO: Implement logic to release a resource!!
+            var resource = GetResourceById(id);
+            if (resource != null)
+            {
+                resource.Quantity += quantity;
+                resource.IsAvailable = true;
+            }
         }
 
-        //Checks if a specific resource is available
-        public bool IsResourceAvailable(string resourceID)
+        //to book multiple resources at once
+        public bool BookMultipleResources(List<string> resourceIds, List<int> quantities)
         {
-            //!TODO:implement logic to check resource availability
-            return false;
+            if (resourceIds.Count != quantities.Count)
+                return false;
+
+            for (int i = 0; i < resourceIds.Count; i++)
+            {
+                if (!HasSufficientQuantity(resourceIds[i], quantities[i]))
+                    return false;
+            }
+
+            for (int i = 0; i < resourceIds.Count; i++)
+            {
+                Book(resourceIds[i], quantities[i]);
+            }
+
+            return true;
+        }
+
+        // Releases multiple resources at once
+        public void ReleaseMultipleResources(List<string> resourceIds, List<int> quantities)
+        {
+            for (int i = 0; i < resourceIds.Count && i < quantities.Count; i++)
+            {
+                Release(resourceIds[i], quantities[i]);
+            }
+        }
+
+        //Gets the current quantity available for a resource
+        public int GetAvailableQuantity(string id)
+        {
+            var resource = GetResourceById(id);
+            return resource?.Quantity ?? 0;
+        }
+        //Returns a list of all unavailable resources
+        public List<Resource> GetUnavailableResources()
+        {
+            return resources.FindAll(r => !r.IsAvailable || r.Quantity <= 0);
         }
     }
 }
