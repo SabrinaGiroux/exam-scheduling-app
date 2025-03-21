@@ -33,7 +33,15 @@ namespace ExamBooking.BusinessLogic
         /// </summary>
         public User(string userID, string username, string name, int age, string pronouns, string description)
         {
-            // !!tODO: Initialize user properties!!
+            this.UserID = userID;
+            this.Username = username;
+            this.Name = name;
+            this.Age = age;
+            this.Pronouns = pronouns;
+            this.Description = description;
+
+            // GetType() gets the name of the base class, while Name gets the name of the subclass
+            this.Role = this.GetType().Name;
         }
 
         /// <summary>
@@ -44,10 +52,18 @@ namespace ExamBooking.BusinessLogic
         /// <summary>
         /// Updates user profile attributes
         /// </summary>
-        public void UpdateProfile(string newName = null, string newPronouns = null, int newAge = null,
+        public void UpdateProfile(string newName = null, string newPronouns = null, int newAge = 0,
                                   string newUsername = null, string newPassword = null, string newDescription = null)
         {
-            //!!TODO: Implement logic to update user profile attributes!!
+            // Note: validation may be added later
+            if (newName != null) { this.Name = newName; }
+            if (newPronouns != null) { this.Pronouns = newPronouns; }
+            if (newAge != 0) { this.Age = newAge; }
+            if (newUsername != null) { this.Username = newUsername; }
+            if (newPassword != null) { 
+                // replace hashed password here user id is equal to this user
+            }
+            if (newDescription != null) { this.Description = newDescription; }
         }
     }
 }
