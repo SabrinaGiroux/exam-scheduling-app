@@ -1,3 +1,5 @@
+using System.Security.Cryptography;
+
 namespace ExamBooking.BusinessLogic
 {
     /// Author: Sungeun Kim 
@@ -11,8 +13,13 @@ namespace ExamBooking.BusinessLogic
         /// </summary>
         public string HashPassword(string password)
         {
-            // !!TODO: Implement password hashing!!
-            return "";
+            // Generate the salt 
+            byte[] salt = RandomNumberGenerator.GetBytes(16);
+
+            // Get a hashed password using the salt, hash algorithm sha256, and a length of 32 characters
+            byte[] hashedPassword = Rfc2898DeriveBytes.Pbkdf2(password, salt, 100, HashAlgorithmName.SHA256, 32);
+
+            return Convert.ToBase64String(hashedPassword);
         }
 
         /// <summary>
@@ -20,8 +27,7 @@ namespace ExamBooking.BusinessLogic
         /// </summary>
         public bool VerifyPassword(string password, string hashedPassword)
         {
-            // !!TODO: Implement password verification!!
-            return false;
+            
         }
     }
 }
