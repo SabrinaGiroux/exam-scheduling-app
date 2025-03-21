@@ -21,13 +21,13 @@ namespace ExamBooking.BusinessLogic
         // Returns a resource by id and returns resource object
         public Resource GetResourceById(string id)
         {
-            return resources.Find(r => r.Id == id);
+            return resources.Find(r => r.ResourceID == id);
         }
 
         // Returns all resources
         public List<Resource> GetAllResources() => new List<Resource>(resources);
 
-        // Checks if the resource is available.
+        // Checks if the resource is available
         //True if available, otherwise false
         public bool IsAvailable(string id)
         {
@@ -45,12 +45,17 @@ namespace ExamBooking.BusinessLogic
         // Books a resource if sufficient quantity is available
         public bool Book(string id, int quantity)
         {
+            if (quantity <= 0)
+            {
+
+                return false;
+            }
+
             var resource = GetResourceById(id);
             if (resource != null && resource.IsAvailable && resource.Quantity >= quantity)
             {
                 resource.Quantity -= quantity;
-                if (resource.Quantity <= 0)
-                    resource.IsAvailable = false;
+                resource.UpdateAvailability();
                 return true;
             }
             return false;
@@ -58,11 +63,16 @@ namespace ExamBooking.BusinessLogic
         // Releases a specified quantity of a resource
         public void Release(string id, int quantity)
         {
+            if (quantity <= 0)
+            {
+                return;
+            }
+
             var resource = GetResourceById(id);
             if (resource != null)
             {
                 resource.Quantity += quantity;
-                resource.IsAvailable = true;
+                resource.UpdateAvailability();
             }
         }
 

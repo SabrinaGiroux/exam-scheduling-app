@@ -1,9 +1,9 @@
-namespace ExamBooking.DataAccess
+namespace ExamBooking.BusinessLogic
 {
     /// <summary>
     /// Manages database operations related to resource storage and allocation
     /// </summary>
-    public class ResourceDatabaseManager
+    public class ResourceDBManager
     {
         // Retrieves all resources from DB
         public List<Resource> GetAllResources()

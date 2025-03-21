@@ -1,27 +1,31 @@
 using System.Collections.Generic;
 using System.IO;
 
-namespace ExamBooking.BusinessLogic
+using ExamBooking.BusinessLogic;
+using ExamBooking.Data;
+
+
+namespace ExamBooking.Data
 {
     /// author: SungeunKim
     /// 3/20/2025
     /// <summary>
     /// Implements ICSVImporter and handles reading and writing resource data to and from a csv file
     /// </summary>
-    public class ResourceCSVHandler : ICSVImporter<Resource>
+    public class ResourceCSVImporter : ICSVImporter<Resource>
     {
         private readonly string filePath;
 
         // Constructor with path to the resource csv file
         // <param>csvPath: path to the resource csv file </param>
-        public ResourceCSVHandler(string csvPath)
+        public ResourceCSVImporter(string csvPath)
         {
             filePath = csvPath;
         }
 
         // Reads all resources from the CSV file
         // <returns> A list of resources </returns>
-        public List<Resource> ReadResources()
+        public List<Resource> ReadFromCSV()
         {
             var resources = new List<Resource>();
 
@@ -57,16 +61,16 @@ namespace ExamBooking.BusinessLogic
 
         // Writes a list of resources back to the csv file
         // <param> resources: List of resources to write </param>
-        public void WriteResources(List<Resource> resources)
+        public void WriteToCSV(List<Resource> records)
         {
             var lines = new List<string>
             {
                 "id,name,type,quantity,availability,category,capacity"
             };
 
-            foreach (var r in resources)
+            foreach (var r in records)
             {
-                lines.Add($"{r.Id},{r.Name},{r.Type},{r.Quantity},{r.IsAvailable},{r.Category},{r.Capacity}");
+                lines.Add($"{r.ResourceID},{r.Name},{r.Type},{r.Quantity},{r.IsAvailable},{r.Category},{r.Capacity}");
             }
 
             File.WriteAllLines(filePath, lines);

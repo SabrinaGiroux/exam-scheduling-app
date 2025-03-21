@@ -20,7 +20,7 @@ namespace ExamBooking.BusinessLogic
         public int Quantity { get; set; }
 
         // Indicates if the resource is currently available
-        public bool IsAvailable { get; private set; }
+        public bool IsAvailable { get; set; }
 
         // Category of the resource
         public string Category { get; set; }
@@ -39,5 +39,11 @@ namespace ExamBooking.BusinessLogic
             Category = category;
             Capacity = capacity;
         }
+
+        public void UpdateAvailability()
+        {
+            IsAvailable = Quantity > 0;
+        }
+
     }
 }
