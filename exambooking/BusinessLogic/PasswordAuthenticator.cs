@@ -47,8 +47,8 @@ namespace ExamBooking.BusinessLogic
             byte[] hash = Rfc2898DeriveBytes.Pbkdf2(password, salt, iterations, HashAlgorithmName.SHA256, hashLength);
 
             // Check to ensure each byte in the array is the same
-            for (int i = saltSize; i < storedHash.Length; i++){
-                if (hash[i] != storedHash[i]) {
+            for (int i = 0; i < hashLength; i++){
+                if (hash[i] != storedHash[i + saltSize]) {
                     return false;
                 }
             }

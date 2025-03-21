@@ -1,3 +1,4 @@
+using System.ComponentModel;
 using ExamBooking.BusinessLogic;
 
 namespace ExamBooking.Tests
@@ -12,14 +13,43 @@ namespace ExamBooking.Tests
         [TestMethod]
         public void PasswordHashing_Secure()
         {
-            //!!TODO:Implement test case for password hashing!!
+            // arrange
+            PasswordAuthenticator authenticator = new PasswordAuthenticator();
+            string passwordText = "test12345";
+
+            // act
+            string hashedPassword = authenticator.HashPassword(passwordText);
+
+            // assert
+            Assert.AreNotEqual(passwordText, hashedPassword);
         }
 
         //Tests that password verification succeeds for the correct password
         [TestMethod]
         public void PasswordVerification_MatchCorrectPassword()
         {
-            //!!TODO:implement test case for password verification
+            PasswordAuthenticator authenticator = new PasswordAuthenticator();
+            string passwordText = "test12345";
+            string hashedPassword = authenticator.HashPassword(passwordText);
+
+            bool matchingPassword = authenticator.VerifyPassword(passwordText, hashedPassword);
+
+            Assert.AreEqual(true, matchingPassword);
+        }
+
+
+        //Tests that password verification does not succeed for the incorrect password
+        [TestMethod]
+        public void PasswordVerification_ReturnFalse()
+        {
+            PasswordAuthenticator authenticator = new PasswordAuthenticator();
+            string passwordText = "test12345";
+            string hashedPassword = authenticator.HashPassword(passwordText);
+            string incorrectPassword = "dogb43234";
+
+            bool matchingPassword = authenticator.VerifyPassword(incorrectPassword, hashedPassword);
+
+            Assert.AreEqual(false, matchingPassword);
         }
     }
 }
