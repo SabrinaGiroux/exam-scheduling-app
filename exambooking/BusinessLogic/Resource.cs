@@ -1,42 +1,43 @@
 namespace ExamBooking.BusinessLogic
 {
     /// author: SungeunKim
+    /// 3/20/2025
     // <summary>
-    /// This class represents a resource used in the exam system. ex) classroom, desk, etc.
+    /// This class represents a resource used in the exams ex) classroom, desk, etc.
     /// </summary>
     public class Resource
     {
-        // Unique identifier for the resource
+        // Unique id for the resource
         public string ResourceID { get; set; }
 
-        // Resource name. ex) Room 4D.1, desk1
+        // Resource name
         public string Name { get; set; }
+
+        //Type of the resource
+        public string Type { get; set; }
+
+        //Quantity of the resource
+        public int Quantity { get; set; }
 
         // Indicates if the resource is currently available
         public bool IsAvailable { get; private set; }
 
+        // Category of the resource
+        public string Category { get; set; }
+
+        // Capacity of the resourc, especially, for classroom, lab, gym
+        public int? Capacity { get; set; }
+
         //Constructor to initialize a resource
-        public Resource(string resourceID, string name, bool isAvailable = true)
+        public Resource(string id, string name, string type, int quantity, bool isAvailable, string category, int capacity)
         {
-            ResourceID = resourceID;
+            ResourceID = id;
             Name = name;
+            Type = type;
+            Quantity = quantity;
             IsAvailable = isAvailable;
-        }
-
-        ///Marks the resource as unavailable, meaning the resource is already booked
-        public void UnavailableReource()
-        {
-            // !!TODO: Implement logic to mark the resource as booked!!
-            IsAvailable = false;
-        }
-
-        /// <summary>
-        /// Marks the resource as available
-        /// </summary>
-        public void AvailableResource()
-        {
-            // T!ODO:Implement logic to mark the resource as available!
-            IsAvailable = true;
+            Category = category;
+            Capacity = capacity;
         }
     }
 }
