@@ -1,5 +1,5 @@
-
-namespace ExamBooking.DataAccess
+/**
+namespace ExamBooking.Data
 {
     /// <summary>
     /// Manages Database operations related to notifications
@@ -34,3 +34,4 @@ namespace ExamBooking.DataAccess
         }
     }
 }
+*/
