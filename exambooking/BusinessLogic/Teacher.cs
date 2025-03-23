@@ -12,7 +12,7 @@ namespace ExamBooking.BusinessLogic
         public Teacher(string userID, string username, string name, int age, string pronouns, string[] workingHours)
             : base(userID, username, name, age, pronouns, "")
         {
-            // !!TODO: Initialize teacher specific properties!!
+            this.WorkingHours = workingHours;
         }
 
         public override bool Authenticate(string password)

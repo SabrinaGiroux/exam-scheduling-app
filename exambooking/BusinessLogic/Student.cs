@@ -15,7 +15,8 @@ namespace ExamBooking.BusinessLogic
         public Student(string userID, string username, string name, int age, string pronouns, string program)
             : base(userID, username, name, age, pronouns, "")
         {
-            // !!TODO: Initialize student specific properties!!
+            this.Program = program;
+        
         }
 
         /// <summary>
