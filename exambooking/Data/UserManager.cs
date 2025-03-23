@@ -14,13 +14,17 @@ namespace ExamBooking.DataAccess
         /// </summary>
         public bool RegisterUser(string userID, string username, string name, int age, string pronouns, string role, string password)
         {
-            //!!ODO: Implement logic to register a user as a Student or Teacher!!
+            // 1. check to ensure that userID does not already exist in database
+            // 2. add to database
+            // 3. return true, or false if there is an exception thrown
             return false;
+            
         }
 
-        public bool Login(string username, string name, int age, string pronouns, string role, string password)
+        public bool Login(string username, string password)
         {
-            //!!ODO: Implement logic to login a user as a Student or Teacher!!
+            // 1. Get stored hash for the user from the database
+            // 2. Use VerifyPassword method and return its output
             return false;
         }
 

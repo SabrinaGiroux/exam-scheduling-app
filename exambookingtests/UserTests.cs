@@ -14,7 +14,15 @@ namespace ExamBooking.Tests
         [TestMethod]
         public void UpdateProfile_UpdateName()
         {
-            // !!TODO:implement logic to update the user's name and verify the change !!
+            // arrange
+            testUser = new Student("1", "", "name", 0, "", "");
+
+            // act
+            testUser.UpdateProfile("new name");
+
+            // assert
+            Assert.AreEqual("new name", testUser.Name);
+
         }
 
         /// Tests that authentication fails when the wrong password is provided
