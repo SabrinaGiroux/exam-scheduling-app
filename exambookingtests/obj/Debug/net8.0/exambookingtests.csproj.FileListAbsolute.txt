@@ -1,0 +1,6 @@
+C:\Users\User\Programming IV\2025winter_csharp_project\exambookingtests\obj\Debug\net8.0\exambookingtests.csproj.AssemblyReference.cache
+C:\Users\User\Programming IV\2025winter_csharp_project\exambookingtests\obj\Debug\net8.0\exambookingtests.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\User\Programming IV\2025winter_csharp_project\exambookingtests\obj\Debug\net8.0\exambookingtests.AssemblyInfoInputs.cache
+C:\Users\User\Programming IV\2025winter_csharp_project\exambookingtests\obj\Debug\net8.0\exambookingtests.AssemblyInfo.cs
+C:\Users\User\Programming IV\2025winter_csharp_project\exambookingtests\obj\Debug\net8.0\exambookingtests.csproj.CoreCompileInputs.cache
+C:\Users\User\Programming IV\2025winter_csharp_project\exambookingtests\obj\Debug\net8.0\exambookingtests.sourcelink.json
