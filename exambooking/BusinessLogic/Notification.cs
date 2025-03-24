@@ -34,8 +34,8 @@ namespace ExamBooking.BusinessLogic
         //Constructor initializes a new notification
         public Notification(string notificationId, string userId, string examId, string type, string message, DateTime timestamp, string status)
         {
-            NotificationId = notificationId;
-            UserId = userId;
+            NotificationID = notificationId;
+            UserID = userId;
             ExamId = examId;
             Type = type;
             Message = message;

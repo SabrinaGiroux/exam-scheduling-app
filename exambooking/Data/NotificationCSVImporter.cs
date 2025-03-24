@@ -14,6 +14,7 @@ namespace ExamBooking.Data
     {
         private readonly string filePath;
 
+        // Constructor
         public NotificationCSVImporter(string csvPath)
         {
             filePath = csvPath;
@@ -67,7 +68,7 @@ namespace ExamBooking.Data
 
             foreach (var n in notifications)
             {
-                lines.Add($"{n.NotificationId},{n.UserId},{n.ExamId},{n.Type},{n.Message},{n.Timestamp},{n.Status}");
+                lines.Add($"{n.NotificationID},{n.UserID},{n.ExamId},{n.Type},{n.Message},{n.Timestamp},{n.Status}");
             }
 
             File.WriteAllLines(filePath, lines);
