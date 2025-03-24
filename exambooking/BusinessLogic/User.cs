@@ -8,7 +8,7 @@ namespace ExamBooking.BusinessLogic
     public abstract class User : IUserOperations
     {
         // Unique user ID
-        public string UserID { get; set; }
+        public int UserID { get; set; }
 
         //User's login username
         public string Username { get; set; }
@@ -31,7 +31,7 @@ namespace ExamBooking.BusinessLogic
         /// <summary>
         /// Constructor to initialize user attributes
         /// </summary>
-        public User(string userID, string username, string name, int age, string pronouns, string description)
+        public User(int userID, string username, string name, int age, string pronouns, string description)
         {
             this.UserID = userID;
             this.Username = username;

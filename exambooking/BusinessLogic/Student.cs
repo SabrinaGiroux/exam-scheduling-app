@@ -12,7 +12,7 @@ namespace ExamBooking.BusinessLogic
         /// <summary>
         /// Constructor for creating a student
         /// </summary>
-        public Student(string userID, string username, string name, int age, string pronouns, string program)
+        public Student(int userID, string username, string name, int age, string pronouns, string program)
             : base(userID, username, name, age, pronouns, "")
         {
             this.Program = program;

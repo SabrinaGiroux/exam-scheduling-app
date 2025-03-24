@@ -9,7 +9,7 @@ namespace ExamBooking.BusinessLogic
         // Array representing teacher's available hours
         public string[] WorkingHours { get; set; }
 
-        public Teacher(string userID, string username, string name, int age, string pronouns, string[] workingHours)
+        public Teacher(int userID, string username, string name, int age, string pronouns, string[] workingHours)
             : base(userID, username, name, age, pronouns, "")
         {
             this.WorkingHours = workingHours;
