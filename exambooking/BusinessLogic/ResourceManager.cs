@@ -21,7 +21,14 @@ namespace ExamBooking.BusinessLogic
         // Returns a resource by id and returns resource object
         public Resource GetResourceById(string id)
         {
-            return resources.Find(r => r.ResourceID == id);
+            foreach (var resource in resources)
+            {
+                if (resource.ResourceID == id)
+                {
+                    return resource;
+                }
+            }
+            return null;
         }
 
         // Returns all resources
@@ -109,12 +116,22 @@ namespace ExamBooking.BusinessLogic
         public int GetAvailableQuantity(string id)
         {
             var resource = GetResourceById(id);
-            return resource?.Quantity ?? 0;
+            return (resource != null) ? resource.Quantity : 0;
         }
         //Returns a list of all unavailable resources
         public List<Resource> GetUnavailableResources()
         {
-            return resources.FindAll(r => !r.IsAvailable || r.Quantity <= 0);
+            List<Resource> unavailableList = new List<Resource>();
+            for (int i = 0; i < resources.Count; i++)
+            {
+                Resource resource = resources[i];
+                if (!resource.IsAvailable || resource.Quantity <= 0)
+                {
+                    unavailableList.Add(resource);
+                }
+            }
+            return unavailableList;
         }
+
     }
 }
