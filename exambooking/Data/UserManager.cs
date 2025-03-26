@@ -3,44 +3,90 @@ namespace ExamBooking.DataAccess
 {
     using ExamBooking.BusinessLogic;
     
-    /// Author: Sungeun Kim 
+    /// Author: Sungeun Kim and Sabrina Giroux
     // <summary>
     /// This class manages database operations related to user accounts
     /// </summary>
-    public class UserDatabaseManager
+    public static class UserDatabaseManager
     {
+
+        private static UserCSVImporter userImporter = new UserCSVImporter("Data/user.csv");
+
         /// <summary>
         ///Registers a new user as a Student or Teacher
         /// </summary>
-        public bool RegisterUser(string userID, string username, string name, int age, string pronouns, string role, string password)
+        public static bool RegisterUser(int userID, string username, string name, int age, string pronouns, string role, string password)
         {
-            // 1. check to ensure that userID does not already exist in database
-            // 2. add to database
-            // 3. return true, or false if there is an exception thrown
-            return false;
-            
+            // ** Todo!: need to add validation to return false if userid / username is not unique **
+
+
+            // Hash the user's input password
+            string hashedPassword = PasswordAuthenticator.HashPassword(password);
+
+            User newUser = null;
+
+            // Create a new user based on if they are a student or teacher
+            if (role == "Student") {
+                Console.Write("Please enter your program: ");
+                string program = Console.ReadLine();
+
+                newUser = new Student(userID, username, name, age, pronouns, program, hashedPassword);
+            }
+            else if (role == "Teacher"){
+                Console.Write("Please enter your working hours (seperated by a comma): ");
+                string[] workingHours = Console.ReadLine().Split(",");
+
+                newUser = new Teacher(userID, username, name, age, pronouns, workingHours, hashedPassword);
+            }
+             
+            userImporter.WriteToCSV([newUser]);
+
+            return true;
         }
 
-        public bool Login(string username, string password)
+        public static User? Login(string username, string password)
         {
-            // 1. Get stored hash for the user from the database
-            // 2. Use VerifyPassword method and return its output
-            return false;
+            bool validLogin = false;
+            // 1. Check if user exists
+            User? currentUser = UserDatabaseManager.GetUserByUsername(username);
+
+            // Check password using Authenticate method
+            if (currentUser != null) {
+                validLogin = currentUser.Authenticate(password);
+            }
+
+            // If password is wrong, set currentUser to null
+            if (validLogin == false) {
+                currentUser = null;
+            }
+
+            // Note: currently returns null if there is an error, should be changed
+            return currentUser;
         }
 
         /// <summary>
         /// Retrieves a user from the database by username
         /// </summary>
-        public User GetUserByUsername(string username)
+        public static User? GetUserByUsername(string username)
         {
-            // !!TODO: Implement database query to fetch user!!
-            return null;
+            List<User> users = userImporter.ReadCSVFile();
+            User? userToFind = null;
+            
+            // Check all users to find a match
+            foreach (User u in users){
+                if (u.Username == username) {
+                    userToFind = u;
+                }
+            }
+
+            return userToFind;
+
         }
 
         /// <summary>
         /// Stores a new user in the database
         /// </summary>
-        public bool CreateUser(User newUser)
+        public static bool CreateUser(User newUser)
         {
             // !!TODO: Implement database insertion logic!!
             return false;
@@ -49,7 +95,7 @@ namespace ExamBooking.DataAccess
         /// <summary>
         /// Updates a user's profile info in the database
         /// </summary>
-        public bool UpdateUser(User updatedUser)
+        public static bool UpdateUser(User updatedUser)
         {
             // !!TODO: Implement database update logic!!
             return false;
@@ -58,7 +104,7 @@ namespace ExamBooking.DataAccess
         /// <summary>
         /// Delete a user account in the database
         /// </summary>
-        public bool DeleteUser(User delUser)
+        public static bool DeleteUser(User delUser)
         {
             // !!TODO: Implement database delete logic!!
             return false;
