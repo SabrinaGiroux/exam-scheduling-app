@@ -1,5 +1,4 @@
-namespace exambooking
-{
+namespace ExamBooking.BusinessLogic{
     /// Author: Sungeun Kim
     //  <summary>
     /// Represents an exam event.
