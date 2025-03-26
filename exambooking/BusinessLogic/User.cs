@@ -1,3 +1,5 @@
+using ExamBooking.DataAccess;
+
 namespace ExamBooking.BusinessLogic
 {
     /// Author: Sungeun Kim 
@@ -28,10 +30,12 @@ namespace ExamBooking.BusinessLogic
         // Student OR Teacher
         public string Role { get; protected set; }
 
+        public string HashedPassword {get; }
+
         /// <summary>
         /// Constructor to initialize user attributes
         /// </summary>
-        public User(int userID, string username, string name, int age, string pronouns, string description)
+        public User(int userID, string username, string name, int age, string pronouns, string description, string password)
         {
             this.UserID = userID;
             this.Username = username;
@@ -39,15 +43,24 @@ namespace ExamBooking.BusinessLogic
             this.Age = age;
             this.Pronouns = pronouns;
             this.Description = description;
+            this.HashedPassword = password;
 
             // GetType() gets the name of the base class, while Name gets the name of the subclass
             this.Role = this.GetType().Name;
         }
 
         /// <summary>
-        ///Abstract method for user authentication and this must be implemented by Student and Teacher classes
+        /// Method for user authentication 
         /// </summary>
-        public abstract bool Authenticate(string password);
+        public bool Authenticate(string password){
+
+            bool isAuthenticated = false;
+
+            // Check if password is correct and set authentication status
+            isAuthenticated = PasswordAuthenticator.VerifyPassword(password, this.HashedPassword);
+
+            return isAuthenticated;
+        }
 
         /// <summary>
         /// Updates user profile attributes

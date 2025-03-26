@@ -12,20 +12,11 @@ namespace ExamBooking.BusinessLogic
         /// <summary>
         /// Constructor for creating a student
         /// </summary>
-        public Student(int userID, string username, string name, int age, string pronouns, string program)
-            : base(userID, username, name, age, pronouns, "")
+        public Student(int userID, string username, string name, int age, string pronouns, string program, string password)
+            : base(userID, username, name, age, pronouns, "", password)
         {
             this.Program = program;
         
-        }
-
-        /// <summary>
-        /// Authenticates the student with a password
-        /// </summary>
-        public override bool Authenticate(string password)
-        {
-            // !!TODO: Implement authentication logic --> password hashing!!
-            return false;
         }
     }
 }
