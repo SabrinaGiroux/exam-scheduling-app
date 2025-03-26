@@ -30,7 +30,7 @@ namespace ExamBooking.BusinessLogic
         // Student OR Teacher
         public string Role { get; protected set; }
 
-        public string HashedPassword {get; }
+        public string HashedPassword {get; private set;}
 
         /// <summary>
         /// Constructor to initialize user attributes
@@ -65,8 +65,8 @@ namespace ExamBooking.BusinessLogic
         /// <summary>
         /// Updates user profile attributes
         /// </summary>
-        public void UpdateProfile(string newName = null, string newPronouns = null, int newAge = 0,
-                                  string newUsername = null, string newPassword = null, string newDescription = null)
+        public void UpdateProfile(string? newName = null, string? newPronouns = null, int newAge = 0,
+                                  string? newUsername = null, string? newPassword = null, string? newDescription = null)
         {
             // Note: validation may be added later
             if (newName != null) { this.Name = newName; }
@@ -74,7 +74,7 @@ namespace ExamBooking.BusinessLogic
             if (newAge != 0) { this.Age = newAge; }
             if (newUsername != null) { this.Username = newUsername; }
             if (newPassword != null) { 
-                // replace hashed password here user id is equal to this user
+                this.HashedPassword = PasswordAuthenticator.HashPassword(newPassword);
             }
             if (newDescription != null) { this.Description = newDescription; }
         }
