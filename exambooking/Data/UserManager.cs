@@ -1,3 +1,6 @@
+
+using System.Runtime.CompilerServices;
+
 namespace ExamBooking.DataAccess
 
 {
@@ -19,31 +22,17 @@ namespace ExamBooking.DataAccess
         {
             // ** Todo!: need to add validation to return false if userid / username is not unique **
 
+            User? newUser = CreateUser(userID, username, name, age, pronouns, role, password);
 
-            // Hash the user's input password
-            string hashedPassword = PasswordAuthenticator.HashPassword(password);
-
-            User newUser = null;
-
-            // Create a new user based on if they are a student or teacher
-            if (role == "Student") {
-                Console.Write("Please enter your program: ");
-                string program = Console.ReadLine();
-
-                newUser = new Student(userID, username, name, age, pronouns, program, hashedPassword);
-            }
-            else if (role == "Teacher"){
-                Console.Write("Please enter your working hours (seperated by a comma): ");
-                string[] workingHours = Console.ReadLine().Split(",");
-
-                newUser = new Teacher(userID, username, name, age, pronouns, workingHours, hashedPassword);
-            }
-             
+            // Add to csv / database
             userImporter.WriteToCSV([newUser]);
 
             return true;
         }
 
+        /// <summary>
+        /// Checks username and password to existing data to login a user
+        /// </summary>
         public static User? Login(string username, string password)
         {
             bool validLogin = false;
@@ -69,10 +58,11 @@ namespace ExamBooking.DataAccess
         /// </summary>
         public static User? GetUserByUsername(string username)
         {
+            // Get a list of all users 
             List<User> users = userImporter.ReadCSVFile();
             User? userToFind = null;
             
-            // Check all users to find a match
+            // Check list to find a match by username
             foreach (User u in users){
                 if (u.Username == username) {
                     userToFind = u;
@@ -80,16 +70,41 @@ namespace ExamBooking.DataAccess
             }
 
             return userToFind;
-
         }
 
         /// <summary>
         /// Stores a new user in the database
         /// </summary>
-        public static bool CreateUser(User newUser)
+        internal static User? CreateUser(int userID, string username, string name, int age, string pronouns, string role, string password)
         {
-            // !!TODO: Implement database insertion logic!!
-            return false;
+            // Hash the user's input password
+            string hashedPassword = PasswordAuthenticator.HashPassword(password);
+
+            User? newUser = null;
+
+            // Create a new user based on if they are a student or teacher
+            if (role == "Student") {
+                Console.Write("Please enter your program: ");
+                string? program = Console.ReadLine();
+
+                if (program != null){
+                     newUser = new Student(userID, username, name, age, pronouns, program, hashedPassword);
+                }        
+            }
+            else if (role == "Teacher"){
+                Console.Write("Please enter your working hours (seperated by commas): ");
+                string? workingHoursInput = Console.ReadLine();
+
+                if (workingHoursInput == null || !workingHoursInput.Contains(",")){
+                    return null; // throw exception later
+                }
+                
+                string[] workingHours = workingHoursInput.Split(",");
+
+                newUser = new Teacher(userID, username, name, age, pronouns, workingHours, hashedPassword);
+            }
+
+            return newUser;
         }
 
         /// <summary>
