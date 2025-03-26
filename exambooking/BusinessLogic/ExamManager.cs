@@ -6,7 +6,6 @@ namespace exambooking
     /// </summary>
     public class ExamManager{
         private List<Exam> exams;
-
         public ExamManager(){
             exams = new List<Exam>();
         }
@@ -30,7 +29,7 @@ namespace exambooking
             if (matchedExam != null){
                 return matchedExam;
             }
-            return null;
+            return matchedExam;
         }
 
         public void AddExam(Exam exam){
@@ -90,9 +89,11 @@ namespace exambooking
             return builder;
         }
 
-        public List<Exam> ViewAllExams(User user, DateTime startDate, endDate){
-            
-        }
+        // public List<Exam> ViewAllExams(User user, DateTime startDate, endDate){
+        //     if (user.Role == "Student"){
+
+        //     }
+        // }
     }
         
         // /// <summary>
