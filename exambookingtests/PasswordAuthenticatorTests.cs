@@ -14,11 +14,10 @@ namespace ExamBooking.Tests
         public void PasswordHashing_Secure()
         {
             // arrange
-            PasswordAuthenticator authenticator = new PasswordAuthenticator();
             string passwordText = "test12345";
 
             // act
-            string hashedPassword = authenticator.HashPassword(passwordText);
+            string hashedPassword = PasswordAuthenticator.HashPassword(passwordText);
 
             // assert
             Assert.AreNotEqual(passwordText, hashedPassword);
@@ -28,11 +27,10 @@ namespace ExamBooking.Tests
         [TestMethod]
         public void PasswordVerification_MatchCorrectPassword()
         {
-            PasswordAuthenticator authenticator = new PasswordAuthenticator();
             string passwordText = "test12345";
-            string hashedPassword = authenticator.HashPassword(passwordText);
+            string hashedPassword = PasswordAuthenticator.HashPassword(passwordText);
 
-            bool matchingPassword = authenticator.VerifyPassword(passwordText, hashedPassword);
+            bool matchingPassword = PasswordAuthenticator.VerifyPassword(passwordText, hashedPassword);
 
             Assert.AreEqual(true, matchingPassword);
         }
@@ -42,12 +40,11 @@ namespace ExamBooking.Tests
         [TestMethod]
         public void PasswordVerification_ReturnFalse()
         {
-            PasswordAuthenticator authenticator = new PasswordAuthenticator();
             string passwordText = "test12345";
-            string hashedPassword = authenticator.HashPassword(passwordText);
+            string hashedPassword = PasswordAuthenticator.HashPassword(passwordText);
             string incorrectPassword = "dogb43234";
 
-            bool matchingPassword = authenticator.VerifyPassword(incorrectPassword, hashedPassword);
+            bool matchingPassword = PasswordAuthenticator.VerifyPassword(incorrectPassword, hashedPassword);
 
             Assert.AreEqual(false, matchingPassword);
         }

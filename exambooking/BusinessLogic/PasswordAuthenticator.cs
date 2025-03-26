@@ -6,16 +6,16 @@ namespace ExamBooking.BusinessLogic
     // <summary>
     /// Handles password authentication and encryption for the user (both Student&Teacher)
     /// </summary>
-    public class PasswordAuthenticator
+    public static class PasswordAuthenticator
     {
-        private int saltSize = 16;
-        private int hashLength = 32;
+        private static int saltSize = 16;
+        private static int hashLength = 32;
 
-        private int iterations = 100;
+        private static int iterations = 100;
         /// <summary>
         /// Hashes a plaintext password for secure storage
         /// </summary>
-        public string HashPassword(string password)
+        public static string HashPassword(string password)
         {
             // Generate the salt 
             byte[] salt = RandomNumberGenerator.GetBytes(saltSize);
@@ -35,7 +35,7 @@ namespace ExamBooking.BusinessLogic
         /// <summary>
         /// Verifies if a given password from the user matches the stored hashed password
         /// </summary>
-        public bool VerifyPassword(string password, string hashedPassword)
+        public static bool VerifyPassword(string password, string hashedPassword)
         {
             byte[] storedHash = Convert.FromBase64String(hashedPassword);
 
