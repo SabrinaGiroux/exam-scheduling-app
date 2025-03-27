@@ -32,6 +32,10 @@ namespace ExamBooking.BusinessLogic
 
         public string HashedPassword {get; private set;}
 
+        private List<User> users;
+
+        public List<Exam> ParticipatingExam { get; set; } = new List<Exam>();
+
         /// <summary>
         /// Constructor to initialize user attributes
         /// </summary>
@@ -44,6 +48,7 @@ namespace ExamBooking.BusinessLogic
             this.Pronouns = pronouns;
             this.Description = description;
             this.HashedPassword = password;
+            users = new List<User>();
 
             // GetType() gets the name of the base class, while Name gets the name of the subclass
             this.Role = this.GetType().Name;
@@ -62,6 +67,10 @@ namespace ExamBooking.BusinessLogic
             return isAuthenticated;
         }
 
+        public void AddUser(User user){
+            users.Add(user);
+        }
+
         /// <summary>
         /// Updates user profile attributes
         /// </summary>
@@ -77,6 +86,21 @@ namespace ExamBooking.BusinessLogic
                 this.HashedPassword = PasswordAuthenticator.HashPassword(newPassword);
             }
             if (newDescription != null) { this.Description = newDescription; }
+        }
+
+        public void DeleteAccount(string userName){
+            foreach(User user in users){
+                if (user.Username == userName){
+                    users.Remove(user);
+                }
+            }
+        }
+
+        public void AddExam(Exam examToAdd){
+            ParticipatingExam.Add(examToAdd);
+        }
+        public void RemoveExam(Exam examToAdd){
+            ParticipatingExam.Remove(examToAdd);
         }
     }
 }

@@ -12,5 +12,12 @@ namespace ExamBooking.BusinessLogic
         //update user profile attributes
         void UpdateProfile(string? newName = null, string? newPronouns = null, int newAge = 0,
                            string? newUsername = null, string? newPassword = null, string? newDescription = null);
+
+        void DeleteAccount(string userName);
+        
+        void AddExam(Exam examToAdd);
+
+        void RemoveExam(Exam examToRemove);
     }
+
 }
