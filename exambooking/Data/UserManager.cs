@@ -10,8 +10,10 @@ namespace ExamBooking.DataAccess
     // <summary>
     /// This class manages database operations related to user accounts
     /// </summary>
-    public static class UserDatabaseManager
+    public static class UserManager
     {
+
+        internal static List<User> users = new List<User>();
 
         private static UserCSVImporter userImporter = new UserCSVImporter("Data/user.csv");
 
@@ -24,10 +26,17 @@ namespace ExamBooking.DataAccess
 
             User? newUser = CreateUser(userID, username, name, age, pronouns, role, password);
 
-            // Add to csv / database
-            userImporter.WriteToCSV([newUser]);
+            // If user is not null, add to our users list and write to the csv/database
+            if (newUser != null) {
+                users.Add(newUser);
 
-            return true;
+                userImporter.WriteToCSV(users);
+
+                return true;
+            }
+
+            return false;
+   
         }
 
         /// <summary>
@@ -37,7 +46,7 @@ namespace ExamBooking.DataAccess
         {
             bool validLogin = false;
             // 1. Check if user exists
-            User? currentUser = UserDatabaseManager.GetUserByUsername(username);
+            User? currentUser = UserManager.GetUserByUsername(username);
 
             // Check password using Authenticate method
             if (currentUser != null) {
@@ -58,11 +67,9 @@ namespace ExamBooking.DataAccess
         /// </summary>
         public static User? GetUserByUsername(string username)
         {
-            // Get a list of all users 
-            List<User> users = userImporter.ReadCSVFile();
             User? userToFind = null;
             
-            // Check list to find a match by username
+            // Check list to find a match by username in our users list
             foreach (User u in users){
                 if (u.Username == username) {
                     userToFind = u;
@@ -73,7 +80,7 @@ namespace ExamBooking.DataAccess
         }
 
         /// <summary>
-        /// Stores a new user in the database
+        /// Creates a user and returns it
         /// </summary>
         internal static User? CreateUser(int userID, string username, string name, int age, string pronouns, string role, string password)
         {
@@ -112,8 +119,10 @@ namespace ExamBooking.DataAccess
         /// </summary>
         public static bool UpdateUser(User updatedUser)
         {
-            // !!TODO: Implement database update logic!!
-            return false;
+            // Update the csv file / database
+            userImporter.WriteToCSV(users);
+
+            return true;
         }
 
         /// <summary>
@@ -121,8 +130,16 @@ namespace ExamBooking.DataAccess
         /// </summary>
         public static bool DeleteUser(User delUser)
         {
-            // !!TODO: Implement database delete logic!!
-            return false;
+            // Delete their account from our list
+            delUser.DeleteAccount();
+
+            // Update the list of users to the csv file / database
+            userImporter.WriteToCSV(users);
+
+            return true;
         }
+
+
+
     }
 }
