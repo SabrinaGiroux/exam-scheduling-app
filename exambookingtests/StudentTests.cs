@@ -8,21 +8,23 @@ namespace ExamBooking.Tests
     [TestClass]
     public class TestStudent
     {
-        private Student testStudent;
+        private Student? testStudent;
 
 
         // Tests that a student's program can be updated successfully
         [TestMethod]
         public void UpdateProgram_UpdateSuccessfully()
         {
-            // !!TODO: Implement logic to update a student's program!!
+            // arrange
+            testStudent = new Student(43, "user", "name", 43, "pronouns", "Visual Arts", "password");
+
+            // act
+            testStudent.UpdateProgram("Computer Science");
+
+            // assert
+            Assert.AreEqual("Computer Science", testStudent.Program);
+
         }
 
-        // Tests student authentication with an incorrect password
-        [TestMethod]
-        public void Authenticate_WrongPassword_ReturnFalse()
-        {
-            // !!TODO implement authentication test case!!
-        }
     }
 }
