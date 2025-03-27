@@ -14,5 +14,14 @@ namespace ExamBooking.BusinessLogic
         {
             this.WorkingHours = workingHours;
         }
+
+        /// <summary>
+        /// Updates a teacher's working hours
+        /// </summary>
+        public void UpdateWorkingHours(string newWorkingHoursStr){
+             // Convert  working hours to an array
+            string[] newWorkingHours = newWorkingHoursStr.Split(",");
+            this.WorkingHours = newWorkingHours;
+        }
     }
 }
