@@ -24,7 +24,7 @@ namespace ExamBooking.MockApp
                 Console.WriteLine("ID: " + resource.ResourceID + ", Name: " + resource.Name + ", Quantity: " + resource.Quantity + ", Available: " + resource.IsAvailable);
             }
 
-            // Try booking a resource
+            // booking a resource
             Console.WriteLine("Try to book 2 Desks");
             bool success = resourceManager.Book("2", 2);
             Console.WriteLine(success ? "Booking successful!" : "Booking failed!");
