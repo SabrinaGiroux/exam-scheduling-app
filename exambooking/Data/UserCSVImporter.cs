@@ -29,13 +29,16 @@ public class UserCSVImporter : ICSVImporter<User>
             {
                 string[] fields = lines[i].Split(",");
 
-                User? newUser = formatUser(fields);
+                if (fields.Length > 1) {
+                    User? newUser = formatUser(fields);
 
-                // If a user was successfully created, add them to the list
-                if (newUser != null)
-                {
-                    users.Add(newUser);
+                    // If a user was successfully created, add them to the list
+                    if (newUser != null)
+                    {
+                        users.Add(newUser);
+                    }
                 }
+               
             }
         }
 
@@ -90,8 +93,7 @@ public class UserCSVImporter : ICSVImporter<User>
         else if (userRole == "Teacher")
         {
             // fields[0]: id, [1]: username, [2]: name, [3]: age, [4]: pronouns, [7]: password (no extra field used)
-            string[] workingHours = fields[6].Split(',');
-            newUser = new Teacher(Convert.ToInt32(fields[0]), fields[1], fields[2], Convert.ToInt32(fields[3]), fields[4], workingHours, fields[7]);
+            newUser = new Teacher(Convert.ToInt32(fields[0]), fields[1], fields[2], Convert.ToInt32(fields[3]), fields[4], fields[6]);
         }
         else if (userRole == "Admin")
         {
