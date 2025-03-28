@@ -10,9 +10,9 @@ namespace ExamBooking.BusinessLogic
     public static class UserManager
     {
 
-        private static UserCSVImporter userImporter = new UserCSVImporter("./../Data/user.csv");
+        private static UserCSVImporter userImporter = new UserCSVImporter("./Data/user.csv");
         
-        private static List<User> users = new List<User>();
+        internal static List<User> users = userImporter.ReadFromCSV();
 
         /// <summary>
         ///Registers a new user as a Student or Teacher or Admin
@@ -30,9 +30,9 @@ namespace ExamBooking.BusinessLogic
             //This uses switch with ternary operators to create the appropriate user type, returning null if required parameters are missing
             User? newUser = role switch
             {
-                "Student" => program != null ? new Student(userID, username, name, age, pronouns, program, PasswordAuthenticator.HashPassword(password)) : null,
-                "Teacher" => workingHours != null ? new Teacher(userID, username, name, age, pronouns, workingHours, PasswordAuthenticator.HashPassword(password)) : null,
-                "Admin" => resourceManager != null ? new Admin(userID, username, name, age, pronouns, workingHours, PasswordAuthenticator.HashPassword(password), resourceManager) : null,
+                "Student" => CreateUser(userID, username, name, age, pronouns, role, password),
+                "Teacher" => CreateUser(userID, username, name, age, pronouns, role, password),
+                "Admin" => CreateUser(userID, username, name, age, pronouns, role, password),
                 _ => null
             };
 
@@ -72,8 +72,6 @@ namespace ExamBooking.BusinessLogic
         /// </summary>
         public static User? GetUserByUsername(string username)
         {
-            // Get a list of all users 
-            List<User> users = userImporter.ReadFromCSV();
             User? userToFind = null;
 
             // Check list to find a match by username
@@ -111,17 +109,7 @@ namespace ExamBooking.BusinessLogic
             }
             else if (role == "Teacher")
             {
-                Console.Write("Please enter your working hours (seperated by commas): ");
-                string? workingHoursInput = Console.ReadLine();
-
-                if (workingHoursInput == null || !workingHoursInput.Contains(","))
-                {
-                    return null; // throw exception later
-                }
-
-                string[] workingHours = workingHoursInput.Split(",");
-
-                newUser = new Teacher(userID, username, name, age, pronouns, workingHours, hashedPassword);
+                newUser = new Teacher(userID, username, name, age, pronouns, hashedPassword);
             }
             else if (role == "Admin")
             {
@@ -130,7 +118,7 @@ namespace ExamBooking.BusinessLogic
 
                 if (workingHoursInput == null || !workingHoursInput.Contains(","))
                 {
-                    return null; // throw exception later
+                    return null; 
                 }
 
                 string[] workingHours = workingHoursInput.Split(",");

@@ -48,6 +48,15 @@ namespace ExamBooking.BusinessLogic
             _resourceManager.AddResource(resource);
         }
 
+        /// <summary>
+        /// Updates a teacher's working hours
+        /// </summary>
+        public void UpdateWorkingHours(string newWorkingHoursStr){
+             // Convert  working hours to an array
+            string[] newWorkingHours = newWorkingHoursStr.Split(",");
+            this.WorkingHours = newWorkingHours;
+        }
+
         // string representation including base class' string representation + working hours
         public override string ToString()
         {

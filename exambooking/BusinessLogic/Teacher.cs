@@ -9,25 +9,14 @@ namespace ExamBooking.BusinessLogic
         // Array representing teacher's available hours
         public string[] WorkingHours { get; set; }
 
-        public Teacher(int userID, string username, string name, int age, string pronouns, string[] workingHours, string password)
+        public Teacher(int userID, string username, string name, int age, string pronouns, string password)
             : base(userID, username, name, age, pronouns, "", password)
-        {
-            this.WorkingHours = workingHours;
-        }
+        {}
 
         // Returns a string representation of the teacher
         public override string ToString()
         {
             return base.ToString();
-        }
-
-        /// <summary>
-        /// Updates a teacher's working hours
-        /// </summary>
-        public void UpdateWorkingHours(string newWorkingHoursStr){
-             // Convert  working hours to an array
-            string[] newWorkingHours = newWorkingHoursStr.Split(",");
-            this.WorkingHours = newWorkingHours;
         }
     }
 }
