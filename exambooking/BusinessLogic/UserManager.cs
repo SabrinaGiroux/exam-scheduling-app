@@ -1,19 +1,18 @@
-
+using ExamBooking.BusinessLogic;
+using ExamBooking.Data;
 using System.Runtime.CompilerServices;
 
-namespace ExamBooking.DataAccess
-
+namespace ExamBooking.BusinessLogic
 {
-    using ExamBooking.BusinessLogic;
-    
+
     /// Author: Sungeun Kim and Sabrina Giroux
     // <summary>
-    /// This class manages database operations related to user accounts
+    /// This class manages operations related to user accounts
     /// </summary>
-    public static class UserDatabaseManager
+    public static class UserManager
     {
 
-        private static UserCSVImporter userImporter = new UserCSVImporter("Data/user.csv");
+        private static UserCSVImporter userImporter = new UserCSVImporter("./../Data/user.csv");
 
         /// <summary>
         ///Registers a new user as a Student or Teacher
@@ -40,12 +39,14 @@ namespace ExamBooking.DataAccess
             User? currentUser = UserDatabaseManager.GetUserByUsername(username);
 
             // Check password using Authenticate method
-            if (currentUser != null) {
+            if (currentUser != null)
+            {
                 validLogin = currentUser.Authenticate(password);
             }
 
             // If password is wrong, set currentUser to null
-            if (validLogin == false) {
+            if (validLogin == false)
+            {
                 currentUser = null;
             }
 
@@ -61,10 +62,12 @@ namespace ExamBooking.DataAccess
             // Get a list of all users 
             List<User> users = userImporter.ReadCSVFile();
             User? userToFind = null;
-            
+
             // Check list to find a match by username
-            foreach (User u in users){
-                if (u.Username == username) {
+            foreach (User u in users)
+            {
+                if (u.Username == username)
+                {
                     userToFind = u;
                 }
             }
@@ -83,22 +86,26 @@ namespace ExamBooking.DataAccess
             User? newUser = null;
 
             // Create a new user based on if they are a student or teacher
-            if (role == "Student") {
+            if (role == "Student")
+            {
                 Console.Write("Please enter your program: ");
                 string? program = Console.ReadLine();
 
-                if (program != null){
-                     newUser = new Student(userID, username, name, age, pronouns, program, hashedPassword);
-                }        
+                if (program != null)
+                {
+                    newUser = new Student(userID, username, name, age, pronouns, program, hashedPassword);
+                }
             }
-            else if (role == "Teacher"){
+            else if (role == "Teacher")
+            {
                 Console.Write("Please enter your working hours (seperated by commas): ");
                 string? workingHoursInput = Console.ReadLine();
 
-                if (workingHoursInput == null || !workingHoursInput.Contains(",")){
+                if (workingHoursInput == null || !workingHoursInput.Contains(","))
+                {
                     return null; // throw exception later
                 }
-                
+
                 string[] workingHours = workingHoursInput.Split(",");
 
                 newUser = new Teacher(userID, username, name, age, pronouns, workingHours, hashedPassword);

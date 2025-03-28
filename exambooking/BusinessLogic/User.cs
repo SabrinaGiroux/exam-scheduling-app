@@ -30,7 +30,7 @@ namespace ExamBooking.BusinessLogic
         // Student OR Teacher
         public string Role { get; protected set; }
 
-        public string HashedPassword {get; private set;}
+        public string HashedPassword { get; private set; }
 
         private List<User> users;
 
@@ -41,6 +41,24 @@ namespace ExamBooking.BusinessLogic
         /// </summary>
         public User(int userID, string username, string name, int age, string pronouns, string description, string password)
         {
+            // Validation for properties to throw ArgumentException, not returning error
+            if (userID < 0)
+            {
+                throw new ArgumentException("User ID cannot be negative");
+            }
+            if (string.IsNullOrWhiteSpace(username))
+            {
+                throw new ArgumentException("Username cannot be empty.");
+            }
+            if (string.IsNullOrWhiteSpace(name))
+            {
+                throw new ArgumentException("Name cannot be empty");
+            }
+            if (age < 0)
+            {
+                throw new ArgumentException("Age cannot be negative");
+            }
+
             this.UserID = userID;
             this.Username = username;
             this.Name = name;
@@ -57,7 +75,8 @@ namespace ExamBooking.BusinessLogic
         /// <summary>
         /// Method for user authentication 
         /// </summary>
-        public bool Authenticate(string password){
+        public bool Authenticate(string password)
+        {
 
             bool isAuthenticated = false;
 
@@ -67,7 +86,8 @@ namespace ExamBooking.BusinessLogic
             return isAuthenticated;
         }
 
-        public void AddUser(User user){
+        public void AddUser(User user)
+        {
             users.Add(user);
         }
 
@@ -82,24 +102,30 @@ namespace ExamBooking.BusinessLogic
             if (newPronouns != null) { this.Pronouns = newPronouns; }
             if (newAge != 0) { this.Age = newAge; }
             if (newUsername != null) { this.Username = newUsername; }
-            if (newPassword != null) { 
+            if (newPassword != null)
+            {
                 this.HashedPassword = PasswordAuthenticator.HashPassword(newPassword);
             }
             if (newDescription != null) { this.Description = newDescription; }
         }
 
-        public void DeleteAccount(string userName){
-            foreach(User user in users){
-                if (user.Username == userName){
+        public void DeleteAccount(string userName)
+        {
+            foreach (User user in users)
+            {
+                if (user.Username == userName)
+                {
                     users.Remove(user);
                 }
             }
         }
 
-        public void AddExam(Exam examToAdd){
+        public void AddExam(Exam examToAdd)
+        {
             ParticipatingExam.Add(examToAdd);
         }
-        public void RemoveExam(Exam examToAdd){
+        public void RemoveExam(Exam examToAdd)
+        {
             ParticipatingExam.Remove(examToAdd);
         }
     }
