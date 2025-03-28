@@ -73,7 +73,7 @@ namespace ExamBooking.BusinessLogic
         public static User? GetUserByUsername(string username)
         {
             // Get a list of all users 
-            List<User> users = userImporter.ReadCSVFile();
+            List<User> users = userImporter.ReadFromCSV();
             User? userToFind = null;
 
             // Check list to find a match by username

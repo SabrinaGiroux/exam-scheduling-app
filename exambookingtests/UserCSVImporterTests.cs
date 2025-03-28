@@ -19,7 +19,7 @@ namespace ExamBooking.Tests
             importer.WriteToCSV(records);
 
             // act
-            List<User> users = importer.ReadCSVFile();
+            List<User> users = importer.ReadFromCSV();
 
             // assert
             Assert.AreEqual(2, users.Count); 
@@ -36,7 +36,7 @@ namespace ExamBooking.Tests
             //act
             importer.WriteToCSV(records);
             //assert
-            List<User> users = importer.ReadCSVFile();
+            List<User> users = importer.ReadFromCSV();
             Assert.AreEqual("username3",users[0].Username);
         }
         

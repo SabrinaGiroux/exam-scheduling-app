@@ -34,8 +34,6 @@ namespace ExamBooking.BusinessLogic
         public string HashedPassword { get; private set; }
 
         //List of exams the user is participating in
-        public List<Exam> ParticipatingExam { get; set; }
-
         public List<Exam> ParticipatingExam { get; set; } = new List<Exam>();
 
         /// <summary>
@@ -61,12 +59,31 @@ namespace ExamBooking.BusinessLogic
                 throw new ArgumentException("Age cannot be negative");
             }
 
+            // Validation for properties to throw ArgumentException, not returning error
+            if (userID < 0)
+            {
+                throw new ArgumentException("User ID cannot be negative");
+            }
+            if (string.IsNullOrWhiteSpace(username))
+            {
+                throw new ArgumentException("Username cannot be empty.");
+            }
+            if (string.IsNullOrWhiteSpace(name))
+            {
+                throw new ArgumentException("Name cannot be empty");
+            }
+            if (age < 0)
+            {
+                throw new ArgumentException("Age cannot be negative");
+            }
+
             this.UserID = userID;
             this.Username = username;
             this.Name = name;
             this.Age = age;
             this.Pronouns = pronouns;
             this.Description = description;
+            // this HashedPassword is already hashed by UserManager
             // this HashedPassword is already hashed by UserManager
             this.HashedPassword = password;
             // GetType() gets the name of the base class, while Name gets the name of the subclass
@@ -87,13 +104,13 @@ namespace ExamBooking.BusinessLogic
             return isAuthenticated;
         }
 
+
         /// <summary>
         /// Updates user profile attributes
         /// </summary>
         public void UpdateProfile(string? newName = null, string? newPronouns = null, int newAge = 0,
                                   string? newUsername = null, string? newPassword = null, string? newDescription = null)
         {
-            // Note: validation may be added later
             if (newName != null && !string.IsNullOrWhiteSpace(newName)) { this.Name = newName; }
             if (newPronouns != null) { this.Pronouns = newPronouns; }
             if (newAge != 0) { this.Age = newAge; }
