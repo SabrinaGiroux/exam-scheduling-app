@@ -60,7 +60,13 @@ public class UserCSVImporter : ICSVImporter<User>
             else if (r.Role == "Teacher")
             {
                 Teacher t = (Teacher)r;
-                lines.Add($"{t.UserID}, {t.Username}, {t.Name}, {t.Age}, {t.Pronouns}, {r.Role}, {t.WorkingHours}, {t.HashedPassword}");
+                lines.Add($"{t.UserID}, {t.Username}, {t.Name}, {t.Age}, {t.Pronouns}, {r.Role}, {t.HashedPassword}");
+            }
+            else if (r.Role == "Admin")
+            {
+                Admin a = (Admin)r;
+                string workingHours = string.Join(",", a.WorkingHours);
+                lines.Add($"{a.UserID},{a.Username},{a.Name},{a.Age},{a.Pronouns},{r.Role},{workingHours},{a.HashedPassword}");
             }
         }
         File.WriteAllLines(filePath, lines);
@@ -80,14 +86,20 @@ public class UserCSVImporter : ICSVImporter<User>
 
         if (userRole == "Student")
         {
+            // fields[0]: id, [1]: username, [2]: name, [3]: age, [4]: pronouns, [6]: program, [7]: password
             newUser = new Student(Convert.ToInt32(fields[0]), fields[1], fields[2], Convert.ToInt32(fields[3]), fields[4], fields[6], fields[7]);
         }
         else if (userRole == "Teacher")
         {
+            // fields[0]: id, [1]: username, [2]: name, [3]: age, [4]: pronouns, [7]: password (no extra field used)
+            newUser = new Teacher(Convert.ToInt32(fields[0]), fields[1], fields[2], Convert.ToInt32(fields[3]), fields[4], fields[7]);
+        }
+        else if (userRole == "Admin")
+        {
             // Convert saved working hours to an array
-            string[] workingHours = fields[6].Split(",");
-
-            newUser = new Teacher(Convert.ToInt32(fields[0]), fields[1], fields[2], Convert.ToInt32(fields[3]), fields[4], workingHours, fields[7]);
+            // fields[0]: id, [1]: username, [2]: name, [3]: age, [4]: pronouns, [6]: workingHours, [7]: password
+            string[] workingHours = fields[6].Split(',');
+            newUser = new Admin(Convert.ToInt32(fields[0]), fields[1], fields[2], Convert.ToInt32(fields[3]), fields[4], workingHours, fields[7], new ResourceManager(new List<Resource>()));
         }
         return newUser;
     }
