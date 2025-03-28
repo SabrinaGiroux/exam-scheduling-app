@@ -1,6 +1,6 @@
 namespace ExamBooking.BusinessLogic
 {
-    /// Author: SungeunKim 
+    /// Author: Sabrina
     // <summary>
     /// This class represents a teacher user in the system and inherits from User class and includes working hours for scheduling
     /// </summary>
@@ -13,6 +13,12 @@ namespace ExamBooking.BusinessLogic
             : base(userID, username, name, age, pronouns, "", password)
         {
             this.WorkingHours = workingHours;
+        }
+
+        // Returns a string representation of the teacher
+        public override string ToString()
+        {
+            return base.ToString();
         }
 
         /// <summary>

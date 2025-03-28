@@ -1,10 +1,57 @@
 namespace ExamBooking.BusinessLogic
 {
-    public class Admin : User{
+    public class Admin : User
+    {
 
-        public Admin(int userID, string username, string name, int age, string pronouns, string[] workingHours, string password)
-            : base(userID, username, name, age, pronouns, "", password){
-                
+        private readonly ResourceManager _resourceManager;
+
+        //Array of working hours. for example, "08:30-11:30", "13:00-16:00", "16:00-18:00"
+        public string[] WorkingHours { get; set; }
+
+        public Admin(int userID, string username, string name, int age, string pronouns, string[] workingHours, string hashedPassword, ResourceManager resourceManager)
+                    : base(userID, username, name, age, pronouns, "", hashedPassword)
+        {
+            this.WorkingHours = workingHours;
+
+            if (resourceManager == null)
+            {
+                throw new ArgumentNullException(nameof(resourceManager));
+            }
+            _resourceManager = resourceManager;
+        }
+
+        //Checks if the admin is available during a time range
+        public bool IsAvailable(DateTime start, DateTime end)
+        {
+            //Iterate through working hours
+            foreach (var hour in WorkingHours)
+            {
+                var parts = hour.Split('-');
+
+                //Parse start and end times for each slot
+                var workStart = TimeSpan.Parse(parts[0]);
+                var workEnd = TimeSpan.Parse(parts[1]);
+
+                // Use TimeOfDay function (returns the current date and time as a formatted string --from learn.microsoft,com)
+                // to check if the given time range fits within any slot
+                if (start.TimeOfDay >= workStart && end.TimeOfDay <= workEnd)
+                {
+                    return true;
+                }
+            }
+            return false;
+        }
+
+        //Adds a resource to the system
+        public void AddResource(Resource resource)
+        {
+            _resourceManager.AddResource(resource);
+        }
+
+        // string representation including base class' string representation + working hours
+        public override string ToString()
+        {
+            return $"{base.ToString()}, Working Hours: {string.Join(", ", WorkingHours)}";
         }
     }
 }
