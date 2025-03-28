@@ -5,7 +5,7 @@ namespace ExamBooking.BusinessLogic
     // <summary>
     /// This class represents a resource used in the exams ex) classroom, desk, etc.
     /// </summary>
-    public class Resource
+    public abstract class Resource
     {
         // Unique id for the resource
         public string ResourceID { get; set; }
@@ -28,8 +28,10 @@ namespace ExamBooking.BusinessLogic
         // Capacity of the resourc, especially, for classroom, lab, gym
         public int? Capacity { get; set; }
 
+        public DateTime ExpiryDate { get; set; }
+
         //Constructor to initialize a resource
-        public Resource(string id, string name, string type, int quantity, bool isAvailable, string category, int capacity)
+        public Resource(string id, string name, string type, int quantity, bool isAvailable, string category, int capacity, DateTime expiryDate)
         {
             ResourceID = id;
             Name = name;
@@ -38,6 +40,7 @@ namespace ExamBooking.BusinessLogic
             IsAvailable = isAvailable;
             Category = category;
             Capacity = capacity;
+            ExpiryDate = expiryDate;
         }
 
         public void UpdateAvailability()

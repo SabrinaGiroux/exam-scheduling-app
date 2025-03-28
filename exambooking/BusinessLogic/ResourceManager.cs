@@ -13,9 +13,9 @@ namespace ExamBooking.BusinessLogic
         private List<Resource> resources;
 
         // Constructor to initialize the resource manager
-        public ResourceManager(List<Resource> resourceList)
+        public ResourceManager()
         {
-            resources = resourceList;
+            resources = new List<Resource>();
         }
 
         // Returns a resource by id and returns resource object
@@ -29,6 +29,14 @@ namespace ExamBooking.BusinessLogic
                 }
             }
             return null;
+        }
+
+        public bool AddResource(User user, Resource resource){
+            if(user is Teacher){
+                resources.Add(resource);
+                return true;
+            }
+            return false;
         }
 
         // Returns all resources
