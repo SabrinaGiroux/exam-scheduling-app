@@ -36,6 +36,11 @@ namespace ExamBooking.BusinessLogic{
         // Exam end time
         public DateTime EndTime { get; set; }
 
+        public List<User> Attendees { get; set; }
+        //These properties will be used for the extra feature of events:
+        //public List<Teacher/Admin> RequiredStaff { get; set; }
+        //public List<Resource> RequiredResources { get; set; }
+
 
         // List of students registered for the exam
         //public List<string> RegisteredStudents { get; set; }
@@ -43,10 +48,12 @@ namespace ExamBooking.BusinessLogic{
         /// <summary>
         /// Constructor to initialize an exam event
         /// </summary>
-        public Exam(int examId, string courseCode, int section, string courseName, string instructor, int numberOfStudents, string location, DateTime date, DateTime startTime, DateTime endTime) 
+        public Exam(int examId, string courseCode, string eventTitle, string eventDescription,  int section, string courseName, string instructor, int numberOfStudents, string location, DateTime date, DateTime startTime, DateTime endTime) 
         {
             ExamID = examId;
             CourseCode = courseCode;
+            EventTitle = eventTitle;
+            EventDescription = eventDescription;
             Section = section;
             CourseName = courseName;
             Instructor = instructor;
@@ -55,6 +62,7 @@ namespace ExamBooking.BusinessLogic{
             Date = date;
             StartTime = startTime;
             EndTime = endTime;
+            Attendees = new List<User>();
         }
 
         public override string ToString(){
@@ -69,6 +77,9 @@ namespace ExamBooking.BusinessLogic{
                $"Start Time: {StartTime.ToString("HH:mm")}\n" +
                $"End Time: {EndTime.ToString("HH:mm")}";
         }
+
+        
+
 
         /// <summary>
         /// Registers a student for the exam

@@ -88,11 +88,11 @@ namespace ExamBooking.BusinessLogic{
             return builder;
         }
 
-        // public List<Exam> ViewAllExams(User user, DateTime startDate, endDate){
-        //     if (user.Role == "Student"){
+        public List<Exam> ViewAllExams(User user, DateTime startDate, DateTime endDate){
+            if (user.Role == "Student"){
 
-        //     }
-        // }
+            }
+        }
     }
         
         // /// <summary>
