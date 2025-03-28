@@ -1,9 +1,7 @@
-using ExamBooking.BusinessLogic;
 using ExamBooking.Data;
-using System.Runtime.CompilerServices;
-
 namespace ExamBooking.BusinessLogic
 {
+
 
     /// Author: Sungeun Kim and Sabrina Giroux
     // <summary>
@@ -13,6 +11,8 @@ namespace ExamBooking.BusinessLogic
     {
 
         private static UserCSVImporter userImporter = new UserCSVImporter("./../Data/user.csv");
+        
+        private static List<User> users = new List<User>();
 
         /// <summary>
         ///Registers a new user as a Student or Teacher or Admin
@@ -20,8 +20,6 @@ namespace ExamBooking.BusinessLogic
         public static bool RegisterUser(int userID, string username, string name, int age, string pronouns, string role, string password,
                                         string program = null, string[] workingHours = null, ResourceManager resourceManager = null)
         {
-            // Validate of userID and username
-            var users = userImporter.ReadFromCSV();
 
             //This checks if any user in the users list has a matching UserID or Username
             if (users.Any(u => u.UserID == userID || u.Username == username))
@@ -33,7 +31,7 @@ namespace ExamBooking.BusinessLogic
             User? newUser = role switch
             {
                 "Student" => program != null ? new Student(userID, username, name, age, pronouns, program, PasswordAuthenticator.HashPassword(password)) : null,
-                "Teacher" => workingHours != null ? new Teacher(userID, username, name, age, pronouns, PasswordAuthenticator.HashPassword(password)) : null,
+                "Teacher" => workingHours != null ? new Teacher(userID, username, name, age, pronouns, workingHours, PasswordAuthenticator.HashPassword(password)) : null,
                 "Admin" => resourceManager != null ? new Admin(userID, username, name, age, pronouns, workingHours, PasswordAuthenticator.HashPassword(password), resourceManager) : null,
                 _ => null
             };
@@ -51,7 +49,7 @@ namespace ExamBooking.BusinessLogic
         {
             bool validLogin = false;
             // 1. Check if user exists
-            User? currentUser = UserDatabaseManager.GetUserByUsername(username);
+            User? currentUser = UserManager.GetUserByUsername(username);
 
             // Check password using Authenticate method
             if (currentUser != null)
@@ -100,7 +98,7 @@ namespace ExamBooking.BusinessLogic
 
             User? newUser = null;
 
-            // Create a new user based on if they are a student or teacher
+            // Create a new user based on if they are a student, teacher, or admin
             if (role == "Student")
             {
                 Console.Write("Please enter your program: ");
@@ -113,7 +111,17 @@ namespace ExamBooking.BusinessLogic
             }
             else if (role == "Teacher")
             {
-                newUser = new Teacher(userID, username, name, age, pronouns, hashedPassword);
+                Console.Write("Please enter your working hours (seperated by commas): ");
+                string? workingHoursInput = Console.ReadLine();
+
+                if (workingHoursInput == null || !workingHoursInput.Contains(","))
+                {
+                    return null; // throw exception later
+                }
+
+                string[] workingHours = workingHoursInput.Split(",");
+
+                newUser = new Teacher(userID, username, name, age, pronouns, workingHours, hashedPassword);
             }
             else if (role == "Admin")
             {
@@ -127,7 +135,8 @@ namespace ExamBooking.BusinessLogic
 
                 string[] workingHours = workingHoursInput.Split(",");
 
-                newUser = new Admin(userID, username, name, age, pronouns, workingHours, hashedPassword);
+                // Temporarily set the admin's resource manager to an empty list since not sure how we'll store that, maybe resourceManager id?
+                newUser = new Admin(userID, username, name, age, pronouns, workingHours, hashedPassword, new ResourceManager([]));
             }
 
             return newUser;
@@ -142,11 +151,8 @@ namespace ExamBooking.BusinessLogic
         {
             if (updatedUser == null) return false;
 
-            //Read all users from CSV
-            List<User> users = userImporter.ReadFromCSV();
-
             //Find the user to update by userid
-            int index = users.Find(u => u.UserID == updatedUser.UserID);
+            int index = users.FindIndex(u => u.UserID == updatedUser.UserID);
 
             // Retun false when user not found
             if (index == -1)
@@ -170,9 +176,6 @@ namespace ExamBooking.BusinessLogic
         public static bool DeleteUser(User delUser)
         {
             if (delUser == null) return false;
-
-            //Read all users from CSV
-            List<User> users = userImporter.ReadFromCSV();
 
             //Find the user to delete using Find
             User? userToDelete = users.Find(u => u.UserID == delUser.UserID);

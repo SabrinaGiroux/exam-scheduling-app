@@ -2,6 +2,7 @@ using ExamBooking.Data;
 
 namespace ExamBooking.BusinessLogic
 {
+
     /// Author: Sungeun & Sabrina
     // <summary>
     /// Abstract base class for system users (both Students & Teachers)
@@ -35,11 +36,7 @@ namespace ExamBooking.BusinessLogic
         //List of exams the user is participating in
         public List<Exam> ParticipatingExam { get; set; }
 
-<<<<<<< HEAD
         public List<Exam> ParticipatingExam { get; set; } = new List<Exam>();
-=======
-        private List<User> users;
->>>>>>> e72e45a4a53b1d3659cb97846c12360aaf26bb96
 
         /// <summary>
         /// Constructor to initialize user attributes
@@ -72,12 +69,6 @@ namespace ExamBooking.BusinessLogic
             this.Description = description;
             // this HashedPassword is already hashed by UserManager
             this.HashedPassword = password;
-<<<<<<< HEAD
-=======
-            ParticipatingExams = new List<Exam>();
-            users = new List<User>();
->>>>>>> e72e45a4a53b1d3659cb97846c12360aaf26bb96
-
             // GetType() gets the name of the base class, while Name gets the name of the subclass
             this.Role = this.GetType().Name;
         }
@@ -96,10 +87,6 @@ namespace ExamBooking.BusinessLogic
             return isAuthenticated;
         }
 
-<<<<<<< HEAD
-=======
-
->>>>>>> e72e45a4a53b1d3659cb97846c12360aaf26bb96
         /// <summary>
         /// Updates user profile attributes
         /// </summary>
@@ -121,29 +108,19 @@ namespace ExamBooking.BusinessLogic
             UserManager.UpdateUser(this);
         }
 
-<<<<<<< HEAD
-        public void DeleteAccount(){
-            foreach(User user in UserManager.users){
-                if (user.Username == this.Username){
-                    UserManager.users.Remove(user);
-=======
+
         //Deletes the user acc by clearing participation and removing from storage
         public void DeleteAccount()
         {
             ParticipatingExams.Clear();
 
-
             // ----!!We can call DeleteUser method here!!---- //
-            /*
-            foreach (User user in users)
-            {
-                if (user.Username == userName)
-                {
-                    users.Remove(user);
->>>>>>> e72e45a4a53b1d3659cb97846c12360aaf26bb96
+            foreach(User user in UserManager.users){
+                if (user.Username == this.Username){
+                    UserManager.users.Remove(user);
                 }
             }
-            */
+
             UserManager.DeleteUser(this);
         }
 

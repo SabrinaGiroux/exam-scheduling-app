@@ -12,9 +12,6 @@ namespace ExamBooking
         // 2) Register: Prompts for user details, and then registers a new account
         public static void Main(string[] args)
         {
-            UserCSVImporter userImporter = new UserCSVImporter("./Data/user.csv");
-            UserManager.userImporter = userImporter;
-
             bool success = false;
             while (!success)
             {
