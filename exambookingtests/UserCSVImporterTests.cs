@@ -1,4 +1,4 @@
-using ExamBooking.DataAccess;
+using ExamBooking.Data;
 using ExamBooking.BusinessLogic;
 
 namespace ExamBooking.Tests
@@ -15,7 +15,7 @@ namespace ExamBooking.Tests
             // arrange
             string filePath = "test-path-read";
             UserCSVImporter importer = new UserCSVImporter(filePath);
-            List<User> records = [new Student(1, "", "", 17, "", "", ""), new Teacher(2, "", "", 19, "", [], "")];
+            List<User> records = [new Student(1, "sdasd", "dsadsa", 17, "sdads", "dsadsa", "sdsads"), new Teacher(2, "sdasda", "dsadsad", 19, "dsadsaas",  "dsadsads")];
             importer.WriteToCSV(records);
 
             // act

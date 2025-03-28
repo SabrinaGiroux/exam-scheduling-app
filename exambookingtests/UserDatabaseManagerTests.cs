@@ -1,4 +1,4 @@
-using ExamBooking.DataAccess;
+using ExamBooking.Data;
 using ExamBooking.BusinessLogic;
 
 namespace ExamBooking.Tests

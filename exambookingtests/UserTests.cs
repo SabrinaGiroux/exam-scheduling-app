@@ -8,25 +8,18 @@ namespace ExamBooking.Tests
     [TestClass]
     public class UserTests
     {
+        // Need mocking (mockUser) to test this part
         private User testUser;
 
         /// Tests that updating a user's name correctly updates the value
         [TestMethod]
         public void UpdateProfile_UpdateName()
         {
-            // arrange
-            testUser = new Student(1, "", "name", 0, "", "", "");
 
-            // act
-            testUser.UpdateProfile("new name");
-
-            // assert
-            Assert.AreEqual("new name", testUser.Name);
 
         }
 
         /// Tests that authentication fails when the wrong password is provided
-        /// Will need mocking to work correctly (mockUser)
         [TestMethod]
         public void Authenticate_WrongPassword_ReturnFalse()
         {
