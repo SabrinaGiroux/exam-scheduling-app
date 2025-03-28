@@ -32,9 +32,10 @@ namespace ExamBooking.BusinessLogic
 
         public string HashedPassword { get; private set; }
 
-        private List<User> users;
+        //List of exams the user is participating in
+        public List<Exam> ParticipatingExam { get; set; }
 
-        public List<Exam> ParticipatingExam { get; set; } = new List<Exam>();
+        private List<User> users;
 
         /// <summary>
         /// Constructor to initialize user attributes
@@ -65,7 +66,9 @@ namespace ExamBooking.BusinessLogic
             this.Age = age;
             this.Pronouns = pronouns;
             this.Description = description;
+            // this HashedPassword is already hashed by UserManager
             this.HashedPassword = password;
+            ParticipatingExams = new List<Exam>();
             users = new List<User>();
 
             // GetType() gets the name of the base class, while Name gets the name of the subclass
@@ -73,7 +76,7 @@ namespace ExamBooking.BusinessLogic
         }
 
         /// <summary>
-        /// Method for user authentication 
+        /// Authenticates the user by verifying the provided password
         /// </summary>
         public bool Authenticate(string password)
         {
@@ -86,10 +89,6 @@ namespace ExamBooking.BusinessLogic
             return isAuthenticated;
         }
 
-        public void AddUser(User user)
-        {
-            users.Add(user);
-        }
 
         /// <summary>
         /// Updates user profile attributes
@@ -98,19 +97,28 @@ namespace ExamBooking.BusinessLogic
                                   string? newUsername = null, string? newPassword = null, string? newDescription = null)
         {
             // Note: validation may be added later
-            if (newName != null) { this.Name = newName; }
+            if (newName != null && !string.IsNullOrWhiteSpace(newName)) { this.Name = newName; }
             if (newPronouns != null) { this.Pronouns = newPronouns; }
             if (newAge != 0) { this.Age = newAge; }
-            if (newUsername != null) { this.Username = newUsername; }
+            if (newUsername != null && !string.IsNullOrWhiteSpace(newUsername)) { this.Username = newUsername; }
             if (newPassword != null)
             {
                 this.HashedPassword = PasswordAuthenticator.HashPassword(newPassword);
             }
             if (newDescription != null) { this.Description = newDescription; }
+
+            //Persists changes to csv
+            UserManager.UpdateUser(this);
         }
 
+        //Deletes the user acc by clearing participation and removing from storage
         public void DeleteAccount(string userName)
         {
+            ParticipatingExams.Clear();
+
+
+            // ----!!We can call DeleteUser method here!!---- //
+            /*
             foreach (User user in users)
             {
                 if (user.Username == userName)
@@ -118,15 +126,29 @@ namespace ExamBooking.BusinessLogic
                     users.Remove(user);
                 }
             }
+            */
+            UserManager.DeleteUser(this);
         }
 
+        // Adds an exam to the user's participation list
         public void AddExam(Exam examToAdd)
         {
-            ParticipatingExam.Add(examToAdd);
+            if (!ParticipatingExams.Contains(examToAdd))
+            {
+                ParticipatingExams.Add(examToAdd);
+            }
         }
-        public void RemoveExam(Exam examToAdd)
+
+        // Removes an exam from the user's participation list
+        public void RemoveExam(Exam examToRemove)
         {
-            ParticipatingExam.Remove(examToAdd);
+            ParticipatingExam.Remove(examToRemove);
+        }
+
+        // Returns a string representation of the user
+        public override string ToString()
+        {
+            return $"[{Role}] ID: {UserID}, Username: {Username}, Name: {Name}, Age: {Age}, Pronouns: {Pronouns}, Description: {Description}";
         }
     }
 }

@@ -15,17 +15,32 @@ namespace ExamBooking.BusinessLogic
         private static UserCSVImporter userImporter = new UserCSVImporter("./../Data/user.csv");
 
         /// <summary>
-        ///Registers a new user as a Student or Teacher
+        ///Registers a new user as a Student or Teacher or Admin
         /// </summary>
-        public static bool RegisterUser(int userID, string username, string name, int age, string pronouns, string role, string password)
+        public static bool RegisterUser(int userID, string username, string name, int age, string pronouns, string role, string password,
+                                        string program = null, string[] workingHours = null, ResourceManager resourceManager = null)
         {
-            // ** Todo!: need to add validation to return false if userid / username is not unique **
+            // Validate of userID and username
+            var users = userImporter.ReadFromCSV();
 
-            User? newUser = CreateUser(userID, username, name, age, pronouns, role, password);
+            //This checks if any user in the users list has a matching UserID or Username
+            if (users.Any(u => u.UserID == userID || u.Username == username))
+            {
+                return false;
+            }
 
-            // Add to csv / database
-            userImporter.WriteToCSV([newUser]);
+            //This uses switch with ternary operators to create the appropriate user type, returning null if required parameters are missing
+            User? newUser = role switch
+            {
+                "Student" => program != null ? new Student(userID, username, name, age, pronouns, program, PasswordAuthenticator.HashPassword(password)) : null,
+                "Teacher" => workingHours != null ? new Teacher(userID, username, name, age, pronouns, PasswordAuthenticator.HashPassword(password)) : null,
+                "Admin" => resourceManager != null ? new Admin(userID, username, name, age, pronouns, workingHours, PasswordAuthenticator.HashPassword(password), resourceManager) : null,
+                _ => null
+            };
 
+            if (newUser == null) return false;
+            users.Add(newUser);
+            userImporter.WriteToCSV(users);
             return true;
         }
 
@@ -55,7 +70,7 @@ namespace ExamBooking.BusinessLogic
         }
 
         /// <summary>
-        /// Retrieves a user from the database by username
+        /// Retrieves a user from the csv file by username
         /// </summary>
         public static User? GetUserByUsername(string username)
         {
@@ -76,7 +91,7 @@ namespace ExamBooking.BusinessLogic
         }
 
         /// <summary>
-        /// Stores a new user in the database
+        /// Stores a new user in the csv file
         /// </summary>
         internal static User? CreateUser(int userID, string username, string name, int age, string pronouns, string role, string password)
         {
@@ -98,6 +113,10 @@ namespace ExamBooking.BusinessLogic
             }
             else if (role == "Teacher")
             {
+                newUser = new Teacher(userID, username, name, age, pronouns, hashedPassword);
+            }
+            else if (role == "Admin")
+            {
                 Console.Write("Please enter your working hours (seperated by commas): ");
                 string? workingHoursInput = Console.ReadLine();
 
@@ -108,28 +127,67 @@ namespace ExamBooking.BusinessLogic
 
                 string[] workingHours = workingHoursInput.Split(",");
 
-                newUser = new Teacher(userID, username, name, age, pronouns, workingHours, hashedPassword);
+                newUser = new Admin(userID, username, name, age, pronouns, workingHours, hashedPassword);
             }
 
             return newUser;
         }
 
         /// <summary>
-        /// Updates a user's profile info in the database
+        /// Updates a user's profile info in the csv by replacing the existing record
         /// </summary>
+        /// <param> updatedUser: The user to update </param>
+        /// <returns> True if update succeeds, false if user not found</returns>
         public static bool UpdateUser(User updatedUser)
         {
-            // !!TODO: Implement database update logic!!
-            return false;
+            if (updatedUser == null) return false;
+
+            //Read all users from CSV
+            List<User> users = userImporter.ReadFromCSV();
+
+            //Find the user to update by userid
+            int index = users.Find(u => u.UserID == updatedUser.UserID);
+
+            // Retun false when user not found
+            if (index == -1)
+            {
+                return false;
+            }
+
+            //Replace the old user with the updated user
+            users[index] = updatedUser;
+
+            //Write the updated list back to CSV
+            userImporter.WriteToCSV(users);
+            return true;
         }
 
         /// <summary>
-        /// Delete a user account in the database
+        /// Delete a user account from csv
         /// </summary>
+        /// <param> delUser: The user to delete</param>
+        /// <returns> True if deletion succeeds, false if user not found</returns>
         public static bool DeleteUser(User delUser)
         {
-            // !!TODO: Implement database delete logic!!
-            return false;
+            if (delUser == null) return false;
+
+            //Read all users from CSV
+            List<User> users = userImporter.ReadFromCSV();
+
+            //Find the user to delete using Find
+            User? userToDelete = users.Find(u => u.UserID == delUser.UserID);
+            // Retun false when user not found
+            if (userToDelete == null)
+            {
+                return false;
+            }
+
+            // Remove the user from the list
+            users.Remove(userToDelete);
+
+            //Write the updated list back to CSV
+            userImporter.WriteToCSV(users);
+            return true;
         }
     }
 }
