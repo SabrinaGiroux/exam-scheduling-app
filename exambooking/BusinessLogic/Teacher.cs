@@ -12,7 +12,12 @@ namespace ExamBooking.BusinessLogic
         public Teacher(int userID, string username, string name, int age, string pronouns, string[] workingHours, string password)
             : base(userID, username, name, age, pronouns, "", password)
         {
-            this.WorkingHours = workingHours;
+        }
+
+        // Returns a string representation of the teacher
+        public override string ToString()
+        {
+            return base.ToString();
         }
     }
 }

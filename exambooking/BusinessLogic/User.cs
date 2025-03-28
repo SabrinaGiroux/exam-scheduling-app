@@ -112,7 +112,7 @@ namespace ExamBooking.BusinessLogic
         }
 
         //Deletes the user acc by clearing participation and removing from storage
-        public void DeleteAccount(string userName)
+        public void DeleteAccount()
         {
             ParticipatingExams.Clear();
 

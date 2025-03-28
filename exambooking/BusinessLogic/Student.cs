@@ -15,8 +15,16 @@ namespace ExamBooking.BusinessLogic
         public Student(int userID, string username, string name, int age, string pronouns, string program, string password)
             : base(userID, username, name, age, pronouns, "", password)
         {
-            this.Program = program;
-        
+            // use this method: IsNullOrWhiteSpace to check if program is null, empty, or consists only of white space characters -- from learn.microsoft.com
+            if (string.IsNullOrWhiteSpace(program)) throw new ArgumentException("Program should not be empty");
+            Program = program;
+
+        }
+
+        // string representation including base class' string representation + the program
+        public override string ToString()
+        {
+            return $"{base.ToString()}, Program: {Program}";
         }
     }
 }
