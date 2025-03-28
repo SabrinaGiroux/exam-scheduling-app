@@ -1,8 +1,8 @@
-using ExamBooking.DataAccess;
+using ExamBooking.Data;
 
 namespace ExamBooking.BusinessLogic
 {
-    /// Author: Sungeun Kim 
+    /// Author: Sungeun & Sabrina
     // <summary>
     /// Abstract base class for system users (both Students & Teachers)
     /// This provides shared properties and an authentication method

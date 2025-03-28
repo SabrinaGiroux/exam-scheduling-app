@@ -1,6 +1,6 @@
 namespace ExamBooking.BusinessLogic
 {
-    /// Author: Sungeun Kim 
+    /// Author: Sungeun & Sabrina
     // <summary>
     /// Represents a student user, and inherits from User class and includes program specific data
     /// </summary>

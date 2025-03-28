@@ -1,6 +1,6 @@
 namespace ExamBooking.BusinessLogic
 {
-    /// Sungeun Kim 
+    /// Sungeun & Zoi
     // <summary>
     /// This interface defining operations related to user management
     ///</summary>
@@ -14,7 +14,7 @@ namespace ExamBooking.BusinessLogic
                            string? newUsername = null, string? newPassword = null, string? newDescription = null);
 
         void DeleteAccount(string userName);
-        
+
         void AddExam(Exam examToAdd);
 
         void RemoveExam(Exam examToRemove);

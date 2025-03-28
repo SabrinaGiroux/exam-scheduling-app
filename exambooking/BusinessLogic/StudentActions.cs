@@ -36,7 +36,7 @@ namespace ExamBooking.BusinessLogic
             {
                 foreach (var user in exam.Attendees)
                 {
-                    if (user.UserID == _student.UserID)
+                    if (user.UserID == student.UserID)
                     {
                         isRegistered = true;
                         break;
@@ -54,7 +54,7 @@ namespace ExamBooking.BusinessLogic
             {
                 exam.Attendees = new List<User>();
             }
-            exam.Attendees.Add(_student);
+            exam.Attendees.Add(student);
         }
 
         // retrieves the student's registered exams
