@@ -1,7 +1,3 @@
-using System.Collections.Generic;
-using ExamBooking.BusinessLogic;
-using ExamBooking.Data;
-
 namespace ExamBooking.Data
 {
     /// author: SungeunKim
