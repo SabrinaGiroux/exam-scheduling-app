@@ -1,11 +1,11 @@
 namespace ExamBooking
 {
     using ExamBooking.BusinessLogic;
-    using ExamBooking.Data;
 
     // Main app for the Dawson Exam Scheduler application
     public class DawsonExamScheduler
     {
+        private static User? currentUser;
         // Author: Sungeun Kim 
         // Main method to run the exam scheduling application
         // 1) Login: Prompts for username and password, and checks against csv data
@@ -44,6 +44,7 @@ namespace ExamBooking
                         Console.WriteLine($"Login successful. Welcome, {user.Name} | ({user.Role}).");
                         // exit loop 
                         success = true;
+                        currentUser = user;
                     }
                     else
                     {
@@ -105,7 +106,71 @@ namespace ExamBooking
                 }
             }
 
-            Console.WriteLine("\nExiting Dawson Exam Scheduler.");
+            ShowUserMenu();
+        }
+
+
+        public static void ShowUserMenu(){
+            bool loggedOn = true;
+
+            while (loggedOn) {
+                Console.WriteLine("(1) See all exams");
+                Console.WriteLine("(2) Book an exam");
+                Console.WriteLine("(3) Request a resource");
+                Console.WriteLine("(4) Update password");
+                Console.WriteLine("(5) Delete my account");
+                Console.WriteLine(" (6) Logout");
+                
+                if (currentUser.Role == "Teacher" || currentUser.Role == "Admin") {
+                    Console.WriteLine(" (7) Create a new exam");
+                }
+
+                string? choice = Console.ReadLine();
+                if (choice == "1"){
+                    // See a list of all the exams
+                }
+                else if (choice == "2"){
+                    // Book an exam
+                }
+                else if (choice == "3"){
+                    // Check what resource the user wants and remove it from Resources.csv, if possible
+                }
+                else if (choice == "4"){
+                    // Update the user's password
+                    Console.WriteLine("Please enter your new password: ");
+                    string? newPassword = Console.ReadLine();
+
+                    currentUser.UpdateProfile(null, null, 0, null, newPassword, null);
+                }
+                else if (choice == "5"){
+                    // Confirm deletion and delete user's account if they accept
+                    Console.WriteLine("Are you sure you'd like to delete your account? (y/n)");
+                    string? confirm = Console.ReadLine();
+                    if (confirm == "y"){ 
+                        currentUser.DeleteAccount();
+                        Console.WriteLine("Your account has been deleted.");
+                        loggedOn = false;
+                    }
+
+                }
+                else if (choice == "6"){
+                    // Log out user
+                    Console.WriteLine("Logging out... ");
+                    loggedOn = false;
+
+                }
+                else if (choice == "7" && (currentUser.Role == "Admin" || currentUser.Role == "Teacher")){
+                    // Create a new exam
+                }
+                else {
+                    Console.WriteLine("Invalid choice. Please enter a valid number.");
+                }
+            }
+
+
+            
+
+
         }
     }
 }
