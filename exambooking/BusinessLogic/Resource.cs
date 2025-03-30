@@ -29,6 +29,7 @@ namespace ExamBooking.BusinessLogic
         public int? Capacity { get; set; }
 
         public DateTime ExpiryDate { get; set; }
+        public List<Exam> ReservedFor { get; } = new List<Exam>();
 
         //Constructor to initialize a resource
         public Resource(string id, string name, string type, int quantity, bool isAvailable, string category, int capacity, DateTime expiryDate)
@@ -46,6 +47,28 @@ namespace ExamBooking.BusinessLogic
         public void UpdateAvailability()
         {
             IsAvailable = Quantity > 0;
+        }
+
+        public abstract bool CanReserve(Exam eventItem);
+
+        public void Reserve(Exam eventItem){
+            if(CanReserve(eventItem)){
+                ReservedFor.Add(eventItem);
+            }
+
+        }
+
+        public void Release(Exam eventItem){
+            ReservedFor.Remove(eventItem);
+        }
+
+        public bool IsAvailableToSchedule(DateTime startTime, DateTime endTime){
+            foreach(var ex in ReservedFor){
+                if (ex.StartTime < endTime && ex.EndTime > startTime){
+                    return false;
+                }
+            }
+            return true;
         }
 
     }
