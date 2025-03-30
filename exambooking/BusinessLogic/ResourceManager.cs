@@ -1,5 +1,3 @@
-using System.Collections.Generic;
-
 namespace ExamBooking.BusinessLogic
 {
     ///Author; SungeunKim 
