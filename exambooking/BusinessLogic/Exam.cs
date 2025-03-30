@@ -39,7 +39,7 @@ namespace ExamBooking.BusinessLogic{
         public List<User> Attendees { get; set; }
         //These properties will be used for the extra feature of events:
         //public List<Teacher/Admin> RequiredStaff { get; set; }
-        //public List<Resource> RequiredResources { get; set; }
+        public List<Resource> RequiredResources { get; set; }
 
 
         // List of students registered for the exam
@@ -63,6 +63,7 @@ namespace ExamBooking.BusinessLogic{
             StartTime = startTime;
             EndTime = endTime;
             Attendees = new List<User>();
+            RequiredResources = new List<Resource>();
         }
 
         public override string ToString(){
@@ -76,6 +77,37 @@ namespace ExamBooking.BusinessLogic{
                $"Date: {Date.ToString("yyyy-MM-dd")}\n" +
                $"Start Time: {StartTime.ToString("HH:mm")}\n" +
                $"End Time: {EndTime.ToString("HH:mm")}";
+        }
+
+        public void AddAttendee(User user){
+            if(!Attendees.Contains(user)){
+                Attendees.Add(user);
+            }
+        }
+
+        public void RemoveAttendee(User user){
+            if(!Attendees.Contains(user)){
+                Attendees.Remove(user);
+            }
+        }
+
+        public void AddResource(Resource resource){
+            if (!RequiredResources.Contains(resource)){
+                RequiredResources.Add(resource);
+                resource.Reserve(this);
+            }
+        }
+
+        public void RemoveResource(Resource resource){
+            if (!RequiredResources.Contains(resource)){
+                RequiredResources.Remove(resource);
+                resource.Release(this);
+            }
+        }
+
+        public void UpdateTime(DateTime newStartTime, DateTime newEndTime){
+            StartTime = newStartTime;
+            EndTime = newEndTime;
         }
 
         
