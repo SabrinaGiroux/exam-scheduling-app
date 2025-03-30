@@ -1,3 +1,4 @@
+using ExamBooking.Data;
 namespace ExamBooking.BusinessLogic {
     public class ExamManager {
         public static ExamCSVImporter examImporter = new ExamCSVImporter("./../Data/exams.csv");
