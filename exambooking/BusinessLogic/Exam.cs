@@ -105,6 +105,11 @@ namespace ExamBooking.BusinessLogic{
             }
         }
 
+        public void UpdateTime(DateTime newStartTime, DateTime newEndTime){
+            StartTime = newStartTime;
+            EndTime = newEndTime;
+        }
+
         
 
 
