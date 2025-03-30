@@ -1,13 +1,27 @@
-// namespace ExamBooking.BusinessLogic {
-//     public class ReusableResource : Resource{
+namespace ExamBooking.BusinessLogic {
+    public class ReusableResource : Resource{
 
-//         public int MaximumUse { get; set; }
-//         public ReusableResource(string id, string name, string type, int quantity, bool isAvailable, string category, int capacity): base(id, name, type, quantity
-//         ,isAvailable, category, capacity){
-//             this.MaximumUse = 0;
-//         }
+        public int MaximumUse { get; set; } = 1;
+        public ReusableResource(string id, string name, string type, int quantity, bool isAvailable, string category, int capacity): base(id, name, type, quantity
+        ,isAvailable, category, capacity){
+            this.MaximumUse = 0;
+        }
 
-//         //Check if the resource is available
-//         public bool IsAvailable(int )
-//     }
-// }
+        public override bool CanReserve(Exam examItem){
+            if(!IsAvailableToSchedule(examItem.StartTime, examItem.EndTime)){
+                return false;
+            }
+            int overlappingEventCount = 0;
+            foreach(var exam in ReservedFor){
+                bool isOverlapping = exam.StartTime < exam.EndTime && exam.EndTime > exam.StartTime;
+                if(isOverlapping){
+                    overlappingEventCount++;
+                }
+            }
+            bool canAddEvent = overlappingEventCount < MaximumUse;
+            return canAddEvent;
+        }
+    }
+        
+
+}

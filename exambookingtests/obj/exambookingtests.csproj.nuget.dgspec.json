@@ -1,6 +1,7 @@
 {
   "format": 1,
   "restore": {
+<<<<<<< HEAD
     "H:\\Programming04\\Project\\Milestone2\\2025winter_csharp_project\\exambookingtests\\exambookingtests.csproj": {}
   },
   "projects": {
@@ -16,20 +17,44 @@
         "configFilePaths": [
           "C:\\Users\\2336511\\AppData\\Roaming\\NuGet\\NuGet.Config",
           "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.Offline.config"
+=======
+    "C:\\Users\\Sunge\\OneDrive\\Documents\\Comsci\\winter2025\\Programming\\Project\\2025winter_csharp_project\\exambookingtests\\exambookingtests.csproj": {}
+  },
+  "projects": {
+    "C:\\Users\\Sunge\\OneDrive\\Documents\\Comsci\\winter2025\\Programming\\Project\\2025winter_csharp_project\\exambookingtests\\exambookingtests.csproj": {
+      "version": "1.0.0",
+      "restore": {
+        "projectUniqueName": "C:\\Users\\Sunge\\OneDrive\\Documents\\Comsci\\winter2025\\Programming\\Project\\2025winter_csharp_project\\exambookingtests\\exambookingtests.csproj",
+        "projectName": "exambookingtests",
+        "projectPath": "C:\\Users\\Sunge\\OneDrive\\Documents\\Comsci\\winter2025\\Programming\\Project\\2025winter_csharp_project\\exambookingtests\\exambookingtests.csproj",
+        "packagesPath": "C:\\Users\\Sunge\\.nuget\\packages\\",
+        "outputPath": "C:\\Users\\Sunge\\OneDrive\\Documents\\Comsci\\winter2025\\Programming\\Project\\2025winter_csharp_project\\exambookingtests\\obj\\",
+        "projectStyle": "PackageReference",
+        "configFilePaths": [
+          "C:\\Users\\Sunge\\AppData\\Roaming\\NuGet\\NuGet.Config"
+>>>>>>> feaa037bc2ee6f638f0b5f21f3d879b8a5573777
         ],
         "originalTargetFrameworks": [
           "net8.0"
         ],
         "sources": {
+<<<<<<< HEAD
           "C:\\Program Files (x86)\\Microsoft SDKs\\NuGetPackages\\": {},
+=======
+>>>>>>> feaa037bc2ee6f638f0b5f21f3d879b8a5573777
           "https://api.nuget.org/v3/index.json": {}
         },
         "frameworks": {
           "net8.0": {
             "targetAlias": "net8.0",
             "projectReferences": {
+<<<<<<< HEAD
               "H:\\Programming04\\Project\\Milestone2\\2025winter_csharp_project\\exambooking\\exambooking.csproj": {
                 "projectPath": "H:\\Programming04\\Project\\Milestone2\\2025winter_csharp_project\\exambooking\\exambooking.csproj"
+=======
+              "C:\\Users\\Sunge\\OneDrive\\Documents\\Comsci\\winter2025\\Programming\\Project\\2025winter_csharp_project\\exambooking\\exambooking.csproj": {
+                "projectPath": "C:\\Users\\Sunge\\OneDrive\\Documents\\Comsci\\winter2025\\Programming\\Project\\2025winter_csharp_project\\exambooking\\exambooking.csproj"
+>>>>>>> feaa037bc2ee6f638f0b5f21f3d879b8a5573777
               }
             }
           }
@@ -49,6 +74,7 @@
         "net8.0": {
           "targetAlias": "net8.0",
           "dependencies": {
+<<<<<<< HEAD
             "MSTest": {
               "target": "Package",
               "version": "[3.6.4, )"
@@ -56,6 +82,23 @@
             "Microsoft.NET.Test.Sdk": {
               "target": "Package",
               "version": "[17.12.0, )"
+=======
+            "MSTest.TestAdapter": {
+              "target": "Package",
+              "version": "[3.1.1, )"
+            },
+            "MSTest.TestFramework": {
+              "target": "Package",
+              "version": "[3.1.1, )"
+            },
+            "Microsoft.NET.Test.Sdk": {
+              "target": "Package",
+              "version": "[17.8.0, )"
+            },
+            "coverlet.collector": {
+              "target": "Package",
+              "version": "[6.0.0, )"
+>>>>>>> feaa037bc2ee6f638f0b5f21f3d879b8a5573777
             }
           },
           "imports": [
@@ -74,6 +117,7 @@
               "privateAssets": "all"
             }
           },
+<<<<<<< HEAD
           "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\8.0.300/PortableRuntimeIdentifierGraph.json"
         }
       }
@@ -90,12 +134,32 @@
         "configFilePaths": [
           "C:\\Users\\2336511\\AppData\\Roaming\\NuGet\\NuGet.Config",
           "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.Offline.config"
+=======
+          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\8.0.405/PortableRuntimeIdentifierGraph.json"
+        }
+      }
+    },
+    "C:\\Users\\Sunge\\OneDrive\\Documents\\Comsci\\winter2025\\Programming\\Project\\2025winter_csharp_project\\exambooking\\exambooking.csproj": {
+      "version": "1.0.0",
+      "restore": {
+        "projectUniqueName": "C:\\Users\\Sunge\\OneDrive\\Documents\\Comsci\\winter2025\\Programming\\Project\\2025winter_csharp_project\\exambooking\\exambooking.csproj",
+        "projectName": "exambooking",
+        "projectPath": "C:\\Users\\Sunge\\OneDrive\\Documents\\Comsci\\winter2025\\Programming\\Project\\2025winter_csharp_project\\exambooking\\exambooking.csproj",
+        "packagesPath": "C:\\Users\\Sunge\\.nuget\\packages\\",
+        "outputPath": "C:\\Users\\Sunge\\OneDrive\\Documents\\Comsci\\winter2025\\Programming\\Project\\2025winter_csharp_project\\exambooking\\obj\\",
+        "projectStyle": "PackageReference",
+        "configFilePaths": [
+          "C:\\Users\\Sunge\\AppData\\Roaming\\NuGet\\NuGet.Config"
+>>>>>>> feaa037bc2ee6f638f0b5f21f3d879b8a5573777
         ],
         "originalTargetFrameworks": [
           "net8.0"
         ],
         "sources": {
+<<<<<<< HEAD
           "C:\\Program Files (x86)\\Microsoft SDKs\\NuGetPackages\\": {},
+=======
+>>>>>>> feaa037bc2ee6f638f0b5f21f3d879b8a5573777
           "https://api.nuget.org/v3/index.json": {}
         },
         "frameworks": {
@@ -134,7 +198,11 @@
               "privateAssets": "all"
             }
           },
+<<<<<<< HEAD
           "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\8.0.300/PortableRuntimeIdentifierGraph.json"
+=======
+          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\8.0.405/PortableRuntimeIdentifierGraph.json"
+>>>>>>> feaa037bc2ee6f638f0b5f21f3d879b8a5573777
         }
       }
     }
