@@ -39,7 +39,8 @@ namespace ExamBooking.BusinessLogic
             _teacher.AddExam(exam);
 
             //  add exam to ExamManager
-            _examManager.AddExam(exam);
+            // Note: temporarily commented out to build
+            // _examManager.AddExam(exam);
         }
     }
 }
