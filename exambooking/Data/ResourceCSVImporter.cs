@@ -53,7 +53,7 @@ namespace ExamBooking.Data
                 string category = fields[5];
                 int capacity = string.IsNullOrWhiteSpace(fields[6]) ? 0 : int.Parse(fields[6]);
 
-                resources.Add(new Resource(id, name, type, quantity, isAvailable, category, capacity));
+                // resources.Add(new Resource(id, name, type, quantity, isAvailable, category, capacity));
             }
 
             return resources;

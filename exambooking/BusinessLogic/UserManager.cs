@@ -124,7 +124,7 @@ namespace ExamBooking.BusinessLogic
                 string[] workingHours = workingHoursInput.Split(",");
 
                 // Temporarily set the admin's resource manager to an empty list since not sure how we'll store that, maybe resourceManager id?
-                newUser = new Admin(userID, username, name, age, pronouns, workingHours, hashedPassword, new ResourceManager([]));
+                newUser = new Admin(userID, username, name, age, pronouns, workingHours, hashedPassword, new ResourceManager());
             }
 
             return newUser;

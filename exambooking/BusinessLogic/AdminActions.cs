@@ -31,8 +31,8 @@ namespace ExamBooking.BusinessLogic
 
             // Check resource availability and book them and throwing exception if unavailable
             // Calls ResourceManager.BookMultipleResources with the provided ids and quantities
-            if (!_admin._resourceManager.BookMultipleResources(resourceIds, quantities))
-                throw new InvalidOperationException("Required resourcs unavailable");
+            // if (!_admin._resourceManager.BookMultipleResources(resourceIds, quantities))
+            //     throw new InvalidOperationException("Required resourcs unavailable");
 
             // Initialize the exam's attendees list if it’s null
             exam.Attendees ??= new List<User>();

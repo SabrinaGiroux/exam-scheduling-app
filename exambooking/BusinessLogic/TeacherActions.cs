@@ -28,8 +28,8 @@ namespace ExamBooking.BusinessLogic
                 throw new ArgumentException("Resource ids & quantities must match in count and should not be null");
 
             // Check resource availability and book them and throwing exception if unavailable
-            if (!_resourceManager.BookMultipleResources(resourceIds, quantities))
-                throw new InvalidOperationException("Required resources unavailable");
+            // if (!_resourceManager.BookMultipleResources(resourceIds, quantities))
+            //     throw new InvalidOperationException("Required resources unavailable");
 
 
             exam.Attendees ??= new List<User>();

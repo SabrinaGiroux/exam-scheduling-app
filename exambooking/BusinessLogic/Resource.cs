@@ -5,7 +5,7 @@ namespace ExamBooking.BusinessLogic
     // <summary>
     /// This class represents a resource used in the exams ex) classroom, desk, etc.
     /// </summary>
-    public abstract class Resource
+    public class Resource
     {
         // Unique id for the resource
         public int ResourceID { get; set; }
@@ -17,16 +17,16 @@ namespace ExamBooking.BusinessLogic
         public string Type { get; set; }
 
         //Quantity of the resource
-        //public int Quantity { get; set; }
+        public int Quantity { get; set; }
 
         // Indicates if the resource is currently available
-        //public bool IsAvailable { get; set; }
+        // public bool IsAvailable { get; set; }
 
         // Category of the resource
-        //public string Category { get; set; }
+        public string Category { get; set; }
 
         // Capacity of the resourc, especially, for classroom, lab, gym
-        //public int? Capacity { get; set; }
+        public int? Capacity { get; set; }
 
         public DateTime ExpiryDate { get; set; }
         //public List<Exam> ReservedFor { get; } = new List<Exam>();
@@ -44,7 +44,7 @@ namespace ExamBooking.BusinessLogic
             ExpiryDate = expiryDate;
         }
 
-        public abstract bool IsAvailable(DateTime startTime, DateTime endTime);
+        public virtual bool IsAvailable(DateTime startTime, DateTime endTime){return false;}
     }
 }
 
