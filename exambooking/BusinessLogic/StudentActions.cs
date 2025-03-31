@@ -63,5 +63,39 @@ namespace ExamBooking.BusinessLogic
             //Create and return a copy of the ParticipatingExams list
             return new List<Exam>(student.ParticipatingExams);
         }
+
+        public void RemoveExamRegistration(int examId)
+        {
+            var exam = _examManager.ViewExam(examId);
+
+            if (exam == null)
+            {
+                throw new ArgumentException("ERROR: Exam not found");
+            }
+
+            // Check if the student is participating in the exam
+            bool isRegistered = false;
+            if (exam.Attendees != null)
+            {
+                foreach (var user in exam.Attendees)
+                {
+                    if (user.UserID == student.UserID)
+                    {
+                        isRegistered = true;
+                        exam.Attendees.Remove(user); // Remove the student from the exam's attendees list
+                        break;
+                    }
+                }
+            }
+
+            // If the student is not registered, throw an exception
+            if (!isRegistered)
+            {
+                throw new ArgumentException("ERROR: Student is not registered for this exam");
+            }
+
+            // Remove the exam from the student's list of participating exams
+            student.RemoveExam(exam);
+        }
     }
 }

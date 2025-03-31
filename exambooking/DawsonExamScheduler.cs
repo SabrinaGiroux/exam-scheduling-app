@@ -189,11 +189,6 @@ namespace ExamBooking
                     Console.WriteLine("Invalid choice. Please enter a valid number.");
                 }
             }
-
-
-            
-
-
         }
     }
 }
