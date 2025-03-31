@@ -50,14 +50,14 @@ public class ExamCSVImporter : ICSVImporter<Exam>
         // Add a line for each User 
         foreach (Exam exam in records)
         {
-
-            lines.Add($"{exam.ExamID}, {exam.EventTitle}, {exam.EventDescription}, {exam.Date}, {exam.StartTime}, {exam.EndTime}");
+            Exam e = (Exam)exam;
+            lines.Add($"{e.ExamID}, {e.EventTitle}, {e.EventDescription}, {e.Date}, {e.StartTime}, {e.EndTime}");
 
 
             // Write the lines back to the CSV file
             File.WriteAllLines(filePath, lines);
         }
-        File.WriteAllLines(filePath, lines);
+        
     }
 
     private Exam? formatExam(string[] fields)

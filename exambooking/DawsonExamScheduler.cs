@@ -130,6 +130,7 @@ namespace ExamBooking
                 string? choice = Console.ReadLine();
                 if (choice == "1"){
                     // See a list of all the exams
+                    Console.WriteLine(examManager.ViewAllExams());
                 }
                 else if (choice == "2"){
                     // Book an exam
