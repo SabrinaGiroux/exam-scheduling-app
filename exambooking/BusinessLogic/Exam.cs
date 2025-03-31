@@ -1,6 +1,7 @@
 using ExamBooking.Data;
 
-namespace ExamBooking.BusinessLogic{
+namespace ExamBooking.BusinessLogic
+{
     /// Author: Sungeun Kim
     //  <summary>
     /// Represents an exam event.
@@ -54,7 +55,7 @@ namespace ExamBooking.BusinessLogic{
         /// <summary>
         /// Constructor to initialize an exam event
         /// </summary>
-        public Exam(int examId, string eventTitle, string eventDescription, DateTime date, DateTime startTime, DateTime endTime) 
+        public Exam(int examId, string eventTitle, string eventDescription, DateTime date, DateTime startTime, DateTime endTime)
         {
             ExamID = examId;
             // CourseCode = courseCode;
@@ -100,7 +101,7 @@ namespace ExamBooking.BusinessLogic{
         //         $"End Time: {EndTime.ToString("HH:mm")}\n Attendees: {attendeesList}";
         // }
 
-        
+
 
         // public void AddAttendee(User user){
         //     // if(!Attendees.Contains(user)){
@@ -128,12 +129,13 @@ namespace ExamBooking.BusinessLogic{
         //     // }
         // }
 
-        public void UpdateTime(DateTime newStartTime, DateTime newEndTime){
+        public void UpdateTime(DateTime newStartTime, DateTime newEndTime)
+        {
             StartTime = newStartTime;
             EndTime = newEndTime;
         }
 
-        
+
 
 
         /// <summary>
@@ -152,11 +154,13 @@ namespace ExamBooking.BusinessLogic{
             // !!TODO: Implement student remove logic!!
         }
 
-        public bool Overlaps(Exam other){
+        public bool Overlaps(Exam other)
+        {
             return StartTime < other.EndTime && other.StartTime < EndTime;
         }
 
-        public bool Overlaps(DateTime start, DateTime end){
+        public bool Overlaps(DateTime start, DateTime end)
+        {
             return StartTime < end && start < EndTime;
         }
     }
@@ -274,7 +278,7 @@ namespace ExamBooking.BusinessLogic{
 //             EndTime = newEndTime;
 //         }
 
-        
+
 
 
 //         /// <summary>
