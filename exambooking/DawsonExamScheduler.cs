@@ -164,31 +164,33 @@ namespace ExamBooking
 
                 }
                 else if (choice == "7" && (currentUser.Role == "Admin" || currentUser.Role == "Teacher")){
-                    // Create a new exam
-                    Console.Write("Enter exam id: ");
-                    int examId = Int32.Parse(Console.ReadLine());
-                    Console.Write("Enter exam title: ");
-                    string? examTitle = Console.ReadLine();
-                    Console.Write("Enter exam description: ");
-                    string? description = Console.ReadLine();
-                    // There is no validation yet for if the user enters an incorrect date format
-                    // I'll fix the time parsing in a second since it currently won't work
-                    Console.Write("Enter exam date: (Enter in format: 'Jan 1, 1999' )");
-                    DateTime date = DateTime.Parse(Console.ReadLine());
-                    Console.Write("Enter exam start time: ");
-                    DateTime startTime = DateTime.Parse(Console.ReadLine());
-                    Console.Write("Enter exam end time:");
-                    DateTime endTime = DateTime.Parse(Console.ReadLine());
-                     
-            
-
-                    Exam newExam = new Exam(examId, examTitle, description, date, startTime, endTime);
-                    examManager.CreateExam(newExam);
+                   CreateExam();
                 }
                 else {
                     Console.WriteLine("Invalid choice. Please enter a valid number.");
                 }
             }
+        }
+
+        public static void CreateExam(){
+             // Create a new exam
+            Console.Write("Enter exam id: ");
+            int examId = Int32.Parse(Console.ReadLine());
+            Console.Write("Enter exam title: ");
+            string? examTitle = Console.ReadLine();
+            Console.Write("Enter exam description: ");
+            string? description = Console.ReadLine();
+            // There is no validation yet for if the user enters an incorrect date format
+            // I'll fix the time parsing in a second since it currently won't work
+            Console.Write("Enter exam date: (Enter in format: 'Jan 1, 1999' )");
+            DateTime date = DateTime.Parse(Console.ReadLine());
+            Console.Write("Enter exam start time: ");
+            DateTime startTime = DateTime.Parse(Console.ReadLine());
+            Console.Write("Enter exam end time:");
+            DateTime endTime = DateTime.Parse(Console.ReadLine());
+        
+            Exam newExam = new Exam(examId, examTitle, description, date, startTime, endTime);
+            examManager.CreateExam(newExam);
         }
     }
 }
