@@ -130,14 +130,6 @@ namespace ExamBooking.BusinessLogic
         public void DeleteAccount()
         {
             ParticipatingExams.Clear();
-
-            // ----!!We can call DeleteUser method here!!---- //
-            foreach(User user in UserManager.users){
-                if (user.Username == this.Username){
-                    UserManager.users.Remove(user);
-                }
-            }
-
             UserManager.DeleteUser(this);
         }
 
