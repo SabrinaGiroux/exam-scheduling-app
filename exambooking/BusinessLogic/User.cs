@@ -34,7 +34,7 @@ namespace ExamBooking.BusinessLogic
         public string HashedPassword { get; private set; }
 
         //List of exams the user is participating in
-        public List<Exam> ParticipatingExam { get; set; } = new List<Exam>();
+        public List<Exam> ParticipatingExams { get; set; } = new List<Exam>();
 
         /// <summary>
         /// Constructor to initialize user attributes
@@ -130,14 +130,6 @@ namespace ExamBooking.BusinessLogic
         public void DeleteAccount()
         {
             ParticipatingExams.Clear();
-
-            // ----!!We can call DeleteUser method here!!---- //
-            foreach(User user in UserManager.users){
-                if (user.Username == this.Username){
-                    UserManager.users.Remove(user);
-                }
-            }
-
             UserManager.DeleteUser(this);
         }
 
@@ -153,7 +145,7 @@ namespace ExamBooking.BusinessLogic
         // Removes an exam from the user's participation list
         public void RemoveExam(Exam examToRemove)
         {
-            ParticipatingExam.Remove(examToRemove);
+            ParticipatingExams.Remove(examToRemove);
         }
 
         // Returns a string representation of the user
