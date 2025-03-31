@@ -117,8 +117,8 @@ namespace ExamBooking
 
             while (loggedOn) {
                 Console.WriteLine("(1) See all exams");
-                Console.WriteLine("(2) Book an exam");
-                Console.WriteLine("(3) Request a resource");
+                Console.WriteLine("(2) See your exams");
+                Console.WriteLine("(3) Book an exam");
                 Console.WriteLine("(4) Update password");
                 Console.WriteLine("(5) Delete my account");
                 Console.WriteLine(" (6) Logout");
@@ -130,13 +130,21 @@ namespace ExamBooking
                 string? choice = Console.ReadLine();
                 if (choice == "1"){
                     // See a list of all the exams
+                    Console.WriteLine(examManager.ViewAllExams());
                 }
                 else if (choice == "2"){
-                    // Book an exam
-
+                   // See a list of the current user's exams
+                   Console.WriteLine(examManager.GetUserExams(currentUser, DateTime.Now, DateTime.Now.AddDays(32)));
                 }
-                else if (choice == "3"){
-                    // Check what resource the user wants and remove it from Resources.csv, if possible
+                else if (choice == "3" && currentUser.Role == "Student"){
+                    // Book an exam
+                    StudentActions studentActions = new StudentActions((Student)currentUser, examManager);
+
+                    // haven't added validation for int, so it must be an int
+                    Console.WriteLine("Enter the exam id you would like to register for: ");
+                    int examId = Convert.ToInt32(Console.ReadLine());
+
+                    studentActions.RegisterForExam(examId);
         
                 }
                 else if (choice == "4"){
@@ -180,7 +188,6 @@ namespace ExamBooking
                     Console.Write("Enter exam end time:");
                     DateTime endTime = DateTime.Parse(Console.ReadLine());
                      
-            
 
                     Exam newExam = new Exam(examId, examTitle, description, date, startTime, endTime);
                     examManager.CreateExam(newExam);
