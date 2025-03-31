@@ -1,8 +1,8 @@
 using ExamBooking.Data;
 namespace ExamBooking.BusinessLogic {
     public class ExamManager {
-        public static ExamCSVImporter examImporter = new ExamCSVImporter("./../Data/exams.csv");
-        public static UserCSVImporter userImporter = new UserCSVImporter("./../Data/user.csv");
+        public static ExamCSVImporter examImporter = new ExamCSVImporter("./Data/exams.csv");
+        public static UserCSVImporter userImporter = new UserCSVImporter("./Data/user.csv");
 
         private List<Exam> exams = new List<Exam>();
         public ExamManager(){
