@@ -5,6 +5,8 @@ namespace ExamBooking
     // Main app for the Dawson Exam Scheduler application
     public class DawsonExamScheduler
     {
+
+        private static ExamManager examManager = new ExamManager();
         private static User? currentUser;
         // Author: Sungeun Kim 
         // Main method to run the exam scheduling application
@@ -115,8 +117,8 @@ namespace ExamBooking
 
             while (loggedOn) {
                 Console.WriteLine("(1) See all exams");
-                Console.WriteLine("(2) Book an exam");
-                Console.WriteLine("(3) Request a resource");
+                Console.WriteLine("(2) See your exams");
+                Console.WriteLine("(3) Book an exam");
                 Console.WriteLine("(4) Update password");
                 Console.WriteLine("(5) Delete my account");
                 Console.WriteLine(" (6) Logout");
@@ -128,12 +130,22 @@ namespace ExamBooking
                 string? choice = Console.ReadLine();
                 if (choice == "1"){
                     // See a list of all the exams
+                    Console.WriteLine(examManager.ViewAllExams());
                 }
                 else if (choice == "2"){
-                    // Book an exam
+                   // See a list of the current user's exams
+                   Console.WriteLine(examManager.GetUserExams(currentUser, DateTime.Now, DateTime.Now.AddDays(32)));
                 }
-                else if (choice == "3"){
-                    // Check what resource the user wants and remove it from Resources.csv, if possible
+                else if (choice == "3" && currentUser.Role == "Student"){
+                    // Book an exam
+                    StudentActions studentActions = new StudentActions((Student)currentUser, examManager);
+
+                    // haven't added validation for int, so it must be an int
+                    Console.WriteLine("Enter the exam id you would like to register for: ");
+                    int examId = Convert.ToInt32(Console.ReadLine());
+
+                    studentActions.RegisterForExam(examId);
+        
                 }
                 else if (choice == "4"){
                     // Update the user's password
@@ -161,16 +173,29 @@ namespace ExamBooking
                 }
                 else if (choice == "7" && (currentUser.Role == "Admin" || currentUser.Role == "Teacher")){
                     // Create a new exam
+                    Console.Write("Enter exam id: ");
+                    int examId = Int32.Parse(Console.ReadLine());
+                    Console.Write("Enter exam title: ");
+                    string? examTitle = Console.ReadLine();
+                    Console.Write("Enter exam description: ");
+                    string? description = Console.ReadLine();
+                    // There is no validation yet for if the user enters an incorrect date format
+                    // I'll fix the time parsing in a second since it currently won't work
+                    Console.Write("Enter exam date: (Enter in format: 'Jan 1, 1999' )");
+                    DateTime date = DateTime.Parse(Console.ReadLine());
+                    Console.Write("Enter exam start time: ");
+                    DateTime startTime = DateTime.Parse(Console.ReadLine());
+                    Console.Write("Enter exam end time:");
+                    DateTime endTime = DateTime.Parse(Console.ReadLine());
+                     
+
+                    Exam newExam = new Exam(examId, examTitle, description, date, startTime, endTime);
+                    examManager.CreateExam(newExam);
                 }
                 else {
                     Console.WriteLine("Invalid choice. Please enter a valid number.");
                 }
             }
-
-
-            
-
-
         }
     }
 }

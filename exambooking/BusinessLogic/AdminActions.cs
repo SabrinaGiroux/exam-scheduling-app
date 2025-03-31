@@ -53,7 +53,8 @@ namespace ExamBooking.BusinessLogic
             }
 
             // Add the exam to the ExamManager
-            _examManager.AddExam(exam);
+            //  Note: temporarily commented out to build 
+            // _examManager.AddExam(exam);
         }
 
 
@@ -76,7 +77,8 @@ namespace ExamBooking.BusinessLogic
                 throw new ArgumentNullException(nameof(resource));
 
             // add resource using AddResource method in Admin, this should be done only for ADMIN
-            _admin.AddResource(resource);
+            //  Note: temporarily commented out to build 
+            // _admin.AddResource(resource);
         }
     }
 }

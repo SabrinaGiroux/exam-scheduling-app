@@ -30,7 +30,8 @@ namespace ExamBooking.BusinessLogic
         /// <summary>
         /// Updates student's program
         /// </summary>
-        public void UpdateProgram(string newProgram){
+        public void UpdateProgram(string newProgram)
+        {
             this.Program = newProgram;
         }
     }

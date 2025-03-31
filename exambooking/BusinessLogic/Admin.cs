@@ -3,7 +3,7 @@ namespace ExamBooking.BusinessLogic
     public class Admin : User
     {
 
-        private readonly ResourceManager _resourceManager;
+        internal readonly ResourceManager _resourceManager;
 
         //Array of working hours. for example, "08:30-11:30", "13:00-16:00", "16:00-18:00"
         public string[] WorkingHours { get; set; }
@@ -43,10 +43,10 @@ namespace ExamBooking.BusinessLogic
         }
 
         //Adds a resource to the system
-        public void AddResource(Resource resource)
-        {
-            _resourceManager.AddResource(resource);
-        }
+        // public void AddResource(Resource resource)
+        // {
+        //     _resourceManager.AddResource(resource);
+        // }
 
         /// <summary>
         /// Updates a teacher's working hours
