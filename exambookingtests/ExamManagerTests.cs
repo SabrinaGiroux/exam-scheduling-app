@@ -50,15 +50,15 @@ namespace ExamBooking.Tests{
         public void Test_GetUserExams(){
             // Arrange
             var examManager = new ExamManager();
-            var user = new User("S12345", "John Doe");
+            var student = new Student(1,"john", "John Doe", 20, "he/him", "Computer Science", "password123");
             var exam1 = new Exam(101, "Math Exam", "Math Exam for Fall", DateTime.Now, DateTime.Now.AddHours(2), DateTime.Now.AddHours(3));
             var exam2 = new Exam(102, "History Exam", "History Exam for Fall", DateTime.Now.AddDays(1), DateTime.Now.AddDays(1).AddHours(2), DateTime.Now.AddDays(1).AddHours(3));
             examManager.CreateExam(exam1);
             examManager.CreateExam(exam2);
 
             // Act
-            examManager.AttendExam(0, user);
-            var userExams = examManager.GetUserExams(user, DateTime.Now, DateTime.Now.AddDays(1));
+            examManager.AttendExam(0, student);
+            var userExams = examManager.GetUserExams(student, DateTime.Now, DateTime.Now.AddDays(1));
 
             // Assert
             Assert.AreEqual(1, userExams.Count);
@@ -68,30 +68,30 @@ namespace ExamBooking.Tests{
         public void Test_AttendExam(){
             // Arrange
             var examManager = new ExamManager();
-            var user = new User("S12345", "John Doe");
+            var student = new Student(1,"john", "John Doe", 20, "he/him", "Computer Science", "password123");
             var exam = new Exam(101, "Math Exam", "Math Exam for Fall", DateTime.Now, DateTime.Now.AddHours(2), DateTime.Now.AddHours(3));
             examManager.CreateExam(exam);
 
             // Act
-            examManager.AttendExam(0, user);
+            examManager.AttendExam(0, student);
 
             // Assert
-            Assert.IsTrue(exam.Attendees.Contains(user));
+            Assert.IsTrue(exam.Attendees.Contains(student));
         }
         [TestMethod]
         public void Test_RemoveAttendee(){
             // Arrange
             var examManager = new ExamManager();
-            var user = new User("S12345", "John Doe");
+            var student = new Student(1,"john", "John Doe", 20, "he/him", "Computer Science", "password123");
             var exam = new Exam(101, "Math Exam", "Math Exam for Fall", DateTime.Now, DateTime.Now.AddHours(2), DateTime.Now.AddHours(3));
             examManager.CreateExam(exam);
-            examManager.AttendExam(0, user);
+            examManager.AttendExam(0, student);
 
             // Act
-            examManager.RemoveAttendee(0, user);
+            examManager.RemoveAttendee(0, student);
 
             // Assert
-            Assert.IsFalse(exam.Attendees.Contains(user));
+            Assert.IsFalse(exam.Attendees.Contains(student));
         }
 
 
