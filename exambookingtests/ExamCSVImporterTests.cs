@@ -52,6 +52,52 @@ namespace ExamBooking.Tests{
             // Assert
             Assert.AreEqual(0, exams.Count, "Malformed data should result in no valid exams being read.");
         }
+        [TestMethod]
+        public void Test_WriteToCSV_ValidData()
+        {
+            // Arrange
+            var examImporter = new ExamCSVImporter(testFilePath);
+            var examsToWrite = new List<Exam>
+            {
+                new Exam(101, "Math Exam", "Math Exam for Fall", DateTime.Now, DateTime.Now.AddHours(2), DateTime.Now.AddHours(3))
+            };
 
+            // Act
+            examImporter.WriteToCSV(examsToWrite);
+
+            // Assert
+            var writtenExams = File.ReadAllLines(testFilePath);
+            Assert.AreEqual(1, writtenExams.Length, "There should be one exam written to the file.");
+            Assert.IsTrue(writtenExams[0].Contains("Math Exam"), "The exam data should be correctly written to the CSV.");
+        }
+
+         [TestMethod]
+        public void Test_WriteToCSV_EmptyExamList()
+        {
+            // Arrange
+            var examImporter = new ExamCSVImporter(testFilePath);
+            var emptyExamList = new List<Exam>();
+
+            // Act
+            examImporter.WriteToCSV(emptyExamList);
+
+            // Assert
+            var writtenExams = File.ReadAllLines(testFilePath);
+            Assert.AreEqual(0, writtenExams.Length, "No exams should be written if the list is empty.");
+        }
+        [TestMethod]
+        public void Test_ReadFromCSV_WithExtraCommas()
+        {
+            // Arrange
+            File.WriteAllLines(testFilePath, new[] { "101, Math Exam, Math Exam for Fall, , , , , " });
+
+            var examImporter = new ExamCSVImporter(testFilePath);
+
+            // Act
+            List<Exam> exams = examImporter.ReadFromCSV();
+
+            // Assert
+            Assert.AreEqual(0, exams.Count, "Exams with extra commas should not be parsed successfully.");
+        }
     }
 }
