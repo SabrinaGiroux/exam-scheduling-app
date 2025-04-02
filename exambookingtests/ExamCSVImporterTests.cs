@@ -99,5 +99,41 @@ namespace ExamBooking.Tests{
             // Assert
             Assert.AreEqual(0, exams.Count, "Exams with extra commas should not be parsed successfully.");
         }
+        [TestMethod]
+        public void Test_ReadFromCSV_WithIncorrectDateFormat()
+        {
+            // Arrange
+            File.WriteAllLines(testFilePath, new[] { "101, Math Exam, Math Exam for Fall, invalidDate, , " });
+
+            var examImporter = new ExamCSVImporter(testFilePath);
+
+            // Act
+            List<Exam> exams = examImporter.ReadFromCSV();
+
+            // Assert
+            Assert.AreEqual(0, exams.Count, "The exam with an invalid date should not be parsed.");
+        }
+        [TestMethod]
+        public void Test_WriteToCSV_AppendsData()
+        {
+            // Arrange
+            var examImporter = new ExamCSVImporter(testFilePath);
+            var initialExams = new List<Exam>
+            {
+                new Exam(101, "Math Exam", "Math Exam for Fall", DateTime.Now, DateTime.Now.AddHours(2), DateTime.Now.AddHours(3))
+            };
+            examImporter.WriteToCSV(initialExams);
+
+            // Act
+            var additionalExams = new List<Exam>
+            {
+                new Exam(102, "History Exam", "History Exam for Fall", DateTime.Now.AddDays(1), DateTime.Now.AddDays(1).AddHours(2), DateTime.Now.AddDays(1).AddHours(3))
+            };
+            examImporter.WriteToCSV(additionalExams);
+
+            // Assert
+            var writtenExams = File.ReadAllLines(testFilePath);
+            Assert.AreEqual(2, writtenExams.Length, "Both exams should be in the file after appending.");
+        }
     }
 }
