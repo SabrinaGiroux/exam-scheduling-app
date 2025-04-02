@@ -33,7 +33,37 @@ namespace ExamBooking.Tests{
             Assert.AreEqual(updatedExam.EventTitle, exam.EventTitle);
             Assert.AreEqual(updatedExam.EventDescription, exam.EventDescription);
         }
+        [TestMethod]
+        public void Test_ViewExam(){
+            // Arrange
+            var examManager = new ExamManager();
+            var newExam = new Exam(101, "Math Exam", "Math Exam for Fall", DateTime.Now, DateTime.Now.AddHours(2), DateTime.Now.AddHours(3));
+            examManager.CreateExam(newExam);
 
+            // Act
+            var exam = examManager.ViewExam(101);
+
+            // Assert
+            Assert.AreEqual(newExam.ExamID, exam.ExamID);
+        }
+        [TestMethod]
+        public void Test_GetUserExams(){
+            // Arrange
+            var examManager = new ExamManager();
+            var user = new User("S12345", "John Doe");
+            var exam1 = new Exam(101, "Math Exam", "Math Exam for Fall", DateTime.Now, DateTime.Now.AddHours(2), DateTime.Now.AddHours(3));
+            var exam2 = new Exam(102, "History Exam", "History Exam for Fall", DateTime.Now.AddDays(1), DateTime.Now.AddDays(1).AddHours(2), DateTime.Now.AddDays(1).AddHours(3));
+            examManager.CreateExam(exam1);
+            examManager.CreateExam(exam2);
+
+            // Act
+            examManager.AttendExam(0, user);
+            var userExams = examManager.GetUserExams(user, DateTime.Now, DateTime.Now.AddDays(1));
+
+            // Assert
+            Assert.AreEqual(1, userExams.Count);
+            Assert.AreEqual(exam1.ExamID, userExams[0].ExamID);
+        }
 
     }
 }
