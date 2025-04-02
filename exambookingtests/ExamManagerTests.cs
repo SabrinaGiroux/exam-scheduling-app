@@ -64,6 +64,21 @@ namespace ExamBooking.Tests{
             Assert.AreEqual(1, userExams.Count);
             Assert.AreEqual(exam1.ExamID, userExams[0].ExamID);
         }
+        [TestMethod]
+        public void Test_AttendExam(){
+            // Arrange
+            var examManager = new ExamManager();
+            var user = new User("S12345", "John Doe");
+            var exam = new Exam(101, "Math Exam", "Math Exam for Fall", DateTime.Now, DateTime.Now.AddHours(2), DateTime.Now.AddHours(3));
+            examManager.CreateExam(exam);
+
+            // Act
+            examManager.AttendExam(0, user);
+
+            // Assert
+            Assert.IsTrue(exam.Attendees.Contains(user));
+        }
+
 
     }
 }
