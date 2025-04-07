@@ -8,6 +8,6 @@ build_property.PlatformNeutralAssembly =
 build_property.EnforceExtendedAnalyzerRules = 
 build_property._SupportedPlatformList = Linux,macOS,Windows
 build_property.RootNamespace = exambookingtests
-build_property.ProjectDir = h:\Programming04\Project\Milestone2\2025winter_csharp_project\exambookingtests\
+build_property.ProjectDir = /Users/sungeunkim/Documents/Dawson College/winter2025/Programming/Project/2025winter_csharp_project/exambookingtests/
 build_property.EnableComHosting = 
 build_property.EnableGeneratedComInterfaceComImportInterop = 
