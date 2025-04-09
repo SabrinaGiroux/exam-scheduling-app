@@ -15,7 +15,7 @@ namespace ExamBooking.Tests
             // arrange
             string filePath = "test-path-read";
             UserCSVImporter importer = new UserCSVImporter(filePath);
-            List<User> records = [new Student(1, "sdasd", "dsadsa", 17, "sdads", "dsadsa", "sdsads"), new Teacher(2, "sdasda", "dsadsad", 19, "dsadsaas",  "dsadsads")];
+            List<User> records = [new Student(1, "sdasd", "dsadsa", 17, "sdads", "dsadsa", "sdsads"), new Teacher(2, "sdasda", "dsadsad", 19, "dsadsaas", ["4:00-6:00"], "dsadsads", new ResourceManager())];
             importer.WriteToCSV(records);
 
             // act
