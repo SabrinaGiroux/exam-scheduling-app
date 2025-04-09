@@ -8,15 +8,17 @@ namespace ExamBooking.BusinessLogic
     {
         private readonly Teacher _teacher;
         private readonly ExamManager _examManager;
+        private readonly UserManager _userManager;
         //private readonly ResourceManager _resourceManager;
 
         //Initializes new TeacherActions
         // add in constructor: ResourceManager resourceManager
-        public TeacherActions(Teacher teacher, ExamManager examManager)
+        public TeacherActions(Teacher teacher, ExamManager examManager, UserManager userManager)
         {
             //Validate techer, examManager, and resourceManager are not null
             _teacher = teacher ?? throw new ArgumentNullException(nameof(teacher));
             _examManager = examManager ?? throw new ArgumentNullException(nameof(examManager));
+            _userManager = userManager ?? throw new ArgumentNullException(nameof(userManager));
             //_resourceManager = resourceManager ?? throw new ArgumentNullException(nameof(resourceManager));
 
         }
@@ -45,7 +47,7 @@ namespace ExamBooking.BusinessLogic
             foreach (var id in attendeeIds)
             {
                 // Using GetUserByUsername with id as a string
-                var user = UserManager.GetUserByUsername(id.ToString());
+                var user = _userManager.GetUserByUsername(id.ToString());
                 if (user != null)
                 {
                     //Add user to exam’s attendees
@@ -64,11 +66,11 @@ namespace ExamBooking.BusinessLogic
         public void DeleteUser(int userId)
         {
             //Retrieve the user by id by calling GetUserByUsername with id as string 
-            var user = UserManager.GetUserByUsername(userId.ToString());
+            var user = _userManager.GetUserByUsername(userId.ToString());
 
             // Delete the user from storage if found by calling UserManager.DeleteUser
             if (user != null)
-                UserManager.DeleteUser(user);
+                _userManager.DeleteUser(user);
         }
 
         ///Adds a new resource to the system

@@ -122,7 +122,7 @@ namespace ExamBooking.BusinessLogic
             if (newDescription != null) { this.Description = newDescription; }
 
             //Persists changes to csv
-            UserManager.UpdateUser(this);
+            // userManager.UpdateUser();
         }
 
 
@@ -130,7 +130,7 @@ namespace ExamBooking.BusinessLogic
         public void DeleteAccount()
         {
             ParticipatingExams.Clear();
-            UserManager.DeleteUser(this);
+            // !!!!! UserManager.DeleteUser(this);
         }
 
         // Adds an exam to the user's participation list
