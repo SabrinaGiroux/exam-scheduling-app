@@ -77,7 +77,7 @@ namespace ExamBooking
                     }
                     Console.Write("Enter pronouns: ");
                     string? pronouns = Console.ReadLine();
-                    Console.Write("Enter role (Student/Teacher/Admin): ");
+                    Console.Write("Enter role (Student/Teacher): ");
                     string? role = Console.ReadLine();
                     Console.Write("Enter password: ");
                     string? password = Console.ReadLine();
@@ -121,9 +121,9 @@ namespace ExamBooking
                 Console.WriteLine("(3) Book an exam");
                 Console.WriteLine("(4) Update password");
                 Console.WriteLine("(5) Delete my account");
-                Console.WriteLine(" (6) Logout");
+                Console.WriteLine("(6) Logout");
                 
-                if (currentUser.Role == "Teacher" || currentUser.Role == "Admin") {
+                if (currentUser.Role == "Teacher") {
                     Console.WriteLine(" (7) Create a new exam");
                 }
 
@@ -171,7 +171,7 @@ namespace ExamBooking
                     loggedOn = false;
 
                 }
-                else if (choice == "7" && (currentUser.Role == "Admin" || currentUser.Role == "Teacher")){
+                else if (choice == "7" && currentUser.Role == "Teacher"){
                     // Create a new exam
                     Console.Write("Enter exam id: ");
                     int examId = Int32.Parse(Console.ReadLine());

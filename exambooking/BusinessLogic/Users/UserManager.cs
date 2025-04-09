@@ -9,16 +9,20 @@ namespace ExamBooking.BusinessLogic
     /// </summary>
     public static class UserManager
     {
-
+        private static UserCSVImporter userImporter = new UserCSVImporter("./Data/user.csv");
+        
+        internal static List<User> users = userImporter.ReadFromCSV();
+        /*
         private readonly ExamBookingContext _context;
 
         public UserManager(ExamBookingContext context)
         {
             _context = context;
         }
+        */
 
         /// <summary>
-        ///Registers a new user as a Student or Teacher or Admin
+        ///Registers a new user as a Student or Teacher
         /// </summary>
         public static bool RegisterUser(int userID, string username, string name, int age, string pronouns, string role, string password,
                                         string program = null, string[] workingHours = null, ResourceManager resourceManager = null)
@@ -35,7 +39,6 @@ namespace ExamBooking.BusinessLogic
             {
                 "Student" => CreateUser(userID, username, name, age, pronouns, role, password),
                 "Teacher" => CreateUser(userID, username, name, age, pronouns, role, password),
-                "Admin" => CreateUser(userID, username, name, age, pronouns, role, password),
                 _ => null
             };
 
@@ -112,10 +115,6 @@ namespace ExamBooking.BusinessLogic
             }
             else if (role == "Teacher")
             {
-                newUser = new Teacher(userID, username, name, age, pronouns, hashedPassword);
-            }
-            else if (role == "Admin")
-            {
                 Console.Write("Please enter your working hours (seperated by commas): ");
                 string? workingHoursInput = Console.ReadLine();
 
@@ -126,8 +125,8 @@ namespace ExamBooking.BusinessLogic
 
                 string[] workingHours = workingHoursInput.Split(",");
 
-                // Temporarily set the admin's resource manager to an empty list since not sure how we'll store that, maybe resourceManager id?
-                newUser = new Admin(userID, username, name, age, pronouns, workingHours, hashedPassword, new ResourceManager());
+                // Temporarily set the teacher's resource manager to an empty list since not sure how we'll store that, maybe resourceManager id?
+                newUser = new Teacher(userID, username, name, age, pronouns, workingHours, hashedPassword, new ResourceManager());
             }
 
             return newUser;
