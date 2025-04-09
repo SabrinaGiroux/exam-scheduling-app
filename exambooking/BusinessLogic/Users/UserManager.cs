@@ -10,9 +10,12 @@ namespace ExamBooking.BusinessLogic
     public static class UserManager
     {
 
-        private static UserCSVImporter userImporter = new UserCSVImporter("./Data/user.csv");
-        
-        internal static List<User> users = userImporter.ReadFromCSV();
+        private readonly ExamBookingContext _context;
+
+        public UserManager(ExamBookingContext context)
+        {
+            _context = context;
+        }
 
         /// <summary>
         ///Registers a new user as a Student or Teacher or Admin
