@@ -7,7 +7,7 @@ namespace ExamBooking.BusinessLogic
     // <summary>
     /// This class manages operations related to user accounts
     /// </summary>
-    public static class UserManager
+    public class UserManager
     {
         private static UserCSVImporter userImporter = new UserCSVImporter("./Data/user.csv");
         
@@ -21,10 +21,12 @@ namespace ExamBooking.BusinessLogic
         }
         */
 
+        //private static List<User> users = new List<User>();
+
         /// <summary>
         ///Registers a new user as a Student or Teacher
         /// </summary>
-        public static bool RegisterUser(int userID, string username, string name, int age, string pronouns, string role, string password,
+        public bool RegisterUser(int userID, string username, string name, int age, string pronouns, string role, string password,
                                         string program = null, string[] workingHours = null, ResourceManager resourceManager = null)
         {
 
@@ -44,14 +46,14 @@ namespace ExamBooking.BusinessLogic
 
             if (newUser == null) return false;
             users.Add(newUser);
-            userImporter.WriteToCSV(users);
+            // add to database
             return true;
         }
 
         /// <summary>
         /// Checks username and password to existing data to login a user
         /// </summary>
-        public static User? Login(string username, string password)
+        public User? Login(string username, string password)
         {
             bool validLogin = false;
             // 1. Check if user exists
@@ -153,8 +155,7 @@ namespace ExamBooking.BusinessLogic
             //Replace the old user with the updated user
             users[index] = updatedUser;
 
-            //Write the updated list back to CSV
-            userImporter.WriteToCSV(users);
+            // Add to database
             return true;
         }
 
@@ -178,8 +179,7 @@ namespace ExamBooking.BusinessLogic
             // Remove the user from the list
             users.Remove(userToDelete);
 
-            //Write the updated list back to CSV
-            userImporter.WriteToCSV(users);
+            // Add to database
             return true;
         }
     }
