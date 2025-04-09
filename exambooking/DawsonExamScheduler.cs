@@ -1,11 +1,13 @@
 namespace ExamBooking
 {
     using ExamBooking.BusinessLogic;
+    using ExamBooking.Data;
 
     // Main app for the Dawson Exam Scheduler application
     public class DawsonExamScheduler
     {
-
+        private static ExamBookingContext context = new ExamBookingContext();
+        private static UserManager userManager = new UserManager(context);
         private static ExamManager examManager = new ExamManager();
         private static User? currentUser;
         // Author: Sungeun Kim 
@@ -40,7 +42,7 @@ namespace ExamBooking
                     }
 
                     //Attempt login using UserManager
-                    User? user = UserManager.Login(username, password);
+                    User? user = userManager.Login(username, password);
                     if (user != null)
                     {
                         Console.WriteLine($"Login successful. Welcome, {user.Name} | ({user.Role}).");
@@ -91,7 +93,7 @@ namespace ExamBooking
                     }
 
                     // Attempt registration using UserManager
-                    bool registered = UserManager.RegisterUser(userID, username, name, age, pronouns, role, password);
+                    bool registered = userManager.RegisterUser(userID, username, name, age, pronouns, role, password);
                     if (registered)
                     {
                         Console.WriteLine("Registration successful");
