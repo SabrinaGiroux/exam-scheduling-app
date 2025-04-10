@@ -90,7 +90,7 @@ namespace ExamBooking.Data {
                 // fields[0]: id, [1]: username, [2]: name, [3]: age, [4]: pronouns, [6]: workingHours, [7]: password
                 string[] workingHours = fields[6].Split(',');
 
-                newUser = new Teacher(Convert.ToInt32(fields[0]), fields[1], fields[2], Convert.ToInt32(fields[3]), fields[4], workingHours, fields[7], new ResourceManager());
+                newUser = new Teacher(Convert.ToInt32(fields[0]), fields[1], fields[2], Convert.ToInt32(fields[3]), fields[4], workingHours, fields[7]);
             }
             
             return newUser;

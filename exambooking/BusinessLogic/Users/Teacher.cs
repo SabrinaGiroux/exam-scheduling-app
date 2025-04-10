@@ -12,16 +12,18 @@ namespace ExamBooking.BusinessLogic
         //Array of working hours. for example, "08:30-11:30", "13:00-16:00", "16:00-18:00"
         public string[] WorkingHours { get; set; }
 
-        public Teacher(int userID, string username, string name, int age, string pronouns, string[] workingHours, string hashedPassword, ResourceManager resourceManager)
+        public Teacher(int userID, string username, string name, int age, string pronouns, string[] workingHours, string hashedPassword)
                     : base(userID, username, name, age, pronouns, "", hashedPassword)
         {
             this.WorkingHours = workingHours;
 
-            if (resourceManager == null)
-            {
-                throw new ArgumentNullException(nameof(resourceManager));
-            }
-            _resourceManager = resourceManager;
+            // if (resourceManager == null)
+            // {
+            //     throw new ArgumentNullException(nameof(resourceManager));
+            // }
+            // !!TODO: Figure out how to map objects in EF database. Having resource manager in the constructor
+            // currently causes an error
+            _resourceManager = new ResourceManager();
         }
 
         //Checks if the admin is available during a time range

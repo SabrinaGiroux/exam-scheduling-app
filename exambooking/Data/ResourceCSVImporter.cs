@@ -55,7 +55,7 @@ namespace ExamBooking.Data
 
                 // Dummy values for required fields
                 DateTime dummyExpiry = DateTime.Now.AddYears(1);
-                Teacher dummyTeacher = new Teacher(0, "staff", "Staff", 30, "he/him", new[] { "08:00-17:00" }, "dummyPassword", new ResourceManager());
+                Teacher dummyTeacher = new Teacher(0, "staff", "Staff", 30, "he/him", new[] { "08:00-17:00" }, "dummyPassword");
 
                 // Create ExaminationRoom with full constructor
                 var room = new ExaminationRoom(id, name, type, quantity, isAvailable, category, capacity, dummyExpiry, dummyTeacher);

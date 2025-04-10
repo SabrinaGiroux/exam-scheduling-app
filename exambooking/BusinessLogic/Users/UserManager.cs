@@ -127,7 +127,7 @@ namespace ExamBooking.BusinessLogic
 
                 string[] workingHours = workingHoursInput.Split(",");
 
-                newUser = new Teacher(userID, username, name, age, pronouns, workingHours, hashedPassword, new ResourceManager());
+                newUser = new Teacher(userID, username, name, age, pronouns, workingHours, hashedPassword);
             }
 
             return newUser;
