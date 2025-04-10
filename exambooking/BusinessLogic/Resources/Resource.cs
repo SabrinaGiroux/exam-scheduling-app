@@ -17,34 +17,34 @@ namespace ExamBooking.BusinessLogic
         public string Type { get; set; }
 
         //Quantity of the resource
-        //public int Quantity { get; set; }
+        public int Quantity { get; set; }
 
         // Indicates if the resource is currently available
-        //public bool IsAvailable { get; set; }
+        public bool IsAvailable { get; set; }
 
         // Category of the resource
-        //public string Category { get; set; }
+        public string Category { get; set; }
 
         // Capacity of the resourc, especially, for classroom, lab, gym
-        //public int? Capacity { get; set; }
+        public int? Capacity { get; set; }
 
         public DateTime ExpiryDate { get; set; }
         //public List<Exam> ReservedFor { get; } = new List<Exam>();
         public Teacher Staff { get; set; }
         //Constructor to initialize a resource
-        public Resource (int id, string name, string type, DateTime expiryDate)
+        public Resource(int id, string name, string type, int quantity, bool isAvailable, string category, int? capacity, DateTime expiryDate)
         {
             ResourceID = id;
             Name = name;
             Type = type;
-            // Quantity = quantity;
-            // IsAvailable = isAvailable;
-            // Category = category;
-            // Capacity = capacity;
+            Quantity = quantity;
+            IsAvailable = isAvailable;
+            Category = category;
+            Capacity = capacity;
             ExpiryDate = expiryDate;
         }
 
-        public abstract bool IsAvailable(DateTime startTime, DateTime endTime);
+        public abstract bool IsAvailableDuring(DateTime startTime, DateTime endTime);
     }
 }
 

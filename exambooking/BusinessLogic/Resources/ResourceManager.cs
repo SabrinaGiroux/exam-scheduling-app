@@ -3,48 +3,50 @@ using System.Collections.Generic;
 namespace ExamBooking.BusinessLogic
 {
 
-public class ResourceManager
-{
-    private List<Resource> _resources = new List<Resource>();
-    private List<Exam> exams = new List<Exam>();
-    public void AddResource(Resource resource, Teacher staff)
+    public class ResourceManager
     {
-        if (staff is null)
+        private List<Resource> _resources = new List<Resource>();
+        private List<Exam> exams = new List<Exam>();
+        public void AddResource(Resource resource, Teacher staff)
         {
-            throw new ArgumentException("Only staff can add resources");
-        }
-        
-        resource.Staff = staff;
-        _resources.Add(resource);
-    }
-
-    public List<Resource> GetResourcesByType(string type)
-    {
-        return _resources.FindAll(r => r.Type == type);
-    }
-
-    public Resource? GetResourceById(int resourceId)
-    {
-        return _resources.Find(r => r.ResourceID == resourceId);
-    }
-
-    public List<Resource> GetAvailableRooms(DateTime startTime, DateTime endTime)
-    {
-        List<Resource> availableRooms = new List<Resource>();
-
-    // Loop through all resources
-        foreach (var resource in _resources){
-        // Check if the current resource is an ExaminationRoom
-            if (resource is ExaminationRoom room && room.IsAvailable(startTime, endTime)){
-            // Add it to the available rooms list
-                availableRooms.Add(room);
+            if (staff is null)
+            {
+                throw new ArgumentException("Only staff can add resources");
             }
+
+            resource.Staff = staff;
+            _resources.Add(resource);
         }
 
-    // Return the list of available rooms
-        return availableRooms;
+        public List<Resource> GetResourcesByType(string type)
+        {
+            return _resources.FindAll(r => r.Type == type);
+        }
+
+        public Resource? GetResourceById(int resourceId)
+        {
+            return _resources.Find(r => r.ResourceID == resourceId);
+        }
+
+        public List<Resource> GetAvailableRooms(DateTime startTime, DateTime endTime)
+        {
+            List<Resource> availableRooms = new List<Resource>();
+
+            // Loop through all resources
+            foreach (var resource in _resources)
+            {
+                // Check if the current resource is an ExaminationRoom
+                if (resource is ExaminationRoom room && room.IsAvailableDuring(startTime, endTime))
+                {
+                    // Add it to the available rooms list
+                    availableRooms.Add(room);
+                }
+            }
+
+            // Return the list of available rooms
+            return availableRooms;
+        }
     }
-}
     // ///Author; SungeunKim 
     // /// 3/20/2025
     // // <summary>

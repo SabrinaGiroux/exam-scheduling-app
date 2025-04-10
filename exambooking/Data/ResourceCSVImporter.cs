@@ -45,15 +45,21 @@ namespace ExamBooking.Data
                 {
                     continue;
                 }
-                string id = fields[0];
+                int id = int.Parse(fields[0]);
                 string name = fields[1];
                 string type = fields[2];
                 int quantity = int.Parse(fields[3]);
                 bool isAvailable = bool.Parse(fields[4]);
                 string category = fields[5];
-                int capacity = string.IsNullOrWhiteSpace(fields[6]) ? 0 : int.Parse(fields[6]);
+                int? capacity = string.IsNullOrWhiteSpace(fields[6]) ? null : int.Parse(fields[6]);
 
-                resources.Add(new Resource(id, name, type, quantity, isAvailable, category, capacity));
+                // Dummy values for required fields
+                DateTime dummyExpiry = DateTime.Now.AddYears(1);
+                Teacher dummyTeacher = new Teacher(0, "staff", "Staff", 30, "he/him", new[] { "08:00-17:00" }, "dummyPassword", new ResourceManager());
+
+                // Create ExaminationRoom with full constructor
+                var room = new ExaminationRoom(id, name, type, quantity, isAvailable, category, capacity, dummyExpiry, dummyTeacher);
+                resources.Add(room);
             }
 
             return resources;
