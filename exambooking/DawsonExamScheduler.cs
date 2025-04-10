@@ -126,7 +126,9 @@ namespace ExamBooking
                 Console.WriteLine("(6) Logout");
                 
                 if (currentUser.Role == "Teacher") {
-                    Console.WriteLine(" (7) Create a new exam");
+                    Console.WriteLine("(7) Create a new exam");
+                    Console.WriteLine("(8) View all resources");
+                    Console.WriteLine("(9) Add resource");
                 }
 
                 string? choice = Console.ReadLine();
