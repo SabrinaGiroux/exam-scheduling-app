@@ -1,4 +1,7 @@
+using System.Reflection.Metadata;
+using System.Reflection.Metadata.Ecma335;
 using ExamBooking.Data;
+using SQLitePCL;
 namespace ExamBooking.BusinessLogic
 {
 
@@ -11,17 +14,13 @@ namespace ExamBooking.BusinessLogic
     {
         private static UserCSVImporter userImporter = new UserCSVImporter("./Data/user.csv");
         
-        internal static List<User> users = userImporter.ReadFromCSV();
-        /*
         private readonly ExamBookingContext _context;
 
         public UserManager(ExamBookingContext context)
         {
             _context = context;
         }
-        */
-
-        //private static List<User> users = new List<User>();
+        
 
         /// <summary>
         ///Registers a new user as a Student or Teacher
@@ -29,7 +28,7 @@ namespace ExamBooking.BusinessLogic
         public bool RegisterUser(int userID, string username, string name, int age, string pronouns, string role, string password,
                                         string program = null, string[] workingHours = null, ResourceManager resourceManager = null)
         {
-
+            List<User> users = GetAllUsers();
             //This checks if any user in the users list has a matching UserID or Username
             if (users.Any(u => u.UserID == userID || u.Username == username))
             {
@@ -45,8 +44,12 @@ namespace ExamBooking.BusinessLogic
             };
 
             if (newUser == null) return false;
-            users.Add(newUser);
-            // add to database
+
+
+            // Add to database 
+            _context.Users.Add(newUser);
+            _context.SaveChanges();
+
             return true;
         }
 
@@ -57,7 +60,7 @@ namespace ExamBooking.BusinessLogic
         {
             bool validLogin = false;
             // 1. Check if user exists
-            User? currentUser = UserManager.GetUserByUsername(username);
+            User? currentUser = this.GetUserByUsername(username);
 
             // Check password using Authenticate method
             if (currentUser != null)
@@ -76,28 +79,25 @@ namespace ExamBooking.BusinessLogic
         }
 
         /// <summary>
-        /// Retrieves a user from the csv file by username
+        /// Retrieves a user from the database by username
         /// </summary>
-        public static User? GetUserByUsername(string username)
+        public User? GetUserByUsername(string username)
         {
-            User? userToFind = null;
-
-            // Check list to find a match by username
-            foreach (User u in users)
-            {
-                if (u.Username == username)
-                {
-                    userToFind = u;
-                }
-            }
+            User? userToFind = _context.Users.Single(u => u.Username == username);
 
             return userToFind;
         }
 
+        public List<User> GetAllUsers()
+        {
+           List<User> listUsers = _context.Users.ToList();
+           return listUsers;
+        }
+
         /// <summary>
-        /// Stores a new user in the csv file
+        /// Returns a created user depending on if they are a teacher or student
         /// </summary>
-        internal static User? CreateUser(int userID, string username, string name, int age, string pronouns, string role, string password)
+        internal User? CreateUser(int userID, string username, string name, int age, string pronouns, string role, string password)
         {
             // Hash the user's input password
             string hashedPassword = PasswordAuthenticator.HashPassword(password);
@@ -127,7 +127,6 @@ namespace ExamBooking.BusinessLogic
 
                 string[] workingHours = workingHoursInput.Split(",");
 
-                // Temporarily set the teacher's resource manager to an empty list since not sure how we'll store that, maybe resourceManager id?
                 newUser = new Teacher(userID, username, name, age, pronouns, workingHours, hashedPassword, new ResourceManager());
             }
 
@@ -135,51 +134,28 @@ namespace ExamBooking.BusinessLogic
         }
 
         /// <summary>
-        /// Updates a user's profile info in the csv by replacing the existing record
+        /// Updates a user's profile info in the database
         /// </summary>
-        /// <param> updatedUser: The user to update </param>
-        /// <returns> True if update succeeds, false if user not found</returns>
-        public static bool UpdateUser(User updatedUser)
+        /// <returns> True if update succeeds, false if error saving changes</returns>
+        public bool UpdateUser()
         {
-            if (updatedUser == null) return false;
-
-            //Find the user to update by userid
-            int index = users.FindIndex(u => u.UserID == updatedUser.UserID);
-
-            // Retun false when user not found
-            if (index == -1)
-            {
-                return false;
-            }
-
-            //Replace the old user with the updated user
-            users[index] = updatedUser;
-
-            // Add to database
+            // Since the DbSet sees the user has been changed, we only need to save changes
+            _context.SaveChanges();
             return true;
         }
 
         /// <summary>
-        /// Delete a user account from csv
+        /// Delete a user account from the database
         /// </summary>
         /// <param> delUser: The user to delete</param>
         /// <returns> True if deletion succeeds, false if user not found</returns>
-        public static bool DeleteUser(User delUser)
+        public bool DeleteUser(User delUser)
         {
             if (delUser == null) return false;
+            
+            _context.Remove(delUser);
+            _context.SaveChanges();
 
-            //Find the user to delete using Find
-            User? userToDelete = users.Find(u => u.UserID == delUser.UserID);
-            // Retun false when user not found
-            if (userToDelete == null)
-            {
-                return false;
-            }
-
-            // Remove the user from the list
-            users.Remove(userToDelete);
-
-            // Add to database
             return true;
         }
     }

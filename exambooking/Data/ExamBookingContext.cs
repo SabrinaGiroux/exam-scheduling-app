@@ -3,10 +3,10 @@ using ExamBooking.BusinessLogic;
 
 namespace ExamBooking.Data;
 public class ExamBookingContext : DbContext {
-    public DbSet<User> Users;
-    public DbSet<Exam> Exams;
+    public DbSet<User> Users {get; set;}
+    public DbSet<Exam> Exams {get; set;}
 
-    public DbSet<Resource> Resources;
+    public DbSet<Resource> Resources {get; set;}
 
     public string DbPath;
      public string MigrationsDirectory;

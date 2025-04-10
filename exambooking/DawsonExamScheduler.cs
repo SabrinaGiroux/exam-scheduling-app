@@ -7,7 +7,7 @@ namespace ExamBooking
     public class DawsonExamScheduler
     {
         private static ExamBookingContext context = new ExamBookingContext();
-        private static UserManager userManager = new UserManager();
+        private static UserManager userManager = new UserManager(context);
         private static ExamManager examManager = new ExamManager();
         private static User? currentUser;
         // Author: Sungeun Kim 
