@@ -5,12 +5,14 @@ namespace ExamBooking.BusinessLogic
     {
 
         public int MaximumConcurrentUses { get; set; } = 1;
-        public List<Exam> CurrentBookings { get; } = new List<Exam>();
-        public ExaminationRoom(int id, string name, string type, int quantity, bool isAvailable, string category, int? capacity, DateTime expiryDate, Teacher staff)
-            : base(id, name, type, quantity, isAvailable, category, capacity, expiryDate)
+        public List<Exam> CurrentBookings { get; set; } = new List<Exam>();
+        
+        public ExaminationRoom(string name, string type, int quantity, bool isAvailable, string category, int? capacity, DateTime expiryDate)
+            : base(name,  "Reusable", quantity, isAvailable, category, capacity, expiryDate)
         {
-            Staff = staff;
-            Type = "Reusable";
+            // !!! COMMENTED OUT !! need to figure out how to map teacher object to fit with Resource. 
+            // for some reason it throws an error currently
+            // Staff = new Teacher();
         }
 
 

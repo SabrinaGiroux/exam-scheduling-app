@@ -31,11 +31,13 @@ namespace ExamBooking.BusinessLogic
 
         public DateTime ExpiryDate { get; set; }
         //public List<Exam> ReservedFor { get; } = new List<Exam>();
-        public Teacher Staff { get; set; }
+       
+        /* !! COMMENTED OUT
+        public Teacher Staff { get; set; }*/
+
         //Constructor to initialize a resource
-        public Resource(int id, string name, string type, int quantity, bool isAvailable, string category, int? capacity, DateTime expiryDate)
+        public Resource(string name, string type, int quantity, bool isAvailable, string category, int? capacity, DateTime expiryDate)
         {
-            ResourceID = id;
             Name = name;
             Type = type;
             Quantity = quantity;

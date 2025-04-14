@@ -14,7 +14,8 @@ namespace ExamBooking.BusinessLogic
                 throw new ArgumentException("Only staff can add resources");
             }
 
-            resource.Staff = staff;
+            // !! COMMENETED OUT
+            // resource.Staff = staff;
             _resources.Add(resource);
         }
 

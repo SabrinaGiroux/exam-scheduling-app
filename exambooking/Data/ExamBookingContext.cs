@@ -8,8 +8,6 @@ namespace ExamBooking.Data;
 public class ExamBookingContext : DbContext
 {
     public DbSet<User> Users { get; set; }
-    public DbSet<Student> Students { get; set; }
-    public DbSet<Teacher> Teachers { get; set; }
     public DbSet<Exam> Exams { get; set; }
     public DbSet<Resource> Resources { get; set; }
 
@@ -32,6 +30,10 @@ public class ExamBookingContext : DbContext
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
+        modelBuilder.Entity<Resource>()
+            .HasDiscriminator<string>("ResourceType")
+            .HasValue<ExaminationRoom>("ExaminationRoom");
+
         modelBuilder.Entity<User>()
             .HasDiscriminator<string>("UserType")
             .HasValue<Student>("Student")
