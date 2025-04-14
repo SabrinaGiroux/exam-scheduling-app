@@ -1,6 +1,7 @@
 using ExamBooking.Data;
+using ExamBooking.BusinessLogic.Users;
 
-namespace ExamBooking.BusinessLogic
+namespace ExamBooking.BusinessLogic.Users
 {
 
     /// Author: Sungeun & Sabrina
@@ -10,7 +11,7 @@ namespace ExamBooking.BusinessLogic
     /// </summary>
     public abstract class User : IUserOperations
     {
-        // Unique user ID
+        // Unique user ID - PRIMARY KEY
         public int UserID { get; set; }
 
         //User's login username
@@ -31,34 +32,19 @@ namespace ExamBooking.BusinessLogic
         // Student OR Teacher
         public string Role { get; protected set; }
 
-        public string HashedPassword { get; private set; }
+        public string HashedPassword { get; protected set; }
 
         //List of exams the user is participating in
-        public List<Exam> ParticipatingExams { get; set; } = new List<Exam>();
+        public List<Exam> ParticipatingExams { get; set; } = new();
+
+        public User() { }
+
 
         /// <summary>
         /// Constructor to initialize user attributes
         /// </summary>
-        public User(int userID, string username, string name, int age, string pronouns, string description, string password)
+        public User(int userID, string username, string name, int age, string pronouns, string description, string role, string password)
         {
-            // Validation for properties to throw ArgumentException, not returning error
-            if (userID < 0)
-            {
-                throw new ArgumentException("User ID cannot be negative");
-            }
-            if (string.IsNullOrWhiteSpace(username))
-            {
-                throw new ArgumentException("Username cannot be empty.");
-            }
-            if (string.IsNullOrWhiteSpace(name))
-            {
-                throw new ArgumentException("Name cannot be empty");
-            }
-            if (age < 0)
-            {
-                throw new ArgumentException("Age cannot be negative");
-            }
-
             // Validation for properties to throw ArgumentException, not returning error
             if (userID < 0)
             {
@@ -83,11 +69,10 @@ namespace ExamBooking.BusinessLogic
             this.Age = age;
             this.Pronouns = pronouns;
             this.Description = description;
-            // this HashedPassword is already hashed by UserManager
+            this.Role = role;
             // this HashedPassword is already hashed by UserManager
             this.HashedPassword = password;
             // GetType() gets the name of the base class, while Name gets the name of the subclass
-            this.Role = this.GetType().Name;
         }
 
         /// <summary>
@@ -147,6 +132,7 @@ namespace ExamBooking.BusinessLogic
         {
             ParticipatingExams.Remove(examToRemove);
         }
+
 
         // Returns a string representation of the user
         public override string ToString()

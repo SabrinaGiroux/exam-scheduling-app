@@ -1,6 +1,7 @@
 namespace ExamBooking
 {
     using ExamBooking.BusinessLogic;
+    using ExamBooking.BusinessLogic.Users;
     using ExamBooking.Data;
 
     // Main app for the Dawson Exam Scheduler application
@@ -114,33 +115,39 @@ namespace ExamBooking
         }
 
 
-        public static void ShowUserMenu(){
+        public static void ShowUserMenu()
+        {
             bool loggedOn = true;
 
-            while (loggedOn) {
+            while (loggedOn)
+            {
                 Console.WriteLine("(1) See all exams");
                 Console.WriteLine("(2) See your exams");
                 Console.WriteLine("(3) Book an exam");
                 Console.WriteLine("(4) Update password");
                 Console.WriteLine("(5) Delete my account");
                 Console.WriteLine("(6) Logout");
-                
-                if (currentUser.Role == "Teacher") {
+
+                if (currentUser.Role == "Teacher")
+                {
                     Console.WriteLine("(7) Create a new exam");
                     Console.WriteLine("(8) View all resources");
                     Console.WriteLine("(9) Add resource");
                 }
 
                 string? choice = Console.ReadLine();
-                if (choice == "1"){
+                if (choice == "1")
+                {
                     // See a list of all the exams
                     Console.WriteLine(examManager.ViewAllExams());
                 }
-                else if (choice == "2"){
-                   // See a list of the current user's exams
-                   Console.WriteLine(examManager.GetUserExams(currentUser, DateTime.Now, DateTime.Now.AddDays(32)));
+                else if (choice == "2")
+                {
+                    // See a list of the current user's exams
+                    Console.WriteLine(examManager.GetUserExams(currentUser, DateTime.Now, DateTime.Now.AddDays(32)));
                 }
-                else if (choice == "3" && currentUser.Role == "Student"){
+                else if (choice == "3" && currentUser.Role == "Student")
+                {
                     // Book an exam
                     StudentActions studentActions = new StudentActions((Student)currentUser, examManager);
 
@@ -149,33 +156,38 @@ namespace ExamBooking
                     int examId = Convert.ToInt32(Console.ReadLine());
 
                     studentActions.RegisterForExam(examId);
-        
+
                 }
-                else if (choice == "4"){
+                else if (choice == "4")
+                {
                     // Update the user's password
                     Console.WriteLine("Please enter your new password: ");
                     string? newPassword = Console.ReadLine();
 
                     currentUser.UpdateProfile(null, null, 0, null, newPassword, null);
                 }
-                else if (choice == "5"){
+                else if (choice == "5")
+                {
                     // Confirm deletion and delete user's account if they accept
                     Console.WriteLine("Are you sure you'd like to delete your account? (y/n)");
                     string? confirm = Console.ReadLine();
-                    if (confirm == "y"){ 
+                    if (confirm == "y")
+                    {
                         currentUser.DeleteAccount();
                         Console.WriteLine("Your account has been deleted.");
                         loggedOn = false;
                     }
 
                 }
-                else if (choice == "6"){
+                else if (choice == "6")
+                {
                     // Log out user
                     Console.WriteLine("Logging out... ");
                     loggedOn = false;
 
                 }
-                else if (choice == "7" && currentUser.Role == "Teacher"){
+                else if (choice == "7" && currentUser.Role == "Teacher")
+                {
                     // Create a new exam
                     Console.Write("Enter exam id: ");
                     int examId = Int32.Parse(Console.ReadLine());
@@ -191,12 +203,13 @@ namespace ExamBooking
                     DateTime startTime = DateTime.Parse(Console.ReadLine());
                     Console.Write("Enter exam end time:");
                     DateTime endTime = DateTime.Parse(Console.ReadLine());
-                     
+
 
                     Exam newExam = new Exam(examId, examTitle, description, date, startTime, endTime);
                     examManager.CreateExam(newExam);
                 }
-                else {
+                else
+                {
                     Console.WriteLine("Invalid choice. Please enter a valid number.");
                 }
             }

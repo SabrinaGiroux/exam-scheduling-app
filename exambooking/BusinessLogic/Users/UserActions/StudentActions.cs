@@ -1,3 +1,4 @@
+using ExamBooking.BusinessLogic.Users;
 using ExamBooking.Data;
 
 namespace ExamBooking.BusinessLogic

@@ -1,3 +1,5 @@
+using ExamBooking.BusinessLogic.Users;
+
 namespace ExamBooking.BusinessLogic
 {
     ///Author: Sungeun Kim 

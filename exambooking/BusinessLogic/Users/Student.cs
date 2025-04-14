@@ -1,3 +1,5 @@
+using ExamBooking.BusinessLogic.Users;
+
 namespace ExamBooking.BusinessLogic
 {
     /// Author: Sungeun & Sabrina
@@ -9,11 +11,13 @@ namespace ExamBooking.BusinessLogic
         // Student's program
         public string Program { get; set; }
 
+        public Student() { }
+
         /// <summary>
         /// Constructor for creating a student
         /// </summary>
-        public Student(int userID, string username, string name, int age, string pronouns, string program, string password)
-            : base(userID, username, name, age, pronouns, "", password)
+        public Student(int userID, string username, string name, int age, string pronouns, string description, string password, string program)
+            : base(userID, username, name, age, pronouns, description, "Student", password)
         {
             // use this method: IsNullOrWhiteSpace to check if program is null, empty, or consists only of white space characters -- from learn.microsoft.com
             if (string.IsNullOrWhiteSpace(program)) throw new ArgumentException("Program should not be empty");
@@ -27,6 +31,7 @@ namespace ExamBooking.BusinessLogic
             return $"{base.ToString()}, Program: {Program}";
         }
 
+        /*!!! COMMENTED
         /// <summary>
         /// Updates student's program
         /// </summary>
@@ -34,5 +39,6 @@ namespace ExamBooking.BusinessLogic
         {
             this.Program = newProgram;
         }
+        */
     }
 }

@@ -1,3 +1,4 @@
+using ExamBooking.BusinessLogic.Users;
 using ExamBooking.Data;
 
 namespace ExamBooking.BusinessLogic
@@ -9,7 +10,7 @@ namespace ExamBooking.BusinessLogic
     /// </summary>
     public class Exam
     {
-        public static UserCSVImporter userImporter = new UserCSVImporter("./Data/user.csv");
+        //public static UserCSVImporter userImporter = new UserCSVImporter("./Data/user.csv");
         // Unique identifier for the exam
         public int ExamID { get; set; }
 

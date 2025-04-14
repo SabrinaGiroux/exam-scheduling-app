@@ -1,5 +1,6 @@
 using System.Reflection.Metadata;
 using System.Reflection.Metadata.Ecma335;
+using ExamBooking.BusinessLogic.Users;
 using ExamBooking.Data;
 using SQLitePCL;
 namespace ExamBooking.BusinessLogic
@@ -12,44 +13,26 @@ namespace ExamBooking.BusinessLogic
     /// </summary>
     public class UserManager
     {
-        private static UserCSVImporter userImporter = new UserCSVImporter("./Data/user.csv");
-        
+        //private static UserCSVImporter userImporter = new UserCSVImporter("./Data/user.csv");
+
         private readonly ExamBookingContext _context;
 
         public UserManager(ExamBookingContext context)
         {
             _context = context;
         }
-        
+
 
         /// <summary>
         ///Registers a new user as a Student or Teacher
         /// </summary>
-        public bool RegisterUser(int userID, string username, string name, int age, string pronouns, string role, string password,
-                                        string program = null, string[] workingHours = null, ResourceManager resourceManager = null)
+        public bool RegisterUser(User newUser)
         {
-            List<User> users = GetAllUsers();
-            //This checks if any user in the users list has a matching UserID or Username
-            if (users.Any(u => u.UserID == userID || u.Username == username))
-            {
+            if (_context.Users.Any(u => u.UserID == newUser.UserID || u.Username == newUser.Username))
                 return false;
-            }
 
-            //This uses switch with ternary operators to create the appropriate user type, returning null if required parameters are missing
-            User? newUser = role switch
-            {
-                "Student" => CreateUser(userID, username, name, age, pronouns, role, password),
-                "Teacher" => CreateUser(userID, username, name, age, pronouns, role, password),
-                _ => null
-            };
-
-            if (newUser == null) return false;
-
-
-            // Add to database 
             _context.Users.Add(newUser);
             _context.SaveChanges();
-
             return true;
         }
 
@@ -58,24 +41,9 @@ namespace ExamBooking.BusinessLogic
         /// </summary>
         public User? Login(string username, string password)
         {
-            bool validLogin = false;
-            // 1. Check if user exists
-            User? currentUser = this.GetUserByUsername(username);
-
-            // Check password using Authenticate method
-            if (currentUser != null)
-            {
-                validLogin = currentUser.Authenticate(password);
-            }
-
-            // If password is wrong, set currentUser to null
-            if (validLogin == false)
-            {
-                currentUser = null;
-            }
-
-            // Note: currently returns null if there is an error, should be changed
-            return currentUser;
+            var user = _context.Users.FirstOrDefault(u => u.Username == username);
+            if (user == null || !user.Authenticate(password)) return null;
+            return user;
         }
 
         /// <summary>
@@ -90,13 +58,14 @@ namespace ExamBooking.BusinessLogic
 
         public List<User> GetAllUsers()
         {
-           List<User> listUsers = _context.Users.ToList();
-           return listUsers;
+            List<User> listUsers = _context.Users.ToList();
+            return listUsers;
         }
 
         /// <summary>
         /// Returns a created user depending on if they are a teacher or student
         /// </summary>
+        /* !!!! COMMENTED !!!!!
         internal User? CreateUser(int userID, string username, string name, int age, string pronouns, string role, string password)
         {
             // Hash the user's input password
@@ -122,7 +91,7 @@ namespace ExamBooking.BusinessLogic
 
                 if (workingHoursInput == null || !workingHoursInput.Contains(","))
                 {
-                    return null; 
+                    return null;
                 }
 
                 string[] workingHours = workingHoursInput.Split(",");
@@ -132,14 +101,19 @@ namespace ExamBooking.BusinessLogic
 
             return newUser;
         }
+        */
 
         /// <summary>
         /// Updates a user's profile info in the database
         /// </summary>
         /// <returns> True if update succeeds, false if error saving changes</returns>
-        public bool UpdateUser()
+        public bool UpdateUser(User updatedUser)
         {
             // Since the DbSet sees the user has been changed, we only need to save changes
+            var user = _context.Users.Find(updatedUser.UserID);
+            if (user == null) return false;
+
+            user.UpdateProfile(updatedUser.Name, updatedUser.Pronouns, updatedUser.Age, updatedUser.Username, null, updatedUser.Description);
             _context.SaveChanges();
             return true;
         }
@@ -149,11 +123,13 @@ namespace ExamBooking.BusinessLogic
         /// </summary>
         /// <param> delUser: The user to delete</param>
         /// <returns> True if deletion succeeds, false if user not found</returns>
-        public bool DeleteUser(User delUser)
+        public bool DeleteUser(int userId)
         {
-            if (delUser == null) return false;
-            
-            _context.Remove(delUser);
+            var user = _context.Users.Find(userId);
+
+            if (user == null) return false;
+
+            _context.Users.Remove(user);
             _context.SaveChanges();
 
             return true;
