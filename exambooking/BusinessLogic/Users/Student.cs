@@ -1,6 +1,6 @@
 using ExamBooking.BusinessLogic.Users;
 
-namespace ExamBooking.BusinessLogic
+namespace ExamBooking.BusinessLogic.Users
 {
     /// Author: Sungeun & Sabrina
     // <summary>

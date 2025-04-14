@@ -1,4 +1,4 @@
-using System.Collections.Generic;
+using ExamBooking.BusinessLogic.Users;
 
 namespace ExamBooking.BusinessLogic
 {

@@ -71,7 +71,7 @@ namespace ExamBooking.BusinessLogic
 
             // Delete the user from storage if found by calling UserManager.DeleteUser
             if (user != null)
-                _userManager.DeleteUser(user);
+                _userManager.DeleteUser(user.UserID);
         }
 
         ///Adds a new resource to the system

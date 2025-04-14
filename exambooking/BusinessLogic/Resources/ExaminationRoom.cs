@@ -1,3 +1,4 @@
+using ExamBooking.BusinessLogic.Users;
 namespace ExamBooking.BusinessLogic
 {
     public class ExaminationRoom : Resource

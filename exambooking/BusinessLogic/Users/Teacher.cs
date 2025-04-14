@@ -1,6 +1,6 @@
 using ExamBooking.BusinessLogic.Users;
 
-namespace ExamBooking.BusinessLogic
+namespace ExamBooking.BusinessLogic.Users
 {
     /// Author: Sabrina
     // <summary>
@@ -17,7 +17,7 @@ namespace ExamBooking.BusinessLogic
         public Teacher() { }
 
         public Teacher(int userID, string username, string name, int age, string pronouns, string[] workingHours, string hashedPassword)
-                    : base(userID, username, name, age, pronouns, "", hashedPassword)
+                    : base(userID, username, name, age, pronouns, "", "Teacher", hashedPassword){}
         public Teacher(int userID, string username, string name, int age, string pronouns, string description, string hashedPassword, string workingHours)
                     : base(userID, username, name, age, pronouns, description, "Teacher", hashedPassword)
         {
@@ -29,8 +29,9 @@ namespace ExamBooking.BusinessLogic
             // }
             // !!TODO: Figure out how to map objects in EF database. Having resource manager in the constructor
             // currently causes an error
-            _resourceManager = new ResourceManager();
+           
             /* !!!! COMMENTED!!!!
+            _resourceManager = new ResourceManager();
             if (resourceManager == null)
             {
                 throw new ArgumentNullException(nameof(resourceManager));
@@ -39,7 +40,10 @@ namespace ExamBooking.BusinessLogic
             */
         }
 
-
+        /* !! TO REMOVE: method below added for successful build */
+        public bool IsAvailable(DateTime start, DateTime end){
+            throw new ArgumentException("replace IsAvailable method in Teacher!");
+        }
         /* !!!! COMMENTED!!!!
         //Checks if the admin is available during a time range
         public bool IsAvailable(DateTime start, DateTime end)

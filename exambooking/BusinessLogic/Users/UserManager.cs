@@ -1,8 +1,5 @@
-using System.Reflection.Metadata;
-using System.Reflection.Metadata.Ecma335;
 using ExamBooking.BusinessLogic.Users;
 using ExamBooking.Data;
-using SQLitePCL;
 namespace ExamBooking.BusinessLogic
 {
 
@@ -26,14 +23,21 @@ namespace ExamBooking.BusinessLogic
         /// <summary>
         ///Registers a new user as a Student or Teacher
         /// </summary>
-        public bool RegisterUser(User newUser)
+        public bool RegisterUser(int userID, string username, string name, int age, string pronouns, string role, string password)
         {
-            if (_context.Users.Any(u => u.UserID == newUser.UserID || u.Username == newUser.Username))
+            if (_context.Users.Any(u => u.UserID == userID || u.Username == username))
                 return false;
+
+            User? newUser = CreateUser(userID, username, name, age, pronouns, role, password);
+
+            if (newUser == null) {
+                return false;
+            }
 
             _context.Users.Add(newUser);
             _context.SaveChanges();
             return true;
+            
         }
 
         /// <summary>
@@ -65,7 +69,7 @@ namespace ExamBooking.BusinessLogic
         /// <summary>
         /// Returns a created user depending on if they are a teacher or student
         /// </summary>
-        /* !!!! COMMENTED !!!!!
+        /* !!!! COMMENTED !!!!! */
         internal User? CreateUser(int userID, string username, string name, int age, string pronouns, string role, string password)
         {
             // Hash the user's input password
@@ -81,7 +85,7 @@ namespace ExamBooking.BusinessLogic
 
                 if (program != null)
                 {
-                    newUser = new Student(userID, username, name, age, pronouns, program, hashedPassword);
+                    newUser = new Student(userID, username, name, age, pronouns, "", hashedPassword, program);
                 }
             }
             else if (role == "Teacher")
@@ -101,7 +105,6 @@ namespace ExamBooking.BusinessLogic
 
             return newUser;
         }
-        */
 
         /// <summary>
         /// Updates a user's profile info in the database

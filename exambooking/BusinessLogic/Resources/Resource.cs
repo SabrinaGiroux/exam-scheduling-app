@@ -1,3 +1,4 @@
+using ExamBooking.BusinessLogic.Users;
 namespace ExamBooking.BusinessLogic
 {
     /// author: SungeunKim
