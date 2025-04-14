@@ -56,9 +56,9 @@ namespace ExamBooking.BusinessLogic
         /// <summary>
         /// Constructor to initialize an exam event
         /// </summary>
-        public Exam(int examId, string eventTitle, string eventDescription, DateTime date, DateTime startTime, DateTime endTime)
+        public Exam(int examID, string eventTitle, string eventDescription, DateTime date, DateTime startTime, DateTime endTime)
         {
-            ExamID = examId;
+            ExamID = examID;
             // CourseCode = courseCode;
             EventTitle = eventTitle;
             EventDescription = eventDescription;

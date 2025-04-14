@@ -16,11 +16,20 @@ namespace ExamBooking.BusinessLogic
 
         public Teacher() { }
 
+        public Teacher(int userID, string username, string name, int age, string pronouns, string[] workingHours, string hashedPassword)
+                    : base(userID, username, name, age, pronouns, "", hashedPassword)
         public Teacher(int userID, string username, string name, int age, string pronouns, string description, string hashedPassword, string workingHours)
                     : base(userID, username, name, age, pronouns, description, "Teacher", hashedPassword)
         {
             this.WorkingHours = workingHours;
 
+            // if (resourceManager == null)
+            // {
+            //     throw new ArgumentNullException(nameof(resourceManager));
+            // }
+            // !!TODO: Figure out how to map objects in EF database. Having resource manager in the constructor
+            // currently causes an error
+            _resourceManager = new ResourceManager();
             /* !!!! COMMENTED!!!!
             if (resourceManager == null)
             {
