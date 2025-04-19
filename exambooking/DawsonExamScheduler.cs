@@ -7,11 +7,13 @@ namespace ExamBooking
     // Main app for the Dawson Exam Scheduler application
     public class DawsonExamScheduler
     {
-        private static ExamBookingContext context = new ExamBookingContext();
-        private static UserManager userManager = new UserManager(context);
-        private static ExamManager examManager = new ExamManager(context);
-        private static ResourceManager resourceManager = new ResourceManager(context);
+        private static readonly ExamBookingContext context = new ExamBookingContext();
+        private static readonly UserManager userManager = new UserManager(context);
+        private static readonly ExamManager examManager = new ExamManager(context);
+        private static readonly ResourceManager resourceManager = new ResourceManager(context);
         private static User? currentUser;
+
+
         // Author: Sungeun Kim 
         // Main method to run the exam scheduling application
         // 1) Login: Prompts for username and password, and checks against csv data
@@ -124,94 +126,130 @@ namespace ExamBooking
             {
                 Console.WriteLine("(1) See all exams");
                 Console.WriteLine("(2) See your exams");
-                Console.WriteLine("(3) Book an exam");
+                Console.WriteLine("(3) View exam attendees");
                 Console.WriteLine("(4) Update password");
                 Console.WriteLine("(5) Delete my account");
                 Console.WriteLine("(6) Logout");
 
+                if (currentUser.Role == "Student")
+                {
+                    Console.WriteLine("(7) Book an exam");
+                    Console.WriteLine("(8) View resources for your exam");
+                    Console.WriteLine("(9) Book a resource for your exam");
+                }
+
                 if (currentUser.Role == "Teacher")
                 {
-                    Console.WriteLine("(7) Create a new exam");
-                    Console.WriteLine("(8) View all resources");
-                    Console.WriteLine("(9) Add resource");
+                    Console.WriteLine("(10) Create a new exam");
+                    Console.WriteLine("(11) Modify an existing exam");
+                    Console.WriteLine("(12) View all resources");
+                    Console.WriteLine("(13) Add resource");
                 }
 
                 string? choice = Console.ReadLine();
-                if (choice == "1")
-                {
-                    // See a list of all the exams
-                    Console.WriteLine(examManager.ViewAllExams());
-                }
-                else if (choice == "2")
-                {
-                    // See a list of the current user's exams
-                    Console.WriteLine(examManager.GetUserExams(currentUser, DateTime.Now, DateTime.Now.AddDays(32)));
-                }
-                else if (choice == "3" && currentUser.Role == "Student")
-                {
-                    // Book an exam
-                    StudentActions studentActions = new StudentActions((Student)currentUser, examManager);
 
-                    // haven't added validation for int, so it must be an int
-                    Console.WriteLine("Enter the exam id you would like to register for: ");
-                    int examId = Convert.ToInt32(Console.ReadLine());
-
-                    studentActions.RegisterForExam(examId);
-
-                }
-                else if (choice == "4")
+                switch (choice)
                 {
-                    // Update the user's password
-                    Console.WriteLine("Please enter your new password: ");
-                    string? newPassword = Console.ReadLine();
+                    case "1":
+                        Console.WriteLine(examManager.ViewAllExams());
+                        break;
 
-                    currentUser.UpdateProfile(null, null, 0, null, newPassword, null);
-                }
-                else if (choice == "5")
-                {
-                    // Confirm deletion and delete user's account if they accept
-                    Console.WriteLine("Are you sure you'd like to delete your account? (y/n)");
-                    string? confirm = Console.ReadLine();
-                    if (confirm == "y")
-                    {
-                        currentUser.DeleteAccount();
-                        Console.WriteLine("Your account has been deleted.");
+                    case "2":
+                        Console.WriteLine(examManager.GetUserExams(currentUser, DateTime.Now, DateTime.Now.AddDays(32)));
+                        break;
+
+                    case "3":
+                        Console.Write("Enter Exam ID to view attendees: ");
+                        int examIdToView = Convert.ToInt32(Console.ReadLine());
+                        var attendees = examManager.ViewAttendees(examIdToView);
+                        Console.WriteLine($"Total Attendees: {attendees.Count}");
+                        foreach (var a in attendees)
+                            Console.WriteLine(a.Name);
+                        break;
+
+                    case "4":
+                        Console.Write("Enter new password: ");
+                        string? newPassword = Console.ReadLine();
+                        currentUser.UpdateProfile(null, null, 0, null, newPassword, null);
+                        Console.WriteLine("Password updated.");
+                        break;
+
+                    case "5":
+                        Console.Write("Are you sure you want to delete your account? (y/n): ");
+                        if (Console.ReadLine()?.ToLower() == "y")
+                        {
+                            currentUser.DeleteAccount();
+                            Console.WriteLine("Account deleted.");
+                            loggedOn = false;
+                        }
+                        break;
+
+                    case "6":
+                        Console.WriteLine("Logging out...");
                         loggedOn = false;
-                    }
+                        break;
 
-                }
-                else if (choice == "6")
-                {
-                    // Log out user
-                    Console.WriteLine("Logging out... ");
-                    loggedOn = false;
+                    case "7" when currentUser.Role == "Student":
+                        Console.Write("Enter Exam ID to book: ");
+                        int examToBook = Convert.ToInt32(Console.ReadLine());
+                        new StudentActions((Student)currentUser, examManager).RegisterForExam(examToBook);
+                        break;
 
-                }
-                else if (choice == "7" && currentUser.Role == "Teacher")
-                {
-                    // Create a new exam
-                    Console.Write("Enter exam id: ");
-                    int examId = Int32.Parse(Console.ReadLine());
-                    Console.Write("Enter exam title: ");
-                    string? examTitle = Console.ReadLine();
-                    Console.Write("Enter exam description: ");
-                    string? description = Console.ReadLine();
-                    // There is no validation yet for if the user enters an incorrect date format
-                    // I'll fix the time parsing in a second since it currently won't work
-                    Console.Write("Enter exam date: (Enter in format: 'Jan 1, 1999' )");
-                    DateTime date = DateTime.Parse(Console.ReadLine());
-                    Console.Write("Enter exam start time: ");
-                    DateTime startTime = DateTime.Parse(Console.ReadLine());
-                    Console.Write("Enter exam end time:");
-                    DateTime endTime = DateTime.Parse(Console.ReadLine());
+                    case "8" when currentUser.Role == "Student":
+                        Console.WriteLine("Feature coming soon: View resources for booked exams");
+                        break;
 
+                    case "9" when currentUser.Role == "Student":
+                        Console.WriteLine("Feature coming soon: Book resources for your exam");
+                        break;
 
-                    Exam newExam = new Exam(examId, examTitle, description, date, startTime, endTime);
-                    examManager.CreateExam(newExam);
-                }
-                else
-                {
-                    Console.WriteLine("Invalid choice. Please enter a valid number.");
+                    case "10" when currentUser.Role == "Teacher":
+                        Console.Write("Enter exam id: ");
+                        int eid = Int32.Parse(Console.ReadLine());
+                        Console.Write("Enter title: ");
+                        string title = Console.ReadLine();
+                        Console.Write("Enter description: ");
+                        string desc = Console.ReadLine();
+                        Console.Write("Enter date: yyyy-MM-dd: ");
+                        DateTime date = DateTime.Parse(Console.ReadLine());
+                        Console.Write("Enter start time: ");
+                        DateTime start = DateTime.Parse(Console.ReadLine());
+                        Console.Write("Enter end time: ");
+                        DateTime end = DateTime.Parse(Console.ReadLine());
+                        examManager.CreateExam(new Exam(eid, title, desc, date, start, end));
+                        break;
+
+                    case "11" when currentUser.Role == "Teacher":
+                        Console.WriteLine("Feature coming soon: Modify an exam");
+                        break;
+
+                    case "12" when currentUser.Role == "Teacher":
+                        Console.WriteLine("Enter start (yyyy-MM-dd HH:mm): ");
+                        DateTime rs = DateTime.Parse(Console.ReadLine());
+                        Console.WriteLine("Enter end: ");
+                        DateTime re = DateTime.Parse(Console.ReadLine());
+                        var resources = resourceManager.GetAvailableRooms(rs, re);
+                        foreach (var r in resources)
+                            Console.WriteLine($"{r.Name} - Capacity: {r.Capacity}");
+                        break;
+
+                    case "13" when currentUser.Role == "Teacher":
+                        Console.Write("Enter room name: ");
+                        string? rn = Console.ReadLine();
+                        Console.Write("Enter type: ");
+                        string? rt = Console.ReadLine();
+                        Console.Write("Enter quantity: ");
+                        int q = int.Parse(Console.ReadLine());
+                        Console.Write("Enter capacity: ");
+                        int cap = int.Parse(Console.ReadLine());
+                        var room = new ExaminationRoom(rn, rt, q, true, "Classroom", cap, DateTime.Now.AddYears(1));
+                        resourceManager.AddResource(room, (Teacher)currentUser);
+                        Console.WriteLine("Room added.");
+                        break;
+
+                    default:
+                        Console.WriteLine("Invalid option.");
+                        break;
                 }
             }
         }

@@ -30,14 +30,15 @@ namespace ExamBooking.BusinessLogic
 
             User? newUser = CreateUser(userID, username, name, age, pronouns, role, password);
 
-            if (newUser == null) {
+            if (newUser == null)
+            {
                 return false;
             }
 
             _context.Users.Add(newUser);
             _context.SaveChanges();
             return true;
-            
+
         }
 
         /// <summary>
@@ -93,7 +94,7 @@ namespace ExamBooking.BusinessLogic
                 Console.Write("Please enter your working hours (seperated by commas): ");
                 string? workingHoursInput = Console.ReadLine();
 
-                if (workingHoursInput == null || !workingHoursInput.Contains(","))
+                if (workingHoursInput == null || !workingHoursInput.Contains("-"))
                 {
                     return null;
                 }
