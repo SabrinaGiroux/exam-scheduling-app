@@ -71,9 +71,9 @@ namespace ExamBooking.BusinessLogic
             // NumberOfStudents = numberOfStudents;
             // Location = location;
             TeacherId = teacherId;
-            Date = date;
-            StartTime = startTime;
-            EndTime = endTime;
+            Date = date.ToUniversalTime();
+            StartTime = startTime.ToUniversalTime();
+            EndTime = endTime.ToUniversalTime();
             // Attendees = new List<User>();
             // RequiredResources = new List<Resource>();
         }
