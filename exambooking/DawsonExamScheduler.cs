@@ -233,9 +233,17 @@ namespace ExamBooking
                         break;
 
                     case "7" when currentUser.Role == "Student":
-                        Console.Write("Enter Exam ID to book: ");
-                        int examToBook = Convert.ToInt32(Console.ReadLine());
-                        new StudentActions((Student)currentUser, examManager).RegisterForExam(examToBook);
+                        try
+                        {
+                            Console.Write("Enter Exam ID to book: ");
+                            int examToBook = Convert.ToInt32(Console.ReadLine());
+                            new StudentActions((Student)currentUser, examManager).RegisterForExam(examToBook);
+                            Console.WriteLine("Successfully registered for the exam.");
+                        }
+                        catch (ArgumentException ex)
+                        {
+                            Console.WriteLine(ex.Message);
+                        }
                         break;
 
                     case "8" when currentUser.Role == "Student":

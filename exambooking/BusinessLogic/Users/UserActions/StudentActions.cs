@@ -55,7 +55,7 @@ namespace ExamBooking.BusinessLogic
             {
                 exam.Attendees = new List<User>();
             }
-            exam.Attendees.Add(student);
+            _examManager.AddAttendee(examId, student);
         }
 
         // retrieves the student's registered exams
