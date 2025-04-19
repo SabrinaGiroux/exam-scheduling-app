@@ -17,11 +17,9 @@ namespace ExamBooking.BusinessLogic.Users
         public Teacher() { }
 
         public Teacher(int userID, string username, string name, int age, string pronouns, string[] workingHours, string hashedPassword)
-                    : base(userID, username, name, age, pronouns, "", "Teacher", hashedPassword) { }
-        public Teacher(int userID, string username, string name, int age, string pronouns, string description, string hashedPassword, string workingHours)
-                    : base(userID, username, name, age, pronouns, description, "Teacher", hashedPassword)
+            : base(userID, username, name, age, pronouns, "", "Teacher", hashedPassword)
         {
-            this.WorkingHours = workingHours;
+            this.WorkingHours = string.Join(",", workingHours);
 
             // if (resourceManager == null)
             // {

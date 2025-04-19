@@ -159,7 +159,7 @@ namespace ExamBooking
                         break;
 
                     case "3":
-                        Console.Write("Enter Exam ID to view attendees: ");
+                        Console.Write("Enter Exam ID to view attendees:  ");
                         int examIdToView = Convert.ToInt32(Console.ReadLine());
                         var attendees = examManager.ViewAttendees(examIdToView);
                         Console.WriteLine($"Total Attendees: {attendees.Count}");
