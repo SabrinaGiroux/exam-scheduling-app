@@ -51,17 +51,24 @@ namespace ExamBooking.BusinessLogic
             return string.Join("\n\n", exams.Select(e => e.ToString()));
         }
 
+        public List<Exam> GetTeacherExams(int teacherId, DateTime start, DateTime end){
+            var teacherExams = _context.Exams 
+                .Where(e => e.TeacherId == teacherId && e.StartTime >= start.ToUniversalTime()
+                        && e.EndTime <= end.ToUniversalTime())
+                .ToList();
+            return teacherExams;
+        }
 
-        public List<Exam> GetUserExams(User user, DateTime start, DateTime end)
+        public List<Exam> GetStudentExams(User user, DateTime start, DateTime end)
         {
-            var userExams = _context.Exams
+            var studentExams = _context.Exams
                 .Include(e => e.Attendees)
                 .Where(e => e.Attendees.Any(u => u.UserID == user.UserID)
                         && e.StartTime >= start.ToUniversalTime()
                         && e.EndTime <= end.ToUniversalTime())
 
                 .ToList();
-            return userExams;
+            return studentExams;
         }
 
         public void AddAttendee(int examId, Student student)
