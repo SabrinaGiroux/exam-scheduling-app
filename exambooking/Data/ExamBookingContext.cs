@@ -30,7 +30,7 @@ public class ExamBookingContext : DbContext
         string? postgresUser = Environment.GetEnvironmentVariable("POSTGRES_USER_NAME");
         string? postgresPassword = Environment.GetEnvironmentVariable("POSTGRES_USER_PASSWORD");
 
-        options.UseNpgsql("Host=dc303.dawsoncollege.qc.ca;Port=5432; Database=dawsonexamscheduler; Username={postgresUser}; Password={postgresPassword}"
+        options.UseNpgsql($"Host=dc303.dawsoncollege.qc.ca;Port=5432;Database=dawsonexamscheduler;Username={postgresUser};Password={postgresPassword}"
         );
     }
 
