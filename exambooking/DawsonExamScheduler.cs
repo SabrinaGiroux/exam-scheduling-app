@@ -267,7 +267,7 @@ namespace ExamBooking
                         DateTime start = DateTime.Parse(Console.ReadLine());
                         Console.Write("Enter end time: ");
                         DateTime end = DateTime.Parse(Console.ReadLine());
-                        examManager.CreateExam(new Exam(eid, title, desc, date, start, end));
+                        examManager.CreateExam(new Exam(eid, title, desc, date, start, end, currentUser.UserID));
                         Console.WriteLine("Exam created successfully");
                         break;
 
