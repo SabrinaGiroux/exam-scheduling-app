@@ -44,7 +44,7 @@ namespace ExamBooking.BusinessLogic
             IsAvailable = isAvailable;
             Category = category;
             Capacity = capacity;
-            ExpiryDate = expiryDate;
+            ExpiryDate = expiryDate.ToUniversalTime();
         }
 
         public abstract bool IsAvailableDuring(DateTime startTime, DateTime endTime);
