@@ -272,7 +272,73 @@ namespace ExamBooking
                         break;
 
                     case "11" when currentUser.Role == "Teacher":
-                        Console.WriteLine("Feature coming soon: Modify an exam");
+                        bool modifying = true;
+
+                        Console.WriteLine("Enter the id of the exam you'd like to modify: ");
+                        int modExamId = Int32.Parse(Console.ReadLine());
+                        Exam? modExam = examManager.ViewExam(modExamId);
+
+                        if (modExam != null) {
+                            while (modifying){
+                                Console.WriteLine("What would you like to modify?");
+
+                                Console.WriteLine("[1] Exam Title");
+                                Console.WriteLine("[2] Exam Description");
+                                Console.WriteLine("[3] Date");
+                                Console.WriteLine("[4] Start Time");
+                                Console.WriteLine("[5] End Time");
+                                Console.WriteLine("[6] Save and Exit");
+                                Console.WriteLine("[7] Exit ");
+
+                                string? modChoice = Console.ReadLine();
+
+                                switch(modChoice){
+                                    case "1":
+                                        Console.WriteLine("New exam title:");
+                                        string? newTitle = Console.ReadLine();
+
+                                        modExam.EventTitle = newTitle;
+                                        break;
+                                    case "2":
+                                        Console.WriteLine("New exam description:");
+                                        string? newDesc = Console.ReadLine();
+
+                                        modExam.EventDescription = newDesc;
+                                        break;
+                                    case "3":
+                                        Console.WriteLine("New exam date:");
+                                        DateTime newDate = DateTime.Parse(Console.ReadLine());
+
+                                        modExam.Date = newDate;
+                                        break;
+
+                                    case "4":
+                                        Console.WriteLine("New exam start time:");
+                                        DateTime newStartTime = DateTime.Parse(Console.ReadLine());
+
+                                        modExam.StartTime = newStartTime;
+                                        break;
+                                    case "5":
+                                        Console.WriteLine("New exam end time:");
+                                        DateTime newEndTime = DateTime.Parse(Console.ReadLine());
+
+                                        modExam.EndTime = newEndTime;
+                                        break;
+                                    case "6":
+                                        examManager.EditExam(modExamId, modExam);
+                                        modifying = false;
+                                        break;
+                                    case "7":
+                                        modifying = false;
+                                        break;
+
+                                }
+                            }
+                        }
+                        else {
+                            Console.WriteLine($"Could not find an exam with id: {modExamId}");
+                        }
+                        
                         break;
 
                     case "12" when currentUser.Role == "Teacher":
@@ -282,7 +348,7 @@ namespace ExamBooking
                         DateTime re = DateTime.Parse(Console.ReadLine());
                         var resources = resourceManager.GetAvailableRooms(rs, re);
                         foreach (var r in resources)
-                            Console.WriteLine($"{r.Name} - Capacity: {r.Capacity}");
+                            Console.WriteLine($"{r.Name} - Capacity: {r.Capacity}");                  
                         break;
 
                     case "13" when currentUser.Role == "Teacher":
@@ -295,8 +361,11 @@ namespace ExamBooking
                         Console.Write("Enter capacity: ");
                         int cap = int.Parse(Console.ReadLine());
                         var room = new ExaminationRoom(rn, rt, q, true, "Classroom", cap, DateTime.Now.AddYears(1));
+
                         resourceManager.AddResource(room, (Teacher)currentUser);
                         Console.WriteLine("Room added.");
+                        
+                      
                         break;
 
                     default:
