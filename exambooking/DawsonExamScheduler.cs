@@ -354,13 +354,25 @@ namespace ExamBooking
                     case "13" when currentUser.Role == "Teacher":
                         Console.Write("Enter room name: ");
                         string? rn = Console.ReadLine();
-                        Console.Write("Enter type: ");
-                        string? rt = Console.ReadLine();
+
+                        if (string.IsNullOrWhiteSpace(rn)){
+                            Console.WriteLine("Room name cannot be empty.");
+                            break;
+                        }
+
                         Console.Write("Enter quantity: ");
-                        int q = int.Parse(Console.ReadLine());
+                        if (!int.TryParse(Console.ReadLine(), out int q) || q <= 0){
+                            Console.WriteLine("Quantity must be a number above 0");
+                            break;
+                        }
+                     
                         Console.Write("Enter capacity: ");
-                        int cap = int.Parse(Console.ReadLine());
-                        var room = new ExaminationRoom(rn, rt, q, true, "Classroom", cap, DateTime.Now.AddYears(1));
+                        if (!int.TryParse(Console.ReadLine(), out int cap) || cap <= 0){
+                            Console.WriteLine("Capacity must be a number above 0");
+                            break;
+                        }
+                        
+                        var room = new ExaminationRoom(rn, "Reusable", q, true, "Classroom", cap, DateTime.Now.AddYears(1));
 
                         resourceManager.AddResource(room, (Teacher)currentUser);
                         Console.WriteLine("Room added.");
