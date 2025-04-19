@@ -175,9 +175,27 @@ namespace ExamBooking
                         Console.Write("Enter Exam ID to view attendees:  ");
                         int examIdToView = Convert.ToInt32(Console.ReadLine());
                         var attendees = examManager.ViewAttendees(examIdToView);
-                        Console.WriteLine($"Total Attendees: {attendees.Count}");
-                        foreach (var a in attendees)
-                            Console.WriteLine(a.Name);
+                        if (attendees.Count == 0)
+                        {
+                            // check if the exam doesn't exist at all
+                            var exam = examManager.ViewExam(examIdToView);
+                            if (exam == null)
+                            {
+                                Console.WriteLine($"Exam with ID {examIdToView} not found. Cannot show attendees.");
+                            }
+                            else
+                            {
+                                Console.WriteLine("Total Attendees: 0");
+                            }
+                        }
+                        else
+                        {
+                            Console.WriteLine($"Total Attendees: {attendees.Count}");
+                            foreach (var attendee in attendees)
+                            {
+                                Console.WriteLine(attendee.Name);
+                            }
+                        }
                         break;
 
                     case "4":

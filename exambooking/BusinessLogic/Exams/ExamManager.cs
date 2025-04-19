@@ -45,8 +45,12 @@ namespace ExamBooking.BusinessLogic
         public string ViewAllExams()
         {
             var exams = _context.Exams.Include(e => e.Attendees).ToList();
+            if (exams.Count == 0)
+                return "There are no exams.";
+
             return string.Join("\n\n", exams.Select(e => e.ToString()));
         }
+
 
         public List<Exam> GetUserExams(User user, DateTime start, DateTime end)
         {
