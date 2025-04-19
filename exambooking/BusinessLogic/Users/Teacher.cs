@@ -17,7 +17,7 @@ namespace ExamBooking.BusinessLogic.Users
         public Teacher() { }
 
         public Teacher(int userID, string username, string name, int age, string pronouns, string[] workingHours, string hashedPassword)
-                    : base(userID, username, name, age, pronouns, "", "Teacher", hashedPassword){}
+                    : base(userID, username, name, age, pronouns, "", "Teacher", hashedPassword) { }
         public Teacher(int userID, string username, string name, int age, string pronouns, string description, string hashedPassword, string workingHours)
                     : base(userID, username, name, age, pronouns, description, "Teacher", hashedPassword)
         {
@@ -29,7 +29,7 @@ namespace ExamBooking.BusinessLogic.Users
             // }
             // !!TODO: Figure out how to map objects in EF database. Having resource manager in the constructor
             // currently causes an error
-           
+
             /* !!!! COMMENTED!!!!
             _resourceManager = new ResourceManager();
             if (resourceManager == null)
@@ -41,8 +41,21 @@ namespace ExamBooking.BusinessLogic.Users
         }
 
         /* !! TO REMOVE: method below added for successful build */
-        public bool IsAvailable(DateTime start, DateTime end){
-            throw new ArgumentException("replace IsAvailable method in Teacher!");
+        public bool IsAvailable(DateTime start, DateTime end)
+        {
+            //throw new ArgumentException("replace IsAvailable method in Teacher!");
+            foreach (var slot in WorkingHours.Split(','))
+            {
+                var times = slot.Split('-');
+                if (times.Length != 2) continue;
+
+                var workStart = TimeSpan.Parse(times[0]);
+                var workEnd = TimeSpan.Parse(times[1]);
+
+                if (start.TimeOfDay >= workStart && end.TimeOfDay <= workEnd)
+                    return true;
+            }
+            return false;
         }
         /* !!!! COMMENTED!!!!
         //Checks if the admin is available during a time range

@@ -9,7 +9,8 @@ namespace ExamBooking
     {
         private static ExamBookingContext context = new ExamBookingContext();
         private static UserManager userManager = new UserManager(context);
-        private static ExamManager examManager = new ExamManager();
+        private static ExamManager examManager = new ExamManager(context);
+        private static ResourceManager resourceManager = new ResourceManager(context);
         private static User? currentUser;
         // Author: Sungeun Kim 
         // Main method to run the exam scheduling application

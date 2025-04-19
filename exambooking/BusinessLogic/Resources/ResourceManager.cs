@@ -1,51 +1,51 @@
 using ExamBooking.BusinessLogic.Users;
+using ExamBooking.Data;
+using Microsoft.EntityFrameworkCore;
 
 namespace ExamBooking.BusinessLogic
 {
 
     public class ResourceManager
     {
-        private List<Resource> _resources = new List<Resource>();
-        private List<Exam> exams = new List<Exam>();
+        private readonly ExamBookingContext _context;
+
+        public ResourceManager(ExamBookingContext context)
+        {
+            _context = context;
+        }
+
         public void AddResource(Resource resource, Teacher staff)
         {
-            if (staff is null)
-            {
+            if (staff == null)
                 throw new ArgumentException("Only staff can add resources");
-            }
 
-            // !! COMMENETED OUT
-            // resource.Staff = staff;
-            _resources.Add(resource);
+            _context.Resources.Add(resource);
+            _context.SaveChanges();
         }
 
         public List<Resource> GetResourcesByType(string type)
         {
-            return _resources.FindAll(r => r.Type == type);
+            var resources = _context.Resources
+                .Where(r => r.Type == type)
+                .ToList();
+            return resources;
         }
 
         public Resource? GetResourceById(int resourceId)
         {
-            return _resources.Find(r => r.ResourceID == resourceId);
+            var resource = _context.Resources.Find(resourceId);
+            return resource;
         }
 
         public List<Resource> GetAvailableRooms(DateTime startTime, DateTime endTime)
         {
-            List<Resource> availableRooms = new List<Resource>();
-
-            // Loop through all resources
-            foreach (var resource in _resources)
-            {
-                // Check if the current resource is an ExaminationRoom
-                if (resource is ExaminationRoom room && room.IsAvailableDuring(startTime, endTime))
-                {
-                    // Add it to the available rooms list
-                    availableRooms.Add(room);
-                }
-            }
-
-            // Return the list of available rooms
-            return availableRooms;
+            var available = _context.Resources
+                .OfType<ExaminationRoom>()
+                .AsEnumerable()
+                .Where(room => room.IsAvailableDuring(startTime, endTime))
+                .Cast<Resource>()
+                .ToList();
+            return available;
         }
     }
     // ///Author; SungeunKim 

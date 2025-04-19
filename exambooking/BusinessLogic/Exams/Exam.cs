@@ -41,7 +41,9 @@ namespace ExamBooking.BusinessLogic
         // Exam end time
         public DateTime EndTime { get; set; }
 
-        public List<User> Attendees { get; set; } // !! COMMENTED OUT !!: userImporter.ReadFromCSV();
+        public List<User> Attendees { get; set; } = new();
+
+        // !! COMMENTED OUT !!: userImporter.ReadFromCSV();
         //public List<Resource> Resources { get; set; } = new List<User>();
 
         // public List<User> Attendees { get; set; }
