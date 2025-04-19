@@ -343,12 +343,20 @@ namespace ExamBooking
 
                     case "12" when currentUser.Role == "Teacher":
                         Console.WriteLine("Enter start (yyyy-MM-dd HH:mm): ");
-                        DateTime rs = DateTime.Parse(Console.ReadLine());
-                        Console.WriteLine("Enter end: ");
-                        DateTime re = DateTime.Parse(Console.ReadLine());
-                        var resources = resourceManager.GetAvailableRooms(rs, re);
-                        foreach (var r in resources)
-                            Console.WriteLine($"{r.Name} - Capacity: {r.Capacity}");                  
+                        String? rsString = Console.ReadLine();
+                        Console.WriteLine("Enter end: (yyyy-MM-dd HH:mm) ");
+                        String? reString = Console.ReadLine();
+
+                        if (DateTime.TryParse(rsString, out DateTime rs) && 
+                        DateTime.TryParse(reString, out DateTime re)) {
+                            var resources = resourceManager.GetAvailableRooms(rs, re);
+                            foreach (var r in resources)
+                                Console.WriteLine($"{r.Name} - Capacity: {r.Capacity}");            
+                        }
+                        else {
+                            Console.WriteLine("Please use the provided format");
+                        }
+
                         break;
 
                     case "13" when currentUser.Role == "Teacher":
@@ -371,7 +379,7 @@ namespace ExamBooking
                             Console.WriteLine("Capacity must be a number above 0");
                             break;
                         }
-                        
+
                         var room = new ExaminationRoom(rn, "Reusable", q, true, "Classroom", cap, DateTime.Now.AddYears(1));
 
                         resourceManager.AddResource(room, (Teacher)currentUser);
