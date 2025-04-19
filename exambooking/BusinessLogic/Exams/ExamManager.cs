@@ -53,8 +53,9 @@ namespace ExamBooking.BusinessLogic
             var userExams = _context.Exams
                 .Include(e => e.Attendees)
                 .Where(e => e.Attendees.Any(u => u.UserID == user.UserID)
-                            && e.StartTime.Date >= start.Date
-                            && e.EndTime.Date <= end.Date)
+                        && e.StartTime >= start.ToUniversalTime()
+                        && e.EndTime <= end.ToUniversalTime())
+
                 .ToList();
             return userExams;
         }

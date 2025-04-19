@@ -155,7 +155,20 @@ namespace ExamBooking
                         break;
 
                     case "2":
-                        Console.WriteLine(examManager.GetUserExams(currentUser, DateTime.Now, DateTime.Now.AddDays(32)));
+                        var userExams = examManager.GetUserExams(currentUser, DateTime.Now, DateTime.Now.AddDays(32));
+                        if (userExams.Count == 0)
+                        {
+                            Console.WriteLine("You have no upcoming exams.");
+                        }
+                        else
+                        {
+                            foreach (var exam in userExams)
+                            {
+                                // use List<Exam> instead of individual Exam.ToString() 
+                                Console.WriteLine(exam);
+                                Console.WriteLine("------------------------------------");
+                            }
+                        }
                         break;
 
                     case "3":
