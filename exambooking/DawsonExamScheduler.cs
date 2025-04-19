@@ -201,16 +201,28 @@ namespace ExamBooking
                     case "4":
                         Console.Write("Enter new password: ");
                         string? newPassword = Console.ReadLine();
-                        currentUser.UpdateProfile(null, null, 0, null, newPassword, null);
-                        Console.WriteLine("Password updated.");
+
+                        if (!string.IsNullOrWhiteSpace(newPassword))
+                        {
+                            currentUser.UpdateProfile(newPassword: newPassword);
+
+                            context.Users.Update(currentUser);
+                            context.SaveChanges();
+
+                            Console.WriteLine("Password updated.");
+                        }
+                        else
+                        {
+                            Console.WriteLine("Password cannot be empty.");
+                        }
                         break;
 
                     case "5":
                         Console.Write("Are you sure you want to delete your account? (y/n): ");
                         if (Console.ReadLine()?.ToLower() == "y")
                         {
-                            currentUser.DeleteAccount();
-                            Console.WriteLine("Account deleted.");
+                            currentUser.DeleteAccount(context);
+                            Console.WriteLine("Account is deleted successfully.");
                             loggedOn = false;
                         }
                         break;

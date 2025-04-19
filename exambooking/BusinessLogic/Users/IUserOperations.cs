@@ -1,3 +1,5 @@
+using ExamBooking.Data;
+
 namespace ExamBooking.BusinessLogic
 {
     /// Sungeun & Zoi
@@ -13,8 +15,8 @@ namespace ExamBooking.BusinessLogic
         void UpdateProfile(string? newName = null, string? newPronouns = null, int newAge = 0,
                            string? newUsername = null, string? newPassword = null, string? newDescription = null);
 
-        void DeleteAccount();
-        
+        void DeleteAccount(ExamBookingContext context);
+
         // void AddExam(Exam examToAdd);
 
         // void RemoveExam(Exam examToRemove);

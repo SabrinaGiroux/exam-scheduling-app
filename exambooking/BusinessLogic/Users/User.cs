@@ -112,10 +112,13 @@ namespace ExamBooking.BusinessLogic.Users
 
 
         //Deletes the user acc by clearing participation and removing from storage
-        public void DeleteAccount()
+        public void DeleteAccount(ExamBookingContext context)
         {
+            // First clear related participation
             ParticipatingExams.Clear();
-            // !!!!! UserManager.DeleteUser(this);
+            //delete from database
+            context.Users.Remove(this);
+            context.SaveChanges();
         }
 
         // Adds an exam to the user's participation list
