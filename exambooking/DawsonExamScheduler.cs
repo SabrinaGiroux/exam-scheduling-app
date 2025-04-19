@@ -159,10 +159,10 @@ namespace ExamBooking
                         var involvedExams = new List<Exam>();
 
                         if (currentUser.Role == "Student") {
-                            involvedExams = examManager.GetStudentExams(currentUser, DateTime.Now, DateTime.Now.AddDays(32));
+                            involvedExams = examManager.GetStudentExams(currentUser, DateTime.Now, DateTime.Now.AddDays(72));
                         }
                         else if (currentUser.Role == "Teacher"){
-                            involvedExams = examManager.GetTeacherExams(currentUser.UserID, DateTime.Now, DateTime.Now.AddDays(32));
+                            involvedExams = examManager.GetTeacherExams(currentUser.UserID, DateTime.Now, DateTime.Now.AddDays(72));
                         }
                         else {
                             break;
@@ -274,12 +274,27 @@ namespace ExamBooking
                         string title = Console.ReadLine();
                         Console.Write("Enter description: ");
                         string desc = Console.ReadLine();
+
                         Console.Write("Enter date: yyyy-MM-dd: ");
-                        DateTime date = DateTime.Parse(Console.ReadLine());
-                        Console.Write("Enter start time: ");
-                        DateTime start = DateTime.Parse(Console.ReadLine());
-                        Console.Write("Enter end time: ");
-                        DateTime end = DateTime.Parse(Console.ReadLine());
+                        if (!DateTime.TryParse(Console.ReadLine(), out DateTime date)){
+                            Console.WriteLine("The entered date was incorrectly formatted");
+                            break;
+                        }
+
+                        // Get the specific start and end time
+                        Console.Write("Enter start time: (HH:mm)");
+                        if (!TimeSpan.TryParse(Console.ReadLine(), out TimeSpan startTime)){
+                            Console.WriteLine("The entered time format was incorrect");
+                        }
+
+                        Console.Write("Enter end time: (HH:mm)");
+                        if (!TimeSpan.TryParse(Console.ReadLine(), out TimeSpan endTime)){
+                            Console.WriteLine("The entered time format was incorrect");
+                        }
+
+                        // Add the date to the timespan to get correct date for start and end
+                        DateTime start = date + startTime;
+                        DateTime end = date + endTime;
                         examManager.CreateExam(new Exam(eid, title, desc, date, start, end, currentUser.UserID));
                         Console.WriteLine("Exam created successfully");
                         break;
@@ -327,15 +342,15 @@ namespace ExamBooking
 
                                     case "4":
                                         Console.WriteLine("New exam start time:");
-                                        DateTime newStartTime = DateTime.Parse(Console.ReadLine());
+                                        TimeSpan newStartTime = TimeSpan.Parse(Console.ReadLine());
 
-                                        modExam.StartTime = newStartTime;
+                                        modExam.StartTime = modExam.Date + newStartTime;
                                         break;
                                     case "5":
                                         Console.WriteLine("New exam end time:");
-                                        DateTime newEndTime = DateTime.Parse(Console.ReadLine());
+                                        TimeSpan newEndTime = TimeSpan.Parse(Console.ReadLine());
 
-                                        modExam.EndTime = newEndTime;
+                                        modExam.EndTime = modExam.Date + newEndTime;
                                         break;
                                     case "6":
                                         examManager.EditExam(modExamId, modExam);
