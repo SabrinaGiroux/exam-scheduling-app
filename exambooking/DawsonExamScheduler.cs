@@ -268,6 +268,7 @@ namespace ExamBooking
                         Console.Write("Enter end time: ");
                         DateTime end = DateTime.Parse(Console.ReadLine());
                         examManager.CreateExam(new Exam(eid, title, desc, date, start, end));
+                        Console.WriteLine("Exam created successfully");
                         break;
 
                     case "11" when currentUser.Role == "Teacher":
