@@ -41,7 +41,7 @@ namespace ExamBooking.BusinessLogic
             //    throw new InvalidOperationException("Required resources unavailable");
 
             // Initialize the exam's attendees list if it’s null
-            exam.Attendees ??= new List<User>();
+            exam.Attendees ??= new List<Student>();
 
             //Add attendees to the exam based on provided user ids and update their exam lists
             //for foreach lop: loop through attendeeIds, retrieves each user, and then adds them to the exam
@@ -52,7 +52,7 @@ namespace ExamBooking.BusinessLogic
                 if (user != null)
                 {
                     //Add user to exam’s attendees
-                    exam.Attendees.Add(user);
+                    exam.Attendees.Add((Student) user);
                     // Add exam to user’s participating exams
                     user.AddExam(exam);
                 }

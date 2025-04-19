@@ -64,17 +64,17 @@ namespace ExamBooking.BusinessLogic
             return userExams;
         }
 
-        public void AddAttendee(int examId, User user)
+        public void AddAttendee(int examId, Student student)
         {
             var exam = _context.Exams.Include(e => e.Attendees).FirstOrDefault(e => e.ExamID == examId);
-            if (exam != null && !exam.Attendees.Any(u => u.UserID == user.UserID))
+            if (exam != null && !exam.Attendees.Any(u => u.UserID == student.UserID))
             {
-                exam.Attendees.Add(user);
+                exam.Attendees.Add(student);
                 _context.SaveChanges();
             }
         }
 
-        public void RemoveAttendee(int examId, User user)
+        public void RemoveAttendee(int examId, Student user)
         {
             var exam = _context.Exams.Include(e => e.Attendees).FirstOrDefault(e => e.ExamID == examId);
             if (exam != null && exam.Attendees.Any(u => u.UserID == user.UserID))
@@ -84,10 +84,10 @@ namespace ExamBooking.BusinessLogic
             }
         }
 
-        public List<User> ViewAttendees(int examId)
+        public List<Student> ViewAttendees(int examId)
         {
             var exam = _context.Exams.Include(e => e.Attendees).FirstOrDefault(e => e.ExamID == examId);
-            return exam?.Attendees.ToList() ?? new List<User>();
+            return exam?.Attendees.ToList() ?? new List<Student>();
         }
     }
 }

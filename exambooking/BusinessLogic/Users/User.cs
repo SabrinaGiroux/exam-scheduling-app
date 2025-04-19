@@ -34,8 +34,6 @@ namespace ExamBooking.BusinessLogic.Users
 
         public string HashedPassword { get; protected set; }
 
-        //List of exams the user is participating in
-        public List<Exam> ParticipatingExams { get; set; } = new();
 
         public User() { }
 
@@ -115,25 +113,28 @@ namespace ExamBooking.BusinessLogic.Users
         public void DeleteAccount(ExamBookingContext context)
         {
             // First clear related participation
-            ParticipatingExams.Clear();
+
+            //!! COMMENTED OUT
+            // ParticipatingExams.Clear();
             //delete from database
             context.Users.Remove(this);
             context.SaveChanges();
         }
 
+        // !!COMMENTED OUT
         // Adds an exam to the user's participation list
         public void AddExam(Exam examToAdd)
         {
-            if (!ParticipatingExams.Contains(examToAdd))
-            {
-                ParticipatingExams.Add(examToAdd);
-            }
+            // if (!ParticipatingExams.Contains(examToAdd))
+            // {
+            //     ParticipatingExams.Add(examToAdd);
+            // }
         }
 
         // Removes an exam from the user's participation list
         public void RemoveExam(Exam examToRemove)
         {
-            ParticipatingExams.Remove(examToRemove);
+            // ParticipatingExams.Remove(examToRemove);
         }
 
 
