@@ -26,7 +26,13 @@ public class ExamBookingContext : DbContext
     // The following configures EF to create a Sqlite database file in the
     // special "local" folder for your platform.
     protected override void OnConfiguring(DbContextOptionsBuilder options)
-        => options.UseSqlite($"Data Source={DbPath}");
+    {
+        string? postgresUser = Environment.GetEnvironmentVariable("POSTGRES_USER_NAME");
+        string? postgresPassword = Environment.GetEnvironmentVariable("POSTGRES_USER_PASSWORD");
+
+        options.UseNpgsql("Host=dc303.dawsoncollege.qc.ca;Port=5432; Database=dawsonexamscheduler; Username={postgresUser}; Password={postgresPassword}"
+        );
+    }
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
