@@ -189,6 +189,39 @@ namespace ExamBooking.BusinessLogic
             }
         }
 
+         public async Task AddAttendeeAsync(int examId, int studentId)
+        {
+            var exam = await _context.Exams
+                .Include(e => e.Attendees)
+                .FirstOrDefaultAsync(e => e.ExamID == examId);
+
+            var student = await _context.Students.FindAsync(studentId);
+
+            if (exam == null || student == null)
+                throw new KeyNotFoundException("Exam or student not found");
+
+            if (!exam.Attendees.Any(s => s.UserID == studentId))
+            {
+                exam.Attendees.Add(student);
+                await _context.SaveChangesAsync();
+            }
+        }
+
+         public async Task RemoveAttendeeAsync(int examId, int studentId)
+        {
+            var exam = await _context.Exams
+                .Include(e => e.Attendees)
+                .FirstOrDefaultAsync(e => e.ExamID == examId);
+
+            var student = exam?.Attendees.FirstOrDefault(s => s.UserID == studentId);
+
+            if (student != null)
+            {
+                exam.Attendees.Remove(student);
+                await _context.SaveChangesAsync();
+            }
+        }
+
         public void RemoveAttendee(int examId, Student user)
         {
             var exam = _context.Exams.Include(e => e.Attendees).FirstOrDefault(e => e.ExamID == examId);
