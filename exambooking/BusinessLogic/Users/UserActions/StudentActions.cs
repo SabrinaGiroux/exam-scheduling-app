@@ -7,17 +7,16 @@ namespace ExamBooking.BusinessLogic
     // <summary>
     /// This class manages actions specific to what Student users can do
     /// </summary>
-    public class StudentActions
+    public class StudentActions : UserActions
     {
         private readonly Student student;
-        private readonly ExamManager _examManager;
 
         // initializes a StudentActions
-        public StudentActions(Student s, ExamManager examManager)
+        public StudentActions(Student s, ExamManager examManager, UserManager userManager) : base(s, examManager, userManager)
         {
             //Validate student and examManager are not null
             student = s ?? throw new ArgumentNullException(nameof(s));
-            _examManager = examManager ?? throw new ArgumentNullException(nameof(examManager));
+            // _examManager = examManager ?? throw new ArgumentNullException(nameof(examManager));
         }
 
         // Registers the studnt for an exam
@@ -99,7 +98,38 @@ namespace ExamBooking.BusinessLogic
             // Remove the exam from the student's list of participating exams
             student.RemoveExam(exam);
         }
+        public void ViewResourcesForExam(ResourceManager resourceManager){
+            var studentExams = _examManager.GetStudentExams(_user, DateTime.Now, DateTime.Now.AddDays(72));
+            if (studentExams.Count == 0)
+            {
+                Console.WriteLine("You are not registered for any upcoming exams.");
+                return;
+            }
 
+            foreach (var exam in studentExams)
+            {
+                Console.WriteLine($"\nExam ID: {exam.ExamID}");
+                Console.WriteLine($"Event Title: {exam.EventTitle}");
+                Console.WriteLine("Provided Resources:");
+
+                var resources = resourceManager.GetResourcesForExam(exam.ExamID);
+                var nonRoomResources = resources
+                    .Where(r => r.GetType().Name != "ExaminationRoom")
+                    .ToList();
+
+                if (nonRoomResources.Count == 0)
+                {
+                    Console.WriteLine("Not assigned yet.");
+                }
+                else
+                {
+                    foreach (var res in nonRoomResources)
+                    {
+                        Console.WriteLine($"  - {res.Name} | Category: {res.Category} | Type: {res.Type} | Quantity: {res.Quantity}");
+                    }
+                }
+            }
+        }
         public void BookResourceForExam(ResourceManager resourceManager)
         {
             //Get student's exams

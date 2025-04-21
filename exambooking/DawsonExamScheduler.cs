@@ -12,6 +12,7 @@ namespace ExamBooking
         private static readonly ExamManager examManager = new ExamManager(context);
         private static readonly ResourceManager resourceManager = new ResourceManager(context);
         private static User? currentUser;
+        private static UserActions? userActions;
 
 
         // Author: Sungeun Kim 
@@ -36,7 +37,7 @@ namespace ExamBooking
                     Console.Write("Enter username: ");
                     string? username = Console.ReadLine();
                     Console.Write("Enter password: ");
-                    string? password = Console.ReadLine();
+                    string? password = GetPassword();
 
                     // Input validation
                     if (string.IsNullOrWhiteSpace(username) || string.IsNullOrWhiteSpace(password))
@@ -133,120 +134,58 @@ namespace ExamBooking
 
                 if (currentUser.Role == "Student")
                 {
+                    // Setup and display student actions
+
+                    Student student = (Student)currentUser;
+                    userActions = new StudentActions(student, examManager, userManager);
+
                     Console.WriteLine("(7) Book an exam");
                     Console.WriteLine("(8) View resources for your exam");
                     Console.WriteLine("(9) Book a resource for your exam");
+                    Console.WriteLine("[12] Cancel an exam");
                 }
 
-                if (currentUser.Role == "Teacher")
+                else if (currentUser.Role == "Teacher")
                 {
+                    // Setup and display teacher actions
+                    Teacher teacher = (Teacher)currentUser;
+                    userActions = new TeacherActions(teacher, examManager, userManager, resourceManager);
+
                     Console.WriteLine("(10) Manage Exam");
                     Console.WriteLine("(11) Manage Resource");
+                }                
+
+                if (userActions == null)
+                {
+                    Console.WriteLine("ERROR: No user actions available for this role.");
+                    loggedOn = false;
+                    break;
                 }
 
                 string? choice = Console.ReadLine();
 
-                Teacher? teacher = null;
-                TeacherActions? teacherActions = null;
-                if (currentUser.Role == "Teacher")
-                {
-                    teacher = (Teacher)currentUser;
-                    teacherActions = new TeacherActions(teacher, examManager, userManager, resourceManager);
-                }
-
                 switch (choice)
                 {
                     case "1":
-                        Console.WriteLine(examManager.ViewAllExams());
+                        userActions.ViewAllExams();
                         break;
 
                     case "2":
 
-                        var involvedExams = new List<Exam>();
-
-                        if (currentUser.Role == "Student")
-                        {
-                            involvedExams = examManager.GetStudentExams(currentUser, DateTime.Now, DateTime.Now.AddDays(72));
-                        }
-                        else if (currentUser.Role == "Teacher")
-                        {
-                            involvedExams = examManager.GetTeacherExams(currentUser.UserID, DateTime.Now, DateTime.Now.AddDays(72));
-                        }
-                        else
-                        {
-                            break;
-                        }
-
-                        if (involvedExams.Count == 0)
-                        {
-                            Console.WriteLine("You have no upcoming exams.");
-                        }
-
-                        else
-                        {
-                            foreach (var exam in involvedExams)
-                            {
-                                // use List<Exam> instead of individual Exam.ToString() 
-                                Console.WriteLine(exam);
-                                Console.WriteLine("------------------------------------");
-                            }
-                        }
+                        userActions.ViewUserExams();
                         break;
 
                     case "3":
-                        Console.Write("Enter Exam ID to view attendees:  ");
-                        int examIdToView = Convert.ToInt32(Console.ReadLine());
-                        var attendees = examManager.ViewAttendees(examIdToView);
-                        if (attendees.Count == 0)
-                        {
-                            // check if the exam doesn't exist at all
-                            var exam = examManager.ViewExam(examIdToView);
-                            if (exam == null)
-                            {
-                                Console.WriteLine($"Exam with ID {examIdToView} not found. Cannot show attendees.");
-                            }
-                            else
-                            {
-                                Console.WriteLine("Total Attendees: 0");
-                            }
-                        }
-                        else
-                        {
-                            Console.WriteLine($"Total Attendees: {attendees.Count}");
-                            foreach (var attendee in attendees)
-                            {
-                                Console.WriteLine(attendee.Name);
-                            }
-                        }
+                        userActions.ViewAttendees();
                         break;
 
                     case "4":
-                        Console.Write("Enter new password: ");
-                        string? newPassword = Console.ReadLine();
-
-                        if (!string.IsNullOrWhiteSpace(newPassword))
-                        {
-                            currentUser.UpdateProfile(newPassword: newPassword);
-
-                            context.Users.Update(currentUser);
-                            context.SaveChanges();
-
-                            Console.WriteLine("Password updated.");
-                        }
-                        else
-                        {
-                            Console.WriteLine("Password cannot be empty.");
-                        }
+                        userActions.ChangePassword();
                         break;
 
                     case "5":
-                        Console.Write("Are you sure you want to delete your account? (y/n): ");
-                        if (Console.ReadLine()?.ToLower() == "y")
-                        {
-                            currentUser.DeleteAccount(context);
-                            Console.WriteLine("Account is deleted successfully.");
-                            loggedOn = false;
-                        }
+                        userActions.DeleteAccount();
+                        loggedOn = false;
                         break;
 
                     case "6":
@@ -259,7 +198,7 @@ namespace ExamBooking
                         {
                             Console.Write("Enter Exam ID to book: ");
                             int examToBook = Convert.ToInt32(Console.ReadLine());
-                            new StudentActions((Student)currentUser, examManager).RegisterForExam(examToBook);
+                            ((StudentActions)userActions).RegisterForExam(examToBook);
                             Console.WriteLine("Successfully registered for the exam.");
                         }
                         catch (ArgumentException ex)
@@ -269,41 +208,11 @@ namespace ExamBooking
                         break;
 
                     case "8" when currentUser.Role == "Student":
-                        var studentExams = examManager.GetStudentExams(currentUser, DateTime.Now, DateTime.Now.AddDays(72));
-                        if (studentExams.Count == 0)
-                        {
-                            Console.WriteLine("You are not registered for any upcoming exams.");
-                            break;
-                        }
-
-                        foreach (var exam in studentExams)
-                        {
-                            Console.WriteLine($"\nExam ID: {exam.ExamID}");
-                            Console.WriteLine($"Event Title: {exam.EventTitle}");
-                            Console.WriteLine("Provided Resources:");
-
-                            var resources = resourceManager.GetResourcesForExam(exam.ExamID);
-                            var nonRoomResources = resources
-                                .Where(r => r.GetType().Name != "ExaminationRoom")
-                                .ToList();
-
-                            if (nonRoomResources.Count == 0)
-                            {
-                                Console.WriteLine("Not assigned yet.");
-                            }
-                            else
-                            {
-                                foreach (var res in nonRoomResources)
-                                {
-                                    Console.WriteLine($"  - {res.Name} | Category: {res.Category} | Type: {res.Type} | Quantity: {res.Quantity}");
-                                }
-                            }
-                        }
-
+                        ((StudentActions)userActions).ViewResourcesForExam(resourceManager);
                         break;
 
                     case "9" when currentUser.Role == "Student":
-                        var studentActions = new StudentActions((Student)currentUser, examManager);
+                        var studentActions = (StudentActions) userActions;
                         studentActions.BookResourceForExam(resourceManager);
                         break;
 
@@ -313,6 +222,19 @@ namespace ExamBooking
                     case "11" when currentUser.Role == "Teacher":
                         ResourceMenu();
                         break;
+                    case "12" when currentUser.Role == "Student":
+                        try{
+                            Console.WriteLine("Enter the id of the exam you'd like to cancel");
+                            int examId = Int32.Parse(Console.ReadLine());
+                            ((StudentActions) userActions).RemoveExamRegistration(examId);
+                            Console.WriteLine("Successfully unregistered for the exam!");
+                        }
+                        catch (ArgumentException ex)
+                        {
+                            Console.WriteLine(ex.Message);
+                        }
+                        break;
+
                     default:
                         Console.WriteLine("Invalid option.");
                         break;
@@ -487,6 +409,31 @@ namespace ExamBooking
                         break;
                 }
             }
+        }
+
+        /// <summary>
+        /// Get a password from the user while hiding their input
+        /// </summary>
+        public static string GetPassword(){
+            string password = "";
+            ConsoleKeyInfo enteredKey;
+
+            while (true) {
+                // Get the entered key without display to the console
+                enteredKey = Console.ReadKey(true);
+
+                if (enteredKey.Key == ConsoleKey.Enter){
+                    // If they press the enter key, exit the loop
+                    Console.WriteLine();
+                    break;
+                }
+                else{
+                    // Else, concatenate entered key char to password and display "*" symbol
+                    password += enteredKey.KeyChar;
+                    Console.Write("*");
+                }
+            }
+            return password;
         }
     }
 }
