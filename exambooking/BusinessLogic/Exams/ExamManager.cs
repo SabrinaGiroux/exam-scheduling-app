@@ -15,7 +15,10 @@ namespace ExamBooking.BusinessLogic
 
         public async void CreateExam(Exam newExam)
         {
-            if (await HasConflictsAsync(newExam))
+            if (await HasConflictsAsync(newExam)){
+                throw new InvalidOperationException("Exam conflicts with existing schedule");
+
+            }
             _context.Exams.Add(newExam);
             _context.SaveChanges();
         }
