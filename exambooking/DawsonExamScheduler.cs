@@ -142,6 +142,7 @@ namespace ExamBooking
                     Console.WriteLine("(7) Book an exam");
                     Console.WriteLine("(8) View resources for your exam");
                     Console.WriteLine("(9) Book a resource for your exam");
+                    Console.WriteLine("[12] Cancel an exam");
                 }
 
                 else if (currentUser.Role == "Teacher")
@@ -160,7 +161,6 @@ namespace ExamBooking
                     loggedOn = false;
                     break;
                 }
-
 
                 string? choice = Console.ReadLine();
 
@@ -222,6 +222,19 @@ namespace ExamBooking
                     case "11" when currentUser.Role == "Teacher":
                         ResourceMenu();
                         break;
+                    case "12" when currentUser.Role == "Student":
+                        try{
+                            Console.WriteLine("Enter the id of the exam you'd like to cancel");
+                            int examId = Int32.Parse(Console.ReadLine());
+                            ((StudentActions) userActions).RemoveExamRegistration(examId);
+                            Console.WriteLine("Successfully unregistered for the exam!");
+                        }
+                        catch (ArgumentException ex)
+                        {
+                            Console.WriteLine(ex.Message);
+                        }
+                        break;
+
                     default:
                         Console.WriteLine("Invalid option.");
                         break;
