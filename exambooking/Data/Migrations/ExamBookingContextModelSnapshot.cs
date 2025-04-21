@@ -50,9 +50,14 @@ namespace exambooking.Data.Migrations
                     b.Property<DateTime>("StartTime")
                         .HasColumnType("timestamp with time zone");
 
+                    b.Property<int>("TeacherId")
+                        .HasColumnType("integer");
+
                     b.HasKey("ExamID");
 
                     b.HasIndex("ExaminationRoomResourceID");
+
+                    b.HasIndex("TeacherId");
 
                     b.ToTable("Exams");
                 });
@@ -153,7 +158,7 @@ namespace exambooking.Data.Migrations
                     b.UseTphMappingStrategy();
                 });
 
-            modelBuilder.Entity("ExamUser", b =>
+            modelBuilder.Entity("ExamStudent", b =>
                 {
                     b.Property<int>("AttendeesUserID")
                         .HasColumnType("integer");
@@ -165,7 +170,7 @@ namespace exambooking.Data.Migrations
 
                     b.HasIndex("ParticipatingExamsExamID");
 
-                    b.ToTable("ExamUser");
+                    b.ToTable("ExamStudent", (string)null);
                 });
 
             modelBuilder.Entity("ExamBooking.BusinessLogic.ExaminationRoom", b =>
@@ -205,11 +210,19 @@ namespace exambooking.Data.Migrations
                     b.HasOne("ExamBooking.BusinessLogic.ExaminationRoom", null)
                         .WithMany("CurrentBookings")
                         .HasForeignKey("ExaminationRoomResourceID");
+
+                    b.HasOne("ExamBooking.BusinessLogic.Users.Teacher", "Teacher")
+                        .WithMany("Exams")
+                        .HasForeignKey("TeacherId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Teacher");
                 });
 
-            modelBuilder.Entity("ExamUser", b =>
+            modelBuilder.Entity("ExamStudent", b =>
                 {
-                    b.HasOne("ExamBooking.BusinessLogic.Users.User", null)
+                    b.HasOne("ExamBooking.BusinessLogic.Users.Student", null)
                         .WithMany()
                         .HasForeignKey("AttendeesUserID")
                         .OnDelete(DeleteBehavior.Cascade)
@@ -225,6 +238,11 @@ namespace exambooking.Data.Migrations
             modelBuilder.Entity("ExamBooking.BusinessLogic.ExaminationRoom", b =>
                 {
                     b.Navigation("CurrentBookings");
+                });
+
+            modelBuilder.Entity("ExamBooking.BusinessLogic.Users.Teacher", b =>
+                {
+                    b.Navigation("Exams");
                 });
 #pragma warning restore 612, 618
         }
