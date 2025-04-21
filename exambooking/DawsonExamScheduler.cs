@@ -37,7 +37,7 @@ namespace ExamBooking
                     Console.Write("Enter username: ");
                     string? username = Console.ReadLine();
                     Console.Write("Enter password: ");
-                    string? password = Console.ReadLine();
+                    string? password = GetPassword();
 
                     // Input validation
                     if (string.IsNullOrWhiteSpace(username) || string.IsNullOrWhiteSpace(password))
@@ -409,6 +409,31 @@ namespace ExamBooking
                         break;
                 }
             }
+        }
+
+        /// <summary>
+        /// Get a password from the user while hiding their input
+        /// </summary>
+        public static string GetPassword(){
+            string password = "";
+            ConsoleKeyInfo enteredKey;
+
+            while (true) {
+                // Get the entered key without display to the console
+                enteredKey = Console.ReadKey(true);
+
+                if (enteredKey.Key == ConsoleKey.Enter){
+                    // If they press the enter key, exit the loop
+                    Console.WriteLine();
+                    break;
+                }
+                else{
+                    // Else, concatenate entered key char to password and display "*" symbol
+                    password += enteredKey.KeyChar;
+                    Console.Write("*");
+                }
+            }
+            return password;
         }
     }
 }
