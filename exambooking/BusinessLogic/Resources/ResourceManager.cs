@@ -41,13 +41,31 @@ namespace ExamBooking.BusinessLogic
                 .ToList();
             return resources;
         }
+        public async Task<List<Resource>> GetResourcesByTypeAsync(string type)
+        {
+            return await _context.Resources
+                .Where(r => r.Type == type)
+                .ToListAsync();
+        }
 
         public Resource? GetResourceById(int resourceId)
         {
             var resource = _context.Resources.Find(resourceId);
             return resource;
         }
+         public async Task<Resource?> GetResourceByIdAsync(int resourceId)
+        {
+            return await _context.Resources.FindAsync(resourceId);
+        }
 
+        public async Task<List<ExaminationRoom>> GetAvailableRoomsAsync(DateTime startTime, DateTime endTime)
+        {
+            var rooms = await _context.Resources
+                .OfType<ExaminationRoom>()
+                .ToListAsync();
+
+            return rooms.Where(r => r.IsAvailableDuring(startTime, endTime)).ToList();
+        }
         public List<Resource> GetAvailableRooms(DateTime startTime, DateTime endTime)
         {
             var available = _context.Resources
