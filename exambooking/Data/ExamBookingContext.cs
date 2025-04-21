@@ -3,6 +3,7 @@ using System;
 using System.Collections.Generic;
 using ExamBooking.BusinessLogic;
 using ExamBooking.BusinessLogic.Users;
+using static ExamBooking.BusinessLogic.TeacherActions;
 
 namespace ExamBooking.Data;
 public class ExamBookingContext : DbContext
@@ -38,6 +39,7 @@ public class ExamBookingContext : DbContext
     {
         modelBuilder.Entity<Resource>()
             .HasDiscriminator<string>("ResourceType")
+            .HasValue<GenericResource>("Resource")
             .HasValue<ExaminationRoom>("ExaminationRoom");
 
         modelBuilder.Entity<User>()
@@ -63,5 +65,10 @@ public class ExamBookingContext : DbContext
             .HasMany(e => e.ProvidedResources)
             .WithMany(r => r.AssignedExams)
             .UsingEntity(j => j.ToTable("ExamResource"));
+
+        modelBuilder.Entity<Exam>()
+            .HasOne(e => e.Room)
+            .WithMany()
+            .HasForeignKey(e => e.RoomId);
     }
 }

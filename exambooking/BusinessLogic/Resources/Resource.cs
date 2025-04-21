@@ -40,6 +40,10 @@ namespace ExamBooking.BusinessLogic
         /* !! COMMENTED OUT
         public Teacher Staff { get; set; }*/
 
+        //Parameterless constructor for EF Core
+        public Resource() { }
+
+
         //Constructor to initialize a resource
         public Resource(string name, string type, int quantity, bool isAvailable, string category, int? capacity, DateTime expiryDate)
         {

@@ -1,3 +1,4 @@
+using System.Resources;
 using ExamBooking.BusinessLogic.Users;
 using ExamBooking.Data;
 using Microsoft.EntityFrameworkCore;
@@ -70,18 +71,11 @@ namespace ExamBooking.BusinessLogic
             return _context.Resources.ToList();
         }
 
-        //Update an existing resource
-        public bool UpdateResource(int resourceId, string? newName = null, int? newQuantity = null, int? newCapacity = null)
+        // Update a resource
+        public void UpdateResource(Resource resource)
         {
-            var resource = _context.Resources.Find(resourceId);
-            if (resource == null) return false;
-
-            if (!string.IsNullOrWhiteSpace(newName)) resource.Name = newName;
-            if (newQuantity.HasValue && newQuantity.Value > 0) resource.Quantity = newQuantity.Value;
-            if (newCapacity.HasValue && newCapacity.Value > 0) resource.Capacity = newCapacity.Value;
-
+            _context.Resources.Update(resource);
             _context.SaveChanges();
-            return true;
         }
 
         // Remove a resource
@@ -96,6 +90,42 @@ namespace ExamBooking.BusinessLogic
         }
 
 
+        public Resource? PromptSelectAvailableExamRoom(Teacher staff)
+        {
+            Console.WriteLine("You need to add a room for this specific exam you want to create.");
+
+            Console.Write("Enter new room name: ");
+            string? name = Console.ReadLine();
+
+            Console.Write("Enter category (for example: Classroom, Lab, Gym): ");
+            string? category = Console.ReadLine();
+
+            Console.Write("Enter capacity: ");
+            int capacity = int.TryParse(Console.ReadLine(), out int rc) ? rc : 0;
+
+            Console.Write("Enter expiry date (yyyy-MM-dd): ");
+            DateTime expiry;
+            if (!DateTime.TryParse(Console.ReadLine(), out expiry))
+            {
+                Console.WriteLine("Invalid input. Using 1 year from today.");
+                expiry = DateTime.UtcNow.AddYears(1);
+            }
+
+            var newRoom = new ExaminationRoom(
+                name,
+                "Reusable",
+                1,
+                true,
+                category,
+                capacity,
+                expiry
+            );
+
+            AddResource(newRoom, staff);
+            Console.WriteLine($"Room '{name}' added as a new exam room.");
+
+            return newRoom;
+        }
     }
     // ///Author; SungeunKim 
     // /// 3/20/2025

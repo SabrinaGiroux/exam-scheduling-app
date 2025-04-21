@@ -124,7 +124,7 @@ namespace ExamBooking
 
             while (loggedOn)
             {
-                Console.WriteLine("(1) See all exams");
+                Console.WriteLine("\n(1) See all exams");
                 Console.WriteLine("(2) See your exams");
                 Console.WriteLine("(3) View exam attendees");
                 Console.WriteLine("(4) Update password");
@@ -140,13 +140,19 @@ namespace ExamBooking
 
                 if (currentUser.Role == "Teacher")
                 {
-                    Console.WriteLine("(10) Create a new exam");
-                    Console.WriteLine("(11) Modify an existing exam");
-                    Console.WriteLine("(12) View all resources");
-                    Console.WriteLine("(13) Add resource");
+                    Console.WriteLine("(10) Manage Exam");
+                    Console.WriteLine("(11) Manage Resource");
                 }
 
                 string? choice = Console.ReadLine();
+
+                Teacher? teacher = null;
+                TeacherActions? teacherActions = null;
+                if (currentUser.Role == "Teacher")
+                {
+                    teacher = (Teacher)currentUser;
+                    teacherActions = new TeacherActions(teacher, examManager, userManager, resourceManager);
+                }
 
                 switch (choice)
                 {
@@ -277,183 +283,205 @@ namespace ExamBooking
                             Console.WriteLine("Provided Resources:");
 
                             var resources = resourceManager.GetResourcesForExam(exam.ExamID);
-                            if (resources.Count == 0)
+                            var nonRoomResources = resources
+                                .Where(r => r.GetType().Name != "ExaminationRoom")
+                                .ToList();
+
+                            if (nonRoomResources.Count == 0)
                             {
-                                Console.WriteLine("Not assigned yet.\n");
+                                Console.WriteLine("Not assigned yet.");
                             }
                             else
                             {
-                                foreach (var res in resources)
-                                    Console.WriteLine($"  - {res.Name} | Category: {res.Category} | Type: {res.Type} | Quantity: {res.Quantity}");
-                            }
-                        }
-                        break;
-
-                    case "9" when currentUser.Role == "Student":
-                        Console.WriteLine("Feature coming soon: Book resources for your exam");
-                        break;
-
-                    case "10" when currentUser.Role == "Teacher":
-                        Console.Write("Enter exam id: ");
-                        int eid = Int32.Parse(Console.ReadLine());
-                        Console.Write("Enter title: ");
-                        string title = Console.ReadLine();
-                        Console.Write("Enter description: ");
-                        string desc = Console.ReadLine();
-
-                        Console.Write("Enter date: yyyy-MM-dd: ");
-                        if (!DateTime.TryParse(Console.ReadLine(), out DateTime date))
-                        {
-                            Console.WriteLine("The entered date was incorrectly formatted");
-                            break;
-                        }
-
-                        // Get the specific start and end time
-                        Console.Write("Enter start time: (HH:mm)");
-                        if (!TimeSpan.TryParse(Console.ReadLine(), out TimeSpan startTime))
-                        {
-                            Console.WriteLine("The entered time format was incorrect");
-                        }
-
-                        Console.Write("Enter end time: (HH:mm)");
-                        if (!TimeSpan.TryParse(Console.ReadLine(), out TimeSpan endTime))
-                        {
-                            Console.WriteLine("The entered time format was incorrect");
-                        }
-
-                        // Add the date to the timespan to get correct date for start and end
-                        DateTime start = date + startTime;
-                        DateTime end = date + endTime;
-                        examManager.CreateExam(new Exam(eid, title, desc, date, start, end, currentUser.UserID));
-                        Console.WriteLine("Exam created successfully");
-                        break;
-
-                    case "11" when currentUser.Role == "Teacher":
-                        bool modifying = true;
-
-                        Console.WriteLine("Enter the id of the exam you'd like to modify: ");
-                        int modExamId = Int32.Parse(Console.ReadLine());
-                        Exam? modExam = examManager.ViewExam(modExamId);
-
-                        if (modExam != null)
-                        {
-                            while (modifying)
-                            {
-                                Console.WriteLine("What would you like to modify?");
-
-                                Console.WriteLine("[1] Exam Title");
-                                Console.WriteLine("[2] Exam Description");
-                                Console.WriteLine("[3] Date");
-                                Console.WriteLine("[4] Start Time");
-                                Console.WriteLine("[5] End Time");
-                                Console.WriteLine("[6] Save and Exit");
-                                Console.WriteLine("[7] Exit ");
-
-                                string? modChoice = Console.ReadLine();
-
-                                switch (modChoice)
+                                foreach (var res in nonRoomResources)
                                 {
-                                    case "1":
-                                        Console.WriteLine("New exam title:");
-                                        string? newTitle = Console.ReadLine();
-
-                                        modExam.EventTitle = newTitle;
-                                        break;
-                                    case "2":
-                                        Console.WriteLine("New exam description:");
-                                        string? newDesc = Console.ReadLine();
-
-                                        modExam.EventDescription = newDesc;
-                                        break;
-                                    case "3":
-                                        Console.WriteLine("New exam date:");
-                                        DateTime newDate = DateTime.Parse(Console.ReadLine());
-
-                                        modExam.Date = newDate;
-                                        break;
-
-                                    case "4":
-                                        Console.WriteLine("New exam start time:");
-                                        TimeSpan newStartTime = TimeSpan.Parse(Console.ReadLine());
-
-                                        modExam.StartTime = modExam.Date + newStartTime;
-                                        break;
-                                    case "5":
-                                        Console.WriteLine("New exam end time:");
-                                        TimeSpan newEndTime = TimeSpan.Parse(Console.ReadLine());
-
-                                        modExam.EndTime = modExam.Date + newEndTime;
-                                        break;
-                                    case "6":
-                                        examManager.EditExam(modExamId, modExam);
-                                        modifying = false;
-                                        break;
-                                    case "7":
-                                        modifying = false;
-                                        break;
-
+                                    Console.WriteLine($"  - {res.Name} | Category: {res.Category} | Type: {res.Type} | Quantity: {res.Quantity}");
                                 }
                             }
                         }
-                        else
-                        {
-                            Console.WriteLine($"Could not find an exam with id: {modExamId}");
-                        }
 
                         break;
 
-                    case "12" when currentUser.Role == "Teacher":
-                        Console.WriteLine("Enter start (yyyy-MM-dd HH:mm): ");
-                        String? rsString = Console.ReadLine();
-                        Console.WriteLine("Enter end: (yyyy-MM-dd HH:mm) ");
-                        String? reString = Console.ReadLine();
-
-                        if (DateTime.TryParse(rsString, out DateTime rs) &&
-                        DateTime.TryParse(reString, out DateTime re))
-                        {
-                            var resources = resourceManager.GetAvailableRooms(rs, re);
-                            foreach (var r in resources)
-                                Console.WriteLine($"{r.Name} - Capacity: {r.Capacity}");
-                        }
-                        else
-                        {
-                            Console.WriteLine("Please use the provided format");
-                        }
-
+                    case "9" when currentUser.Role == "Student":
+                        var studentActions = new StudentActions((Student)currentUser, examManager);
+                        studentActions.BookResourceForExam(resourceManager);
                         break;
 
-                    case "13" when currentUser.Role == "Teacher":
-                        Console.Write("Enter room name: ");
-                        string? rn = Console.ReadLine();
-
-                        if (string.IsNullOrWhiteSpace(rn))
-                        {
-                            Console.WriteLine("Room name cannot be empty.");
-                            break;
-                        }
-
-                        Console.Write("Enter quantity: ");
-                        if (!int.TryParse(Console.ReadLine(), out int q) || q <= 0)
-                        {
-                            Console.WriteLine("Quantity must be a number above 0");
-                            break;
-                        }
-
-                        Console.Write("Enter capacity: ");
-                        if (!int.TryParse(Console.ReadLine(), out int cap) || cap <= 0)
-                        {
-                            Console.WriteLine("Capacity must be a number above 0");
-                            break;
-                        }
-
-                        var room = new ExaminationRoom(rn, "Reusable", q, true, "Classroom", cap, DateTime.Now.AddYears(1));
-
-                        resourceManager.AddResource(room, (Teacher)currentUser);
-                        Console.WriteLine("Room added.");
-
-
+                    case "10" when currentUser.Role == "Teacher":
+                        ExamMenu();
                         break;
+                    case "11" when currentUser.Role == "Teacher":
+                        ResourceMenu();
+                        break;
+                    default:
+                        Console.WriteLine("Invalid option.");
+                        break;
+                }
+            }
+        }
 
+        private static void ExamMenu()
+        {
+            var teacher = (Teacher)currentUser;
+            var teacherActions = new TeacherActions(teacher, examManager, userManager, resourceManager);
+
+            Console.WriteLine("\n==== Exam Management ===");
+            Console.WriteLine("1) Create a new exam");
+            Console.WriteLine("2) Modify an existing exam");
+            Console.WriteLine("3) Remove an existing exam");
+            Console.Write("Choose an option: ");
+            string? examChoice = Console.ReadLine();
+
+            switch (examChoice)
+            {
+                case "1":
+                    var examInfo = examManager.PromptExamInfo();
+                    if (examInfo == null) return;
+                    var (examId, title, desc, start, end) = examInfo.Value;
+                    var examRoom = resourceManager.PromptSelectAvailableExamRoom(teacher);
+                    if (examRoom == null) return;
+                    var newExam = new Exam(examId, title, desc, start.Date, start, end, teacher.UserID)
+                    {
+                        RoomId = examRoom.ResourceID
+                    };
+                    newExam.ProvidedResources.Add(examRoom);
+                    examManager.CreateExam(newExam);
+                    Console.WriteLine("Exam created successfully.");
+                    break;
+
+                case "2":
+                    bool modifying = true;
+
+                    Console.WriteLine("Enter the id of the exam you'd like to modify: ");
+                    int modExamId = Int32.Parse(Console.ReadLine());
+                    Exam? modExam = examManager.ViewExam(modExamId);
+
+                    if (modExam == null)
+                    {
+                        Console.WriteLine($"Could not find an exam with id: {modExamId}");
+                        break;
+                    }
+
+                    bool modifyingE = true;
+                    while (modifyingE)
+                    {
+                        Console.WriteLine("What would you like to modify?");
+                        Console.WriteLine("[1] Exam Title");
+                        Console.WriteLine("[2] Exam Description");
+                        Console.WriteLine("[3] Date");
+                        Console.WriteLine("[4] Start Time");
+                        Console.WriteLine("[5] End Time");
+                        Console.WriteLine("[6] Save and Exit");
+                        Console.WriteLine("[7] Exit");
+
+                        string? modChoice = Console.ReadLine();
+
+                        switch (modChoice)
+                        {
+                            case "1":
+                                Console.Write("New exam title: ");
+                                modExam.EventTitle = Console.ReadLine();
+                                break;
+                            case "2":
+                                Console.Write("New exam description: ");
+                                modExam.EventDescription = Console.ReadLine();
+                                break;
+                            case "3":
+                                Console.Write("New exam date (yyyy-MM-dd): ");
+                                if (DateTime.TryParse(Console.ReadLine(), out DateTime newDate))
+                                    modExam.Date = newDate;
+                                else
+                                    Console.WriteLine("Invalid date.");
+                                break;
+                            case "4":
+                                Console.Write("New start time (HH:mm): ");
+                                if (TimeSpan.TryParse(Console.ReadLine(), out TimeSpan newStartTime))
+                                    modExam.StartTime = modExam.Date + newStartTime;
+                                else
+                                    Console.WriteLine("Invalid time.");
+                                break;
+                            case "5":
+                                Console.Write("New end time (HH:mm): ");
+                                if (TimeSpan.TryParse(Console.ReadLine(), out TimeSpan newEndTime))
+                                    modExam.EndTime = modExam.Date + newEndTime;
+                                else
+                                    Console.WriteLine("Invalid time.");
+                                break;
+                            case "6":
+                                examManager.EditExam(modExamId, modExam);
+                                Console.WriteLine("Exam updated successfully.");
+                                modifyingE = false;
+                                break;
+                            case "7":
+                                modifyingE = false;
+                                break;
+                            default:
+                                Console.WriteLine("Invalid option.");
+                                break;
+                        }
+                    }
+                    break;
+                case "3":
+                    Console.Write("Enter the ID of the exam you want to remove: ");
+                    if (int.TryParse(Console.ReadLine(), out int removeId))
+                    {
+                        var exam = examManager.ViewExam(removeId);
+                        if (exam == null)
+                        {
+                            Console.WriteLine("Exam not found.");
+                            break;
+                        }
+
+                        context.Exams.Remove(exam);
+                        context.SaveChanges();
+                        Console.WriteLine($"Exam ID {removeId} removed successfully.");
+                    }
+                    else
+                    {
+                        Console.WriteLine("Invalid exam ID.");
+                    }
+                    break;
+
+                default:
+                    Console.WriteLine("Invalid sub-option.");
+                    break;
+            }
+        }
+
+        private static void ResourceMenu()
+        {
+            var teacher = (Teacher)currentUser;
+            var teacherActions = new TeacherActions(teacher, examManager, userManager, resourceManager);
+            bool managing = true;
+
+            while (managing)
+            {
+                Console.WriteLine("\n==== Manage Resources ====");
+                Console.WriteLine("1) View all resources of a specific exam");
+                Console.WriteLine("2) Add resource(s)");
+                Console.WriteLine("3) Update a resource");
+                Console.WriteLine("4) Remove resource(s)");
+                Console.WriteLine("5) Back");
+                Console.Write("Choose an option: ");
+
+                string? manageChoice = Console.ReadLine();
+                switch (manageChoice)
+                {
+                    case "1":
+                        teacherActions.ViewResourcesForExam();
+                        break;
+                    case "2":
+                        teacherActions.AddMultipleResourcesToExam();
+                        break;
+                    case "3":
+                        teacherActions.UpdateResourceForExam();
+                        break;
+                    case "4":
+                        teacherActions.RemoveResourceFromExam();
+                        break;
+                    case "5":
+                        managing = false;
+                        break;
                     default:
                         Console.WriteLine("Invalid option.");
                         break;
