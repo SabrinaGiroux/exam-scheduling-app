@@ -1,3 +1,4 @@
+using System.ComponentModel.DataAnnotations;
 using ExamBooking.BusinessLogic.Users;
 namespace ExamBooking.BusinessLogic
 {
@@ -9,24 +10,32 @@ namespace ExamBooking.BusinessLogic
     public abstract class Resource
     {
         // Unique id for the resource
+        [Key]
         public int ResourceID { get; set; }
 
         // Resource name
+        [Required]
+        [StringLength(100)]
         public string Name { get; set; }
 
         //Type of the resource
+        [Required]
+        [StringLength(50)]
         public string Type { get; set; }
 
         //Quantity of the resource
+        [Range(0, int.MaxValue)]
         public int Quantity { get; set; }
 
         // Indicates if the resource is currently available
         public bool IsAvailable { get; set; }
 
         // Category of the resource
+        [StringLength(50)]
         public string Category { get; set; }
 
         // Capacity of the resourc, especially, for classroom, lab, gym
+        [Range(1, int.MaxValue)]
         public int? Capacity { get; set; }
 
         public DateTime ExpiryDate { get; set; }
@@ -47,6 +56,21 @@ namespace ExamBooking.BusinessLogic
         //Constructor to initialize a resource
         public Resource(string name, string type, int quantity, bool isAvailable, string category, int? capacity, DateTime expiryDate)
         {
+            if(name.Equals(null)){
+                throw new ArgumentException("Name cant be null");
+            }
+            if(type.Equals(null)){
+                throw new ArgumentException("Type cant be null");
+            }
+            if(quantity< 0){
+                throw new ArgumentException("Quantity cant be less than 0");
+            }
+            if(category.Equals(null)){
+                throw new ArgumentException("Category cant be null");
+            }
+             if(capacity< 0){
+                throw new ArgumentException("Capacity cant be less than 0");
+            }
             Name = name;
             Type = type;
             Quantity = quantity;
