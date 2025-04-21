@@ -155,14 +155,27 @@ namespace ExamBooking
                         break;
 
                     case "2":
-                        var userExams = examManager.GetUserExams(currentUser, DateTime.Now, DateTime.Now.AddDays(32));
-                        if (userExams.Count == 0)
+
+                        var involvedExams = new List<Exam>();
+
+                        if (currentUser.Role == "Student") {
+                            involvedExams = examManager.GetStudentExams(currentUser, DateTime.Now, DateTime.Now.AddDays(72));
+                        }
+                        else if (currentUser.Role == "Teacher"){
+                            involvedExams = examManager.GetTeacherExams(currentUser.UserID, DateTime.Now, DateTime.Now.AddDays(72));
+                        }
+                        else {
+                            break;
+                        }
+
+                        if (involvedExams.Count == 0)
                         {
                             Console.WriteLine("You have no upcoming exams.");
                         }
+
                         else
                         {
-                            foreach (var exam in userExams)
+                            foreach (var exam in involvedExams)
                             {
                                 // use List<Exam> instead of individual Exam.ToString() 
                                 Console.WriteLine(exam);
@@ -261,42 +274,146 @@ namespace ExamBooking
                         string title = Console.ReadLine();
                         Console.Write("Enter description: ");
                         string desc = Console.ReadLine();
+
                         Console.Write("Enter date: yyyy-MM-dd: ");
-                        DateTime date = DateTime.Parse(Console.ReadLine());
-                        Console.Write("Enter start time: ");
-                        DateTime start = DateTime.Parse(Console.ReadLine());
-                        Console.Write("Enter end time: ");
-                        DateTime end = DateTime.Parse(Console.ReadLine());
-                        examManager.CreateExam(new Exam(eid, title, desc, date, start, end));
+                        if (!DateTime.TryParse(Console.ReadLine(), out DateTime date)){
+                            Console.WriteLine("The entered date was incorrectly formatted");
+                            break;
+                        }
+
+                        // Get the specific start and end time
+                        Console.Write("Enter start time: (HH:mm)");
+                        if (!TimeSpan.TryParse(Console.ReadLine(), out TimeSpan startTime)){
+                            Console.WriteLine("The entered time format was incorrect");
+                        }
+
+                        Console.Write("Enter end time: (HH:mm)");
+                        if (!TimeSpan.TryParse(Console.ReadLine(), out TimeSpan endTime)){
+                            Console.WriteLine("The entered time format was incorrect");
+                        }
+
+                        // Add the date to the timespan to get correct date for start and end
+                        DateTime start = date + startTime;
+                        DateTime end = date + endTime;
+                        examManager.CreateExam(new Exam(eid, title, desc, date, start, end, currentUser.UserID));
                         Console.WriteLine("Exam created successfully");
                         break;
 
                     case "11" when currentUser.Role == "Teacher":
-                        Console.WriteLine("Feature coming soon: Modify an exam");
+                        bool modifying = true;
+
+                        Console.WriteLine("Enter the id of the exam you'd like to modify: ");
+                        int modExamId = Int32.Parse(Console.ReadLine());
+                        Exam? modExam = examManager.ViewExam(modExamId);
+
+                        if (modExam != null) {
+                            while (modifying){
+                                Console.WriteLine("What would you like to modify?");
+
+                                Console.WriteLine("[1] Exam Title");
+                                Console.WriteLine("[2] Exam Description");
+                                Console.WriteLine("[3] Date");
+                                Console.WriteLine("[4] Start Time");
+                                Console.WriteLine("[5] End Time");
+                                Console.WriteLine("[6] Save and Exit");
+                                Console.WriteLine("[7] Exit ");
+
+                                string? modChoice = Console.ReadLine();
+
+                                switch(modChoice){
+                                    case "1":
+                                        Console.WriteLine("New exam title:");
+                                        string? newTitle = Console.ReadLine();
+
+                                        modExam.EventTitle = newTitle;
+                                        break;
+                                    case "2":
+                                        Console.WriteLine("New exam description:");
+                                        string? newDesc = Console.ReadLine();
+
+                                        modExam.EventDescription = newDesc;
+                                        break;
+                                    case "3":
+                                        Console.WriteLine("New exam date:");
+                                        DateTime newDate = DateTime.Parse(Console.ReadLine());
+
+                                        modExam.Date = newDate;
+                                        break;
+
+                                    case "4":
+                                        Console.WriteLine("New exam start time:");
+                                        TimeSpan newStartTime = TimeSpan.Parse(Console.ReadLine());
+
+                                        modExam.StartTime = modExam.Date + newStartTime;
+                                        break;
+                                    case "5":
+                                        Console.WriteLine("New exam end time:");
+                                        TimeSpan newEndTime = TimeSpan.Parse(Console.ReadLine());
+
+                                        modExam.EndTime = modExam.Date + newEndTime;
+                                        break;
+                                    case "6":
+                                        examManager.EditExam(modExamId, modExam);
+                                        modifying = false;
+                                        break;
+                                    case "7":
+                                        modifying = false;
+                                        break;
+
+                                }
+                            }
+                        }
+                        else {
+                            Console.WriteLine($"Could not find an exam with id: {modExamId}");
+                        }
+                        
                         break;
 
                     case "12" when currentUser.Role == "Teacher":
                         Console.WriteLine("Enter start (yyyy-MM-dd HH:mm): ");
-                        DateTime rs = DateTime.Parse(Console.ReadLine());
-                        Console.WriteLine("Enter end: ");
-                        DateTime re = DateTime.Parse(Console.ReadLine());
-                        var resources = resourceManager.GetAvailableRooms(rs, re);
-                        foreach (var r in resources)
-                            Console.WriteLine($"{r.Name} - Capacity: {r.Capacity}");
+                        String? rsString = Console.ReadLine();
+                        Console.WriteLine("Enter end: (yyyy-MM-dd HH:mm) ");
+                        String? reString = Console.ReadLine();
+
+                        if (DateTime.TryParse(rsString, out DateTime rs) && 
+                        DateTime.TryParse(reString, out DateTime re)) {
+                            var resources = resourceManager.GetAvailableRooms(rs, re);
+                            foreach (var r in resources)
+                                Console.WriteLine($"{r.Name} - Capacity: {r.Capacity}");            
+                        }
+                        else {
+                            Console.WriteLine("Please use the provided format");
+                        }
+
                         break;
 
                     case "13" when currentUser.Role == "Teacher":
                         Console.Write("Enter room name: ");
                         string? rn = Console.ReadLine();
-                        Console.Write("Enter type: ");
-                        string? rt = Console.ReadLine();
+
+                        if (string.IsNullOrWhiteSpace(rn)){
+                            Console.WriteLine("Room name cannot be empty.");
+                            break;
+                        }
+
                         Console.Write("Enter quantity: ");
-                        int q = int.Parse(Console.ReadLine());
+                        if (!int.TryParse(Console.ReadLine(), out int q) || q <= 0){
+                            Console.WriteLine("Quantity must be a number above 0");
+                            break;
+                        }
+                     
                         Console.Write("Enter capacity: ");
-                        int cap = int.Parse(Console.ReadLine());
-                        var room = new ExaminationRoom(rn, rt, q, true, "Classroom", cap, DateTime.Now.AddYears(1));
+                        if (!int.TryParse(Console.ReadLine(), out int cap) || cap <= 0){
+                            Console.WriteLine("Capacity must be a number above 0");
+                            break;
+                        }
+
+                        var room = new ExaminationRoom(rn, "Reusable", q, true, "Classroom", cap, DateTime.Now.AddYears(1));
+
                         resourceManager.AddResource(room, (Teacher)currentUser);
                         Console.WriteLine("Room added.");
+                        
+                      
                         break;
 
                     default:

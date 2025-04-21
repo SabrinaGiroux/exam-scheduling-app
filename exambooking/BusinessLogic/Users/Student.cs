@@ -13,6 +13,9 @@ namespace ExamBooking.BusinessLogic.Users
 
         public Student() { }
 
+        //List of exams the student is participating in
+        public List<Exam> ParticipatingExams { get; set; } = new();
+
         /// <summary>
         /// Constructor for creating a student
         /// </summary>

@@ -48,5 +48,15 @@ public class ExamBookingContext : DbContext
         modelBuilder.Entity<User>()
             .Property(u => u.HashedPassword)
             .HasColumnName("PasswordHash");
+
+        modelBuilder.Entity<Exam>()
+            .HasOne(e => e.Teacher)
+            .WithMany(t => t.Exams)
+            .HasForeignKey(e => e.TeacherId);
+
+        modelBuilder.Entity<Exam>()
+            .HasMany(e => e.Attendees)
+            .WithMany(s => s.ParticipatingExams)
+            .UsingEntity(j => j.ToTable("ExamStudent")); 
     }
 }

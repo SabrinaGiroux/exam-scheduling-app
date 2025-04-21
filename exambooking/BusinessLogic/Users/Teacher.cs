@@ -1,4 +1,3 @@
-using ExamBooking.BusinessLogic.Users;
 
 namespace ExamBooking.BusinessLogic.Users
 {
@@ -13,6 +12,8 @@ namespace ExamBooking.BusinessLogic.Users
 
         //Array of working hours. for example, "08:30-11:30", "13:00-16:00", "16:00-18:00"
         public string WorkingHours { get; set; }
+
+        public List<Exam> Exams {get; set;}
 
         public Teacher() { }
 

@@ -25,8 +25,10 @@ namespace ExamBooking.BusinessLogic
 
         //public string CourseName { get; set; }
 
-        // Instructor name
-        //public string Instructor { get; set; }
+        //Teacher for the exam
+        public Teacher Teacher { get; set; }
+
+        public int TeacherId {get; set;}
 
         //public int NumberOfStudents { get; set; }
 
@@ -41,7 +43,7 @@ namespace ExamBooking.BusinessLogic
         // Exam end time
         public DateTime EndTime { get; set; }
 
-        public List<User> Attendees { get; set; } = new();
+        public List<Student> Attendees { get; set; } = new();
 
         // !! COMMENTED OUT !!: userImporter.ReadFromCSV();
         //public List<Resource> Resources { get; set; } = new List<User>();
@@ -58,7 +60,7 @@ namespace ExamBooking.BusinessLogic
         /// <summary>
         /// Constructor to initialize an exam event
         /// </summary>
-        public Exam(int examID, string eventTitle, string eventDescription, DateTime date, DateTime startTime, DateTime endTime)
+        public Exam(int examID, string eventTitle, string eventDescription, DateTime date, DateTime startTime, DateTime endTime, int teacherId)
         {
             ExamID = examID;
             // CourseCode = courseCode;
@@ -66,12 +68,12 @@ namespace ExamBooking.BusinessLogic
             EventDescription = eventDescription;
             // Section = section;
             // CourseName = courseName;
-            // Instructor = instructor;
             // NumberOfStudents = numberOfStudents;
             // Location = location;
-            Date = date;
-            StartTime = startTime;
-            EndTime = endTime;
+            TeacherId = teacherId;
+            Date = date.ToUniversalTime();
+            StartTime = startTime.ToUniversalTime();
+            EndTime = endTime.ToUniversalTime();
             // Attendees = new List<User>();
             // RequiredResources = new List<Resource>();
         }
