@@ -1,3 +1,5 @@
+using System.ComponentModel.DataAnnotations;
+using System.ComponentModel.DataAnnotations.Schema;
 using ExamBooking.BusinessLogic.Users;
 using ExamBooking.Data;
 
@@ -12,10 +14,12 @@ namespace ExamBooking.BusinessLogic
     {
         //public static UserCSVImporter userImporter = new UserCSVImporter("./Data/user.csv");
         // Unique identifier for the exam
+        [Key]
         public int ExamID { get; set; }
-
+        [Required]
+        [StringLength(200)]
         public string EventTitle { get; set; }
-
+        [StringLength(1000)]
         public string EventDescription { get; set; }
 
         // Course associated with the exam
@@ -26,27 +30,30 @@ namespace ExamBooking.BusinessLogic
         //public string CourseName { get; set; }
 
         //Teacher for the exam
+        [Required]
+        [ForeignKey("Teacher")]
         public Teacher Teacher { get; set; }
-
         public int TeacherId { get; set; }
 
         //public int NumberOfStudents { get; set; }
 
         // Exam location
         //public string Location { get; set; }
-
+        [Required]
         public DateTime Date { get; set; }
 
         // Exam start time
+        [Required]
         public DateTime StartTime { get; set; }
 
         // Exam end time
+        [Required]
         public DateTime EndTime { get; set; }
 
-        public List<Student> Attendees { get; set; } = new();
+        public List<Student> Attendees { get; set; } = new List<Student>();
 
         // navigation property to track the resources associated with each exam
-        public List<Resource> ProvidedResources { get; set; } = new();
+        public List<Resource> ProvidedResources { get; set; } = new List<Resource>();
 
         // FK
         public int? RoomId { get; set; }
