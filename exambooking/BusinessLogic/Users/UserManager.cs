@@ -133,6 +133,21 @@ namespace ExamBooking.BusinessLogic
             _context.SaveChanges();
             return true;
         }
+        public async Task<bool> UpdateUserAsync(User updatedUser){
+            var user = await _context.Users.FindAsync(updatedUser.UserID);
+            if (user == null) return false;
+
+            user.UpdateProfile(
+                updatedUser.Name, 
+                updatedUser.Pronouns, 
+                updatedUser.Age, 
+                updatedUser.Username,
+                null,
+                updatedUser.Description
+            );
+
+            return await _context.SaveChangesAsync() > 0;
+        }
 
         /// <summary>
         /// Delete a user account from the database
