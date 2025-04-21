@@ -1,7 +1,6 @@
 using ExamBooking.BusinessLogic.Users;
 using ExamBooking.Data;
 using Microsoft.EntityFrameworkCore;
-
 namespace ExamBooking.BusinessLogic
 {
     public class ExamManager
@@ -14,10 +13,20 @@ namespace ExamBooking.BusinessLogic
             _context = context;
         }
 
-        public void CreateExam(Exam newExam)
+        public async void CreateExam(Exam newExam)
         {
+            if (await HasConflictsAsync(newExam))
             _context.Exams.Add(newExam);
             _context.SaveChanges();
+        }
+
+         public async Task<bool> HasConflictsAsync(Exam exam)
+        {
+            return await _context.Exams.AnyAsync(e =>
+                (e.TeacherId == exam.TeacherId || e.RoomId == exam.RoomId) &&
+                e.ExamID != exam.ExamID &&
+                e.StartTime < exam.EndTime &&
+                e.EndTime > exam.StartTime);
         }
 
         public (int examId, string title, string desc, DateTime start, DateTime end)? PromptExamInfo()
@@ -76,8 +85,12 @@ namespace ExamBooking.BusinessLogic
         }
 
         // Updates an existing exam
-        public void UpdateExam(Exam exam)
+        public async void UpdateExam(Exam exam)
         {
+
+            if (await HasConflictsAsync(exam)){
+                throw new InvalidOperationException("Updated exam conflicts with existing schedule");
+            }
             _context.Exams.Update(exam);
             _context.SaveChanges();
         }
@@ -98,6 +111,25 @@ namespace ExamBooking.BusinessLogic
 
             return string.Join("\n\n", exams.Select(e => e.ToString()));
         }
+
+        public async Task<Exam?> GetExamByIdAsync(int examId)
+        {
+            return await _context.Exams
+                .Include(e => e.Teacher)
+                .Include(e => e.Room)
+                .Include(e => e.Attendees)
+                .Include(e => e.ProvidedResources)
+                .FirstOrDefaultAsync(e => e.ExamID == examId);
+        }
+
+        public async Task<IEnumerable<Exam>> GetAllExamsAsync()
+        {
+            return await _context.Exams
+                .Include(e => e.Teacher)
+                .Include(e => e.Room)
+                .ToListAsync();
+        }
+
 
         public List<Exam> GetTeacherExams(int teacherId, DateTime start, DateTime end)
         {
