@@ -140,6 +140,33 @@ namespace ExamBooking.BusinessLogic
             return teacherExams;
         }
 
+        public async Task<IEnumerable<Exam>> GetExamsByStudentAsync(int studentId, DateTime? start = null, DateTime? end = null)
+        {
+            var query = _context.Exams
+                .Include(e => e.Attendees)
+                .Where(e => e.Attendees.Any(s => s.UserID == studentId));
+
+            if (start.HasValue)
+                query = query.Where(e => e.StartTime >= start.Value.ToUniversalTime());
+            if (end.HasValue)
+                query = query.Where(e => e.EndTime <= end.Value.ToUniversalTime());
+
+            return await query.ToListAsync();
+        }
+
+         public async Task<IEnumerable<Exam>> GetExamsByTeacherAsync(int teacherId, DateTime? start = null, DateTime? end = null)
+        {
+            var query = _context.Exams
+                .Where(e => e.TeacherId == teacherId);
+
+            if (start.HasValue)
+                query = query.Where(e => e.StartTime >= start.Value.ToUniversalTime());
+            if (end.HasValue)
+                query = query.Where(e => e.EndTime <= end.Value.ToUniversalTime());
+
+            return await query.ToListAsync();
+        }
+
         public List<Exam> GetStudentExams(User user, DateTime start, DateTime end)
         {
             var studentExams = _context.Exams
