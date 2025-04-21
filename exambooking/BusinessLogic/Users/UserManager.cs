@@ -50,6 +50,18 @@ namespace ExamBooking.BusinessLogic
             if (user == null || !user.Authenticate(password)) return null;
             return user;
         }
+        public async Task<User?> LoginAsync(string username, string password){
+            var user = await _context.Users.FirstOrDefaultAsync(u => u.Username == username);
+            return user != null && user.Authenticate(password) ? user : null;
+        }
+
+        public async Task<User?> GetUserByIdAsync(int userId){
+            return await _context.Users.FindAsync(userId);
+        }
+
+        public async Task<List<User>> GetAllUsersAsync(){
+            return await _context.Users.ToListAsync();
+        }
 
         /// <summary>
         /// Retrieves a user from the database by username
