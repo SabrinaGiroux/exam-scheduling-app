@@ -56,6 +56,31 @@ namespace ExamBooking.BusinessLogic.Users
             }
             return false;
         }
+        public void ValidateExamTime(DateTime examStart, int durationMinutes)
+        {
+            var examEnd = examStart.AddMinutes(durationMinutes);
+            
+            if (!IsAvailable(examStart, examEnd))
+            {
+                throw new ArgumentException(
+                    $"Exam scheduled from {examStart.TimeOfDay} to {examEnd.TimeOfDay} " +
+                    $"is outside teacher's working hours ({WorkingHours})");
+            }
+        }
+        private void ValidateWorkingHours(string[] workingHours)
+        {
+            foreach (var slot in workingHours)
+            {
+                var times = slot.Split('-');
+                if (times.Length != 2){
+                    throw new ArgumentException($"Invalid working hours format: {slot}");
+                }
+                if (!TimeSpan.TryParse(times[0], out _) || !TimeSpan.TryParse(times[1], out _)){
+                    throw new ArgumentException($"Invalid time format in: {slot}");
+                }
+            }
+        }
+    
         /* !!!! COMMENTED!!!!
         //Checks if the admin is available during a time range
         public bool IsAvailable(DateTime start, DateTime end)
