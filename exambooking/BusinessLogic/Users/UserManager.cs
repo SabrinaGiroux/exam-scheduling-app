@@ -107,17 +107,17 @@ namespace ExamBooking.BusinessLogic
             return newUser;
         }
 
-        /// <summary>
-        /// Updates a user's profile info in the database
-        /// </summary>
-        /// <returns> True if update succeeds, false if error saving changes</returns>
+        // / <summary>
+        // / Updates a user's profile info in the database
+        // / </summary>
+        // / <returns> True if update succeeds, false if error saving changes</returns>
         public bool UpdateUser(User updatedUser)
         {
             // Since the DbSet sees the user has been changed, we only need to save changes
             var user = _context.Users.Find(updatedUser.UserID);
             if (user == null) return false;
 
-            user.UpdateProfile(updatedUser.Name, updatedUser.Pronouns, updatedUser.Age, updatedUser.Username, null, updatedUser.Description);
+            _context.Users.Update(updatedUser);
             _context.SaveChanges();
             return true;
         }
