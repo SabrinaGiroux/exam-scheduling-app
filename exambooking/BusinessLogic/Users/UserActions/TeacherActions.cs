@@ -220,7 +220,7 @@ namespace ExamBooking.BusinessLogic
             return DateTime.UtcNow.AddYears(1);
         }
 
-
+        
         // Creates a new exam with specifed resources and quantities
         public void CreateExam(Exam exam, List<string> resourceIds, List<int> quantities, List<int> attendeeIds)
         {

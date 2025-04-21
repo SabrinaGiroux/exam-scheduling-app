@@ -1,5 +1,6 @@
 using ExamBooking.Data;
 using ExamBooking.BusinessLogic.Users;
+using System.ComponentModel.DataAnnotations;
 
 namespace ExamBooking.BusinessLogic.Users
 {
@@ -12,12 +13,17 @@ namespace ExamBooking.BusinessLogic.Users
     public abstract class User : IUserOperations
     {
         // Unique user ID - PRIMARY KEY
+        [Key]
         public int UserID { get; set; }
 
         //User's login username
+        [Required]
+        [StringLength(50)]
         public string Username { get; set; }
 
         // Full name of user
+        [Required]
+        [StringLength(100)]
         public string Name { get; set; }
 
         // User's age
@@ -78,7 +84,7 @@ namespace ExamBooking.BusinessLogic.Users
         /// </summary>
         public bool Authenticate(string password)
         {
-
+            //We dont need the boolean here because it can just determine if we return it right away.
             bool isAuthenticated = false;
 
             // Check if password is correct and set authentication status
