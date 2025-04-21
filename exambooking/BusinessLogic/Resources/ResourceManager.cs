@@ -47,6 +47,22 @@ namespace ExamBooking.BusinessLogic
                 .ToList();
             return available;
         }
+
+        // Returns a List<Resource>, which will contain all the resources associated with the exam
+        public List<Resource> GetResourcesForExam(int examId)
+        {
+            //Queries the Exams table from the EF database context
+            var exam = _context.Exams
+                .Include(e => e.ProvidedResources)
+
+                //fetches the first matching Exam with that examId, or null if not found
+                .FirstOrDefault(e => e.ExamID == examId);
+
+            //If exam is not null: Return the list of ProvidedResources as List
+            //If exam is null (no exam with that ID found): Return an empty list instead of throwing a null exception
+            return exam?.ProvidedResources.ToList() ?? new List<Resource>();
+        }
+
     }
     // ///Author; SungeunKim 
     // /// 3/20/2025

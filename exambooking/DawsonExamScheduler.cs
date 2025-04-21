@@ -158,13 +158,16 @@ namespace ExamBooking
 
                         var involvedExams = new List<Exam>();
 
-                        if (currentUser.Role == "Student") {
+                        if (currentUser.Role == "Student")
+                        {
                             involvedExams = examManager.GetStudentExams(currentUser, DateTime.Now, DateTime.Now.AddDays(72));
                         }
-                        else if (currentUser.Role == "Teacher"){
+                        else if (currentUser.Role == "Teacher")
+                        {
                             involvedExams = examManager.GetTeacherExams(currentUser.UserID, DateTime.Now, DateTime.Now.AddDays(72));
                         }
-                        else {
+                        else
+                        {
                             break;
                         }
 
@@ -260,7 +263,30 @@ namespace ExamBooking
                         break;
 
                     case "8" when currentUser.Role == "Student":
-                        Console.WriteLine("Feature coming soon: View resources for booked exams");
+                        var studentExams = examManager.GetStudentExams(currentUser, DateTime.Now, DateTime.Now.AddDays(72));
+                        if (studentExams.Count == 0)
+                        {
+                            Console.WriteLine("You are not registered for any upcoming exams.");
+                            break;
+                        }
+
+                        foreach (var exam in studentExams)
+                        {
+                            Console.WriteLine($"\nExam ID: {exam.ExamID}");
+                            Console.WriteLine($"Event Title: {exam.EventTitle}");
+                            Console.WriteLine("Provided Resources:");
+
+                            var resources = resourceManager.GetResourcesForExam(exam.ExamID);
+                            if (resources.Count == 0)
+                            {
+                                Console.WriteLine("Not assigned yet.\n");
+                            }
+                            else
+                            {
+                                foreach (var res in resources)
+                                    Console.WriteLine($"  - {res.Name} | Category: {res.Category} | Type: {res.Type} | Quantity: {res.Quantity}");
+                            }
+                        }
                         break;
 
                     case "9" when currentUser.Role == "Student":
@@ -276,19 +302,22 @@ namespace ExamBooking
                         string desc = Console.ReadLine();
 
                         Console.Write("Enter date: yyyy-MM-dd: ");
-                        if (!DateTime.TryParse(Console.ReadLine(), out DateTime date)){
+                        if (!DateTime.TryParse(Console.ReadLine(), out DateTime date))
+                        {
                             Console.WriteLine("The entered date was incorrectly formatted");
                             break;
                         }
 
                         // Get the specific start and end time
                         Console.Write("Enter start time: (HH:mm)");
-                        if (!TimeSpan.TryParse(Console.ReadLine(), out TimeSpan startTime)){
+                        if (!TimeSpan.TryParse(Console.ReadLine(), out TimeSpan startTime))
+                        {
                             Console.WriteLine("The entered time format was incorrect");
                         }
 
                         Console.Write("Enter end time: (HH:mm)");
-                        if (!TimeSpan.TryParse(Console.ReadLine(), out TimeSpan endTime)){
+                        if (!TimeSpan.TryParse(Console.ReadLine(), out TimeSpan endTime))
+                        {
                             Console.WriteLine("The entered time format was incorrect");
                         }
 
@@ -306,8 +335,10 @@ namespace ExamBooking
                         int modExamId = Int32.Parse(Console.ReadLine());
                         Exam? modExam = examManager.ViewExam(modExamId);
 
-                        if (modExam != null) {
-                            while (modifying){
+                        if (modExam != null)
+                        {
+                            while (modifying)
+                            {
                                 Console.WriteLine("What would you like to modify?");
 
                                 Console.WriteLine("[1] Exam Title");
@@ -320,7 +351,8 @@ namespace ExamBooking
 
                                 string? modChoice = Console.ReadLine();
 
-                                switch(modChoice){
+                                switch (modChoice)
+                                {
                                     case "1":
                                         Console.WriteLine("New exam title:");
                                         string? newTitle = Console.ReadLine();
@@ -363,10 +395,11 @@ namespace ExamBooking
                                 }
                             }
                         }
-                        else {
+                        else
+                        {
                             Console.WriteLine($"Could not find an exam with id: {modExamId}");
                         }
-                        
+
                         break;
 
                     case "12" when currentUser.Role == "Teacher":
@@ -375,13 +408,15 @@ namespace ExamBooking
                         Console.WriteLine("Enter end: (yyyy-MM-dd HH:mm) ");
                         String? reString = Console.ReadLine();
 
-                        if (DateTime.TryParse(rsString, out DateTime rs) && 
-                        DateTime.TryParse(reString, out DateTime re)) {
+                        if (DateTime.TryParse(rsString, out DateTime rs) &&
+                        DateTime.TryParse(reString, out DateTime re))
+                        {
                             var resources = resourceManager.GetAvailableRooms(rs, re);
                             foreach (var r in resources)
-                                Console.WriteLine($"{r.Name} - Capacity: {r.Capacity}");            
+                                Console.WriteLine($"{r.Name} - Capacity: {r.Capacity}");
                         }
-                        else {
+                        else
+                        {
                             Console.WriteLine("Please use the provided format");
                         }
 
@@ -391,19 +426,22 @@ namespace ExamBooking
                         Console.Write("Enter room name: ");
                         string? rn = Console.ReadLine();
 
-                        if (string.IsNullOrWhiteSpace(rn)){
+                        if (string.IsNullOrWhiteSpace(rn))
+                        {
                             Console.WriteLine("Room name cannot be empty.");
                             break;
                         }
 
                         Console.Write("Enter quantity: ");
-                        if (!int.TryParse(Console.ReadLine(), out int q) || q <= 0){
+                        if (!int.TryParse(Console.ReadLine(), out int q) || q <= 0)
+                        {
                             Console.WriteLine("Quantity must be a number above 0");
                             break;
                         }
-                     
+
                         Console.Write("Enter capacity: ");
-                        if (!int.TryParse(Console.ReadLine(), out int cap) || cap <= 0){
+                        if (!int.TryParse(Console.ReadLine(), out int cap) || cap <= 0)
+                        {
                             Console.WriteLine("Capacity must be a number above 0");
                             break;
                         }
@@ -412,8 +450,8 @@ namespace ExamBooking
 
                         resourceManager.AddResource(room, (Teacher)currentUser);
                         Console.WriteLine("Room added.");
-                        
-                      
+
+
                         break;
 
                     default:
