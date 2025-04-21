@@ -12,6 +12,7 @@ public class ExamBookingContext : DbContext
     public DbSet<Exam> Exams { get; set; }
     public DbSet<Resource> Resources { get; set; }
 
+    public DbSet<Teacher> Teachers { get; set; }
     public string DbPath { get; }
     public string MigrationsDirectory;
 
