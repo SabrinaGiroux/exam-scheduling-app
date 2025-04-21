@@ -141,5 +141,17 @@ namespace ExamBooking.BusinessLogic
         public User GetUserById(int userId){
             return _context.Users.FirstOrDefault(u => u.UserID == userId);
         }
+        public void UpdatePersonalDescriptionAsync(int userId, string description){
+            var user = _context.Users.Find(userId);
+            if (user == null){
+                throw new ArgumentException("User not found");
+            }
+            user.Description = description;
+            _context.SaveChanges();
+        }
+        public string GetPersonalDescription(int userId){
+            var user = _context.Users.Find(userId);
+            return user.Description;
+        }
     }
 }
