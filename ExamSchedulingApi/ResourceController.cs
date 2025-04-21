@@ -1,4 +1,4 @@
-using exambooking.BusinessLogic;
+using ExamBooking.BusinessLogic;
 using Microsoft.AspNetCore.Mvc;
 
 [ApiController]
@@ -12,11 +12,11 @@ public class ResourcesController : ControllerBase
         _resourceManager = resourceManager;
     }
 
-    [HttpGet]
-    public IActionResult GetAllResources()
-    {
-        return Ok(_resourceManager.GetAllResources());
-    }
+    // [HttpGet]
+    // public IActionResult GetAllResources()
+    // {
+    //     return Ok(_resourceManager.GetAllResources());
+    // }
 
     [HttpGet("rooms/available")]
     public IActionResult GetAvailableRooms(DateTime start, DateTime end)
@@ -24,23 +24,23 @@ public class ResourcesController : ControllerBase
         return Ok(_resourceManager.GetAvailableRooms(start, end));
     }
 
-    [HttpPost]
-    public IActionResult CreateResource([FromBody] ResourceRequest request)
-    {
-        Resource resource = request.Type switch
-        {
-            "Room" => new ExaminationRoom(
-                request.Name, request.Category, 
-                request.Capacity ?? 0, request.ExpiryDate),
-            _ => new GenericResource(
-                request.Name, request.Type, 
-                request.Quantity, request.Category, 
-                request.ExpiryDate)
-        };
+    // [HttpPost]
+    // public IActionResult CreateResource([FromBody] ResourceRequest request)
+    // {
+    //     Resource resource = request.Type switch
+    //     {
+    //         "Room" => new ExaminationRoom(request.
+    //             request.Name, request.Category, 
+    //             request.Capacity ?? 0, request.ExpiryDate),
+    //         _ => new GenericResource(
+    //             request.Name, request.Type, 
+    //             request.Quantity, request.Category, 
+    //             request.ExpiryDate)
+    //     };
 
-        _resourceManager.AddResource(resource, request.TeacherId);
-        return CreatedAtAction(nameof(GetResource), new { id = resource.ResourceID }, resource);
-    }
+    //     _resourceManager.AddResource(resource, request.TeacherId);
+    //     return CreatedAtAction(nameof(GetResource), new { id = resource.ResourceID }, resource);
+    // }
 
     [HttpPut("{id}")]
     public IActionResult UpdateResource(int id, [FromBody] ResourceRequest request)

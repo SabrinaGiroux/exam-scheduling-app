@@ -1,6 +1,8 @@
 using ExamBooking.Data;
 using Microsoft.EntityFrameworkCore;
 using ExamBooking.BusinessLogic;
+using ExamBooking.BusinessLogic.Users;
+
 
 var builder = WebApplication.CreateBuilder(args);
 
