@@ -32,7 +32,7 @@ namespace ExamBooking.BusinessLogic.Users
         // Student OR Teacher
         public string Role { get; protected set; }
 
-        public string HashedPassword { get; protected set; }
+        public string HashedPassword { get; set; }
 
 
         public User() { }

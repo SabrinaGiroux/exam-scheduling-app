@@ -15,6 +15,7 @@ public class ExamBookingContext : DbContext
     public string DbPath { get; }
     public string MigrationsDirectory;
 
+
     public ExamBookingContext()
     {
         var folder = Environment.SpecialFolder.LocalApplicationData;
@@ -22,6 +23,10 @@ public class ExamBookingContext : DbContext
         //DbPath = Path.Join(path, "exambooking.db");
         DbPath = Path.Join(path, "exam_users.db");
         this.MigrationsDirectory = "Data/";
+    }
+    public ExamBookingContext(DbContextOptions<ExamBookingContext> options)
+        : base(options)
+    {
     }
 
     // The following configures EF to create a Sqlite database file in the

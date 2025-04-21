@@ -138,5 +138,8 @@ namespace ExamBooking.BusinessLogic
 
             return true;
         }
+        public User GetUserById(int userId){
+            return _context.Users.FirstOrDefault(u => u.UserID == userId);
+        }
     }
 }

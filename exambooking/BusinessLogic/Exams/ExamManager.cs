@@ -120,24 +120,28 @@ namespace ExamBooking.BusinessLogic
             return studentExams;
         }
 
-        public void AddAttendee(int examId, Student student)
+        public bool AddAttendee(int examId,Student  student)
         {
             var exam = _context.Exams.Include(e => e.Attendees).FirstOrDefault(e => e.ExamID == examId);
             if (exam != null && !exam.Attendees.Any(u => u.UserID == student.UserID))
             {
                 exam.Attendees.Add(student);
                 _context.SaveChanges();
+                return true;
             }
+            return false;
         }
 
-        public void RemoveAttendee(int examId, Student user)
+        public bool RemoveAttendee(int examId, Student user)
         {
             var exam = _context.Exams.Include(e => e.Attendees).FirstOrDefault(e => e.ExamID == examId);
             if (exam != null && exam.Attendees.Any(u => u.UserID == user.UserID))
             {
                 exam.Attendees.Remove(user);
                 _context.SaveChanges();
+                return true;
             }
+            return false;
         }
 
         public List<Student> ViewAttendees(int examId)
@@ -160,6 +164,15 @@ namespace ExamBooking.BusinessLogic
                     _context.SaveChanges();
                 }
             }
+        }
+        public Exam GetExamById(int id){
+            var exam = _context.Exams.FirstOrDefault(e => e.ExamID == id);
+
+            if (exam == null){
+                throw new Exception($"Exam with ID {id} not found.");
+            }
+
+            return exam;
         }
     }
 }
