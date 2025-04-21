@@ -83,7 +83,8 @@ namespace ExamBooking.BusinessLogic
                     if (user.UserID == student.UserID)
                     {
                         isRegistered = true;
-                        exam.Attendees.Remove(user); // Remove the student from the exam's attendees list
+                        // Remove the student from the exam's attendees list
+                        exam.Attendees.Remove(user);
                         break;
                     }
                 }
@@ -98,5 +99,92 @@ namespace ExamBooking.BusinessLogic
             // Remove the exam from the student's list of participating exams
             student.RemoveExam(exam);
         }
+
+        public void BookResourceForExam(ResourceManager resourceManager)
+        {
+            //Get student's exams
+            var exams = _examManager.GetStudentExams(student, DateTime.Now, DateTime.Now.AddDays(72));
+            if (exams.Count == 0)
+            {
+                Console.WriteLine("You are not registered for any upcoming exams.");
+                return;
+            }
+
+            //Show registered exams
+            Console.WriteLine("Your Upcoming Exams:");
+            foreach (var ex in exams)
+            {
+                Console.WriteLine($"[{ex.ExamID}] {ex.EventTitle} - {ex.Date:yyyy-MM-dd}");
+            }
+
+            //Ask which exam to book resources for
+            Console.Write("Enter the Exam ID to book a resource for: ");
+            if (!int.TryParse(Console.ReadLine(), out int chosenExamId))
+            {
+                Console.WriteLine("Invalid input.");
+                return;
+            }
+
+            var selectedExam = exams.FirstOrDefault(e => e.ExamID == chosenExamId);
+            if (selectedExam == null)
+            {
+                Console.WriteLine("You are not registered for that exam.");
+                return;
+            }
+
+            //Show available resources excluding exam rooms
+            var availableResources = resourceManager.GetAllResources()
+                .Where(r => r.GetType() != typeof(ExaminationRoom) && r.IsAvailable && r.Quantity > 0)
+                .ToList();
+
+            if (availableResources.Count == 0)
+            {
+                Console.WriteLine("No bookable resources available.");
+                return;
+            }
+
+            Console.WriteLine("\nAvailable Resources:");
+            foreach (var r in availableResources)
+            {
+                Console.WriteLine($"[{r.ResourceID}] {r.Name} | Category: {r.Category} | Qty: {r.Quantity}");
+            }
+
+            //Prompt for resource ID
+            Console.Write("Enter the Resource name to book: ");
+            string? resourceName = Console.ReadLine()?.Trim();
+
+            var resourceToBook = availableResources
+                .FirstOrDefault(r => string.Equals(r.Name, resourceName, StringComparison.OrdinalIgnoreCase));
+
+            if (resourceToBook == null)
+            {
+                Console.WriteLine("No matching resource found or unavailable.");
+                return;
+            }
+
+            // Quantity input and validation
+            Console.Write("Enter quantity to book: ");
+            if (!int.TryParse(Console.ReadLine(), out int qty) || qty <= 0 || qty > resourceToBook.Quantity)
+            {
+                Console.WriteLine("Invalid quantity or exceeds available amount.");
+                return;
+            }
+
+            // Book the resource
+            resourceToBook.Quantity -= qty;
+            resourceToBook.IsAvailable = resourceToBook.Quantity > 0;
+
+            selectedExam.ProvidedResources ??= new List<Resource>();
+
+            resourceManager.UpdateResource(resourceToBook);
+            _examManager.UpdateExam(selectedExam);
+
+            // Save updates
+            _examManager.UpdateExam(selectedExam);
+            Console.WriteLine($"Resource '{resourceToBook.Name}' booked successfully for exam '{selectedExam.EventTitle}'.");
+        }
+
+
+
     }
 }

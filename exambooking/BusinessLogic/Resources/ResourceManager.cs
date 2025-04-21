@@ -1,3 +1,4 @@
+using System.Resources;
 using ExamBooking.BusinessLogic.Users;
 using ExamBooking.Data;
 using Microsoft.EntityFrameworkCore;
@@ -14,6 +15,7 @@ namespace ExamBooking.BusinessLogic
             _context = context;
         }
 
+        //Add a resource (consumable or reusable)
         public void AddResource(Resource resource, Teacher staff)
         {
             if (staff == null)
@@ -46,6 +48,83 @@ namespace ExamBooking.BusinessLogic
                 .Cast<Resource>()
                 .ToList();
             return available;
+        }
+
+        // Returns a List<Resource>, which will contain all the resources associated with the exam
+        public List<Resource> GetResourcesForExam(int examId)
+        {
+            //Queries the Exams table from the EF database context
+            var exam = _context.Exams
+                .Include(e => e.ProvidedResources)
+
+                //fetches the first matching Exam with that examId, or null if not found
+                .FirstOrDefault(e => e.ExamID == examId);
+
+            //If exam is not null: Return the list of ProvidedResources as List
+            //If exam is null (no exam with that ID found): Return an empty list instead of throwing a null exception
+            return exam?.ProvidedResources.ToList() ?? new List<Resource>();
+        }
+
+        // View all resources
+        public List<Resource> GetAllResources()
+        {
+            return _context.Resources.ToList();
+        }
+
+        // Update a resource
+        public void UpdateResource(Resource resource)
+        {
+            _context.Resources.Update(resource);
+            _context.SaveChanges();
+        }
+
+        // Remove a resource
+        public bool RemoveResource(int resourceId)
+        {
+            var resource = _context.Resources.Find(resourceId);
+            if (resource == null) return false;
+
+            _context.Resources.Remove(resource);
+            _context.SaveChanges();
+            return true;
+        }
+
+
+        public Resource? PromptSelectAvailableExamRoom(Teacher staff)
+        {
+            Console.WriteLine("You need to add a room for this specific exam you want to create.");
+
+            Console.Write("Enter new room name: ");
+            string? name = Console.ReadLine();
+
+            Console.Write("Enter category (for example: Classroom, Lab, Gym): ");
+            string? category = Console.ReadLine();
+
+            Console.Write("Enter capacity: ");
+            int capacity = int.TryParse(Console.ReadLine(), out int rc) ? rc : 0;
+
+            Console.Write("Enter expiry date (yyyy-MM-dd): ");
+            DateTime expiry;
+            if (!DateTime.TryParse(Console.ReadLine(), out expiry))
+            {
+                Console.WriteLine("Invalid input. Using 1 year from today.");
+                expiry = DateTime.UtcNow.AddYears(1);
+            }
+
+            var newRoom = new ExaminationRoom(
+                name,
+                "Reusable",
+                1,
+                true,
+                category,
+                capacity,
+                expiry
+            );
+
+            AddResource(newRoom, staff);
+            Console.WriteLine($"Room '{name}' added as a new exam room.");
+
+            return newRoom;
         }
     }
     // ///Author; SungeunKim 
