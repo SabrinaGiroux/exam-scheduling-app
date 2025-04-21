@@ -6,20 +6,20 @@ namespace ExamBooking.BusinessLogic
     // <summary>
     /// This class manages actions specific to what Teacher users can do
     /// </summary>
-    public class TeacherActions
+    public class TeacherActions : UserActions
     {
         private readonly Teacher _teacher;
-        private readonly ExamManager _examManager;
-        private readonly UserManager _userManager;
+        // private readonly ExamManager _examManager;
+        // private readonly UserManager _userManager;
         private readonly ResourceManager _resourceManager;
 
         //Initializes new TeacherActions
         // add in constructor: ResourceManager resourceManager
-        public TeacherActions(Teacher teacher, ExamManager examManager, UserManager userManager, ResourceManager resourceManager)
+        public TeacherActions(Teacher teacher, ExamManager examManager, UserManager userManager, ResourceManager resourceManager) : base(teacher, examManager, userManager)
         {
             _teacher = teacher ?? throw new ArgumentNullException(nameof(teacher));
-            _examManager = examManager ?? throw new ArgumentNullException(nameof(examManager));
-            _userManager = userManager ?? throw new ArgumentNullException(nameof(userManager));
+            // _examManager = examManager ?? throw new ArgumentNullException(nameof(examManager));
+            // _userManager = userManager ?? throw new ArgumentNullException(nameof(userManager));
             _resourceManager = resourceManager ?? throw new ArgumentNullException(nameof(resourceManager));
         }
 
@@ -269,6 +269,27 @@ namespace ExamBooking.BusinessLogic
             // Delete the user from storage if found by calling UserManager.DeleteUser
             if (user != null)
                 _userManager.DeleteUser(user.UserID);
+        }
+
+
+        // Override UserAction method to show teacher exam specifically
+        public override void ViewUserExams(){
+            var involvedExams = _examManager.GetTeacherExams(_user.UserID, DateTime.Now, DateTime.Now.AddDays(32));
+            
+            if (involvedExams.Count == 0)
+            {
+                Console.WriteLine("You have no upcoming exams to supervise.");
+            }
+
+            else
+            {
+                foreach (var exam in involvedExams)
+                {
+                    // use List<Exam> instead of individual Exam.ToString() 
+                    Console.WriteLine(exam);
+                    Console.WriteLine("------------------------------------");
+                }
+            }
         }
 
     }
