@@ -6,23 +6,19 @@ namespace ExamBooking.BusinessLogic
 
     /// Author: Sungeun Kim and Sabrina Giroux
     // <summary>
-    /// This class manages operations related to user accounts
+    /// Manages operations related to user accounts such as registration, login, update, and deletion.
     /// </summary>
     public class UserManager
     {
-        //private static UserCSVImporter userImporter = new UserCSVImporter("./Data/user.csv");
-
         private readonly ExamBookingContext _context;
 
+        // Initializes the UserManager with the db context.
         public UserManager(ExamBookingContext context)
         {
             _context = context;
         }
 
-
-        /// <summary>
-        ///Registers a new user as a Student or Teacher
-        /// </summary>
+        // Registers a new user as a Student or Teacher if the username or ID is not already taken
         public bool RegisterUser(int userID, string username, string name, int age, string pronouns, string role, string password)
         {
             if (_context.Users.Any(u => u.UserID == userID || u.Username == username))
@@ -61,16 +57,9 @@ namespace ExamBooking.BusinessLogic
             return userToFind;
         }
 
-        public List<User> GetAllUsers()
-        {
-            List<User> listUsers = _context.Users.ToList();
-            return listUsers;
-        }
-
         /// <summary>
-        /// Returns a created user depending on if they are a teacher or student
+        /// Creates a user instance (Student or Teacher) based on the provided role
         /// </summary>
-        /* !!!! COMMENTED !!!!! */
         internal User? CreateUser(int userID, string username, string name, int age, string pronouns, string role, string password)
         {
             // Hash the user's input password
@@ -122,11 +111,8 @@ namespace ExamBooking.BusinessLogic
             return true;
         }
 
-        /// <summary>
-        /// Delete a user account from the database
-        /// </summary>
-        /// <param> delUser: The user to delete</param>
-        /// <returns> True if deletion succeeds, false if user not found</returns>
+        // Delete a user account from the database
+        // True if deletion succeeds, false if user not found
         public bool DeleteUser(int userId)
         {
             var user = _context.Users.Find(userId);

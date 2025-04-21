@@ -4,8 +4,8 @@ namespace ExamBooking.BusinessLogic
     /// author: SungeunKim
     /// 3/20/2025
     // <summary>
-    /// This class represents a resource used in the exams ex) classroom, desk, etc.
-    /// </summary>
+    // This is an abstract class meant to be extended by specific resource types.
+    /// </summary> 
     public abstract class Resource
     {
         // Unique id for the resource
@@ -29,18 +29,13 @@ namespace ExamBooking.BusinessLogic
         // Capacity of the resourc, especially, for classroom, lab, gym
         public int? Capacity { get; set; }
 
+        // Expiration or deactivation date of the resource - utc
         public DateTime ExpiryDate { get; set; }
 
-        // reverse navigation property from Resource to Exam
+        // reverse navigation property from Resource to Exam: list of exams this resource is assigned to
         public List<Exam> AssignedExams { get; set; } = new();
 
-
-        //public List<Exam> ReservedFor { get; } = new List<Exam>();
-
-        /* !! COMMENTED OUT
-        public Teacher Staff { get; set; }*/
-
-        //Parameterless constructor for EF Core
+        //Parameterless constructor for EF
         public Resource() { }
 
 
@@ -56,6 +51,8 @@ namespace ExamBooking.BusinessLogic
             ExpiryDate = expiryDate.ToUniversalTime();
         }
 
+        /// Abstract method to determine if the resource is available during a specific time
+        ///Subclasses must implement their own availability logic
         public abstract bool IsAvailableDuring(DateTime startTime, DateTime endTime);
     }
 }

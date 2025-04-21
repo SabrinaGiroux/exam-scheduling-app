@@ -4,12 +4,14 @@ using Npgsql.EntityFrameworkCore.PostgreSQL.Metadata;
 
 #nullable disable
 
+//purpose is to update the structure of our postgresql DB to reflect changes made in data like Exam, User, and etc
 namespace exambooking.Data.Migrations
 {
     /// <inheritdoc />
     public partial class UpdateExamAndResourceSchema : Migration
     {
         /// <inheritdoc />
+        // modifies column types and settings across three tables: Users, Resources, Exams
         protected override void Up(MigrationBuilder migrationBuilder)
         {
             migrationBuilder.AlterColumn<string>(
@@ -17,8 +19,11 @@ namespace exambooking.Data.Migrations
                 table: "Users",
                 type: "text",
                 nullable: true,
+                //Tells EF the .NET type of the column before the change
                 oldClrType: typeof(string),
+                // Tells EF the sql column type before the change 
                 oldType: "TEXT",
+                // Tells EF whether the column used to be nullable
                 oldNullable: true);
 
             migrationBuilder.AlterColumn<string>(

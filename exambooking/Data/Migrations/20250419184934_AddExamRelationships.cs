@@ -2,17 +2,25 @@
 
 #nullable disable
 
+// This migratoin does:
+//Replace the old join table ExamUser with name: ExamStudent
+// Add a new TeacherId foreign key to the Exams table to link each exam to a teacher (1-to-many)
+// Recreate proper indexes and foreign key constraints for EF Core navigation.
+
 namespace exambooking.Data.Migrations
 {
     /// <inheritdoc />
     public partial class AddExamRelationships : Migration
     {
         /// <inheritdoc />
+        /// 
+        // Drop ExamUser table, and rename and replace it with this table: ExamStudent
         protected override void Up(MigrationBuilder migrationBuilder)
         {
             migrationBuilder.DropTable(
                 name: "ExamUser");
 
+            // Add TeacherId column to Exam table
             migrationBuilder.AddColumn<int>(
                 name: "TeacherId",
                 table: "Exams",
@@ -20,6 +28,7 @@ namespace exambooking.Data.Migrations
                 nullable: false,
                 defaultValue: 0);
 
+            // create a new many-to-many table
             migrationBuilder.CreateTable(
                 name: "ExamStudent",
                 columns: table => new
@@ -44,6 +53,7 @@ namespace exambooking.Data.Migrations
                         onDelete: ReferentialAction.Cascade);
                 });
 
+            //Create indexes and set up foreign keys
             migrationBuilder.CreateIndex(
                 name: "IX_Exams_TeacherId",
                 table: "Exams",
@@ -64,6 +74,9 @@ namespace exambooking.Data.Migrations
         }
 
         /// <inheritdoc />
+        // Drops ExamStudent
+        // Removes the TeacherId column from Exams
+        // Re creates the original ExamUser join table as it was before
         protected override void Down(MigrationBuilder migrationBuilder)
         {
             migrationBuilder.DropForeignKey(
