@@ -4,22 +4,26 @@ using Microsoft.EntityFrameworkCore;
 
 namespace ExamBooking.BusinessLogic
 {
+    // Manages exam creation, editing, viewing, attendee management, and resource assignment.
+    /// Interfaces with the ExamBookingContext to persist and retrieve exam data.
     public class ExamManager
     {
         private readonly ExamBookingContext _context;
 
-        private List<Exam> exams = new List<Exam>();
+        // Initializes with the specified db context
         public ExamManager(ExamBookingContext context)
         {
             _context = context;
         }
 
+        // Creates a new exam and saves it to the db.
         public void CreateExam(Exam newExam)
         {
             _context.Exams.Add(newExam);
             _context.SaveChanges();
         }
 
+        // Prompts the user for exam info through console input and returns the values
         public (int examId, string title, string desc, DateTime start, DateTime end)? PromptExamInfo()
         {
             Console.Write("Enter exam ID: ");
@@ -61,6 +65,7 @@ namespace ExamBooking.BusinessLogic
             return (eid, title!, desc!, start, end);
         }
 
+        // Updates all properties of an existing exam with values from the given updated object
         public void EditExam(int examId, Exam updatedExam)
         {
             var exam = _context.Exams.Include(e => e.Attendees).FirstOrDefault(e => e.ExamID == examId);
@@ -75,13 +80,14 @@ namespace ExamBooking.BusinessLogic
             }
         }
 
-        // Updates an existing exam
+        // Updates an existing exam in db
         public void UpdateExam(Exam exam)
         {
             _context.Exams.Update(exam);
             _context.SaveChanges();
         }
 
+        // Returns a specific exam by ID, including attendees
         public Exam? ViewExam(int examId)
         {
             var exam = _context.Exams
@@ -90,6 +96,7 @@ namespace ExamBooking.BusinessLogic
             return exam;
         }
 
+        // Returns a string summary of all exams, or a message if no exams exist.
         public string ViewAllExams()
         {
             var exams = _context.Exams.Include(e => e.Attendees).ToList();
@@ -99,6 +106,7 @@ namespace ExamBooking.BusinessLogic
             return string.Join("\n\n", exams.Select(e => e.ToString()));
         }
 
+        // Returns exams assigned to a specific teacher within a date range    
         public List<Exam> GetTeacherExams(int teacherId, DateTime start, DateTime end)
         {
             var teacherExams = _context.Exams
@@ -108,6 +116,7 @@ namespace ExamBooking.BusinessLogic
             return teacherExams;
         }
 
+        // Returns exams a student is registered for within a date rang
         public List<Exam> GetStudentExams(User user, DateTime start, DateTime end)
         {
             var studentExams = _context.Exams
@@ -120,6 +129,7 @@ namespace ExamBooking.BusinessLogic
             return studentExams;
         }
 
+        // Adds a student to the specified exam, if not already added
         public void AddAttendee(int examId, Student student)
         {
             var exam = _context.Exams.Include(e => e.Attendees).FirstOrDefault(e => e.ExamID == examId);
@@ -130,6 +140,7 @@ namespace ExamBooking.BusinessLogic
             }
         }
 
+        // Removes a student from the exam attendee list.
         public void RemoveAttendee(int examId, Student user)
         {
             var exam = _context.Exams.Include(e => e.Attendees).FirstOrDefault(e => e.ExamID == examId);
@@ -140,12 +151,14 @@ namespace ExamBooking.BusinessLogic
             }
         }
 
+        // Returns the list of students attending the specified exam.
         public List<Student> ViewAttendees(int examId)
         {
             var exam = _context.Exams.Include(e => e.Attendees).FirstOrDefault(e => e.ExamID == examId);
             return exam?.Attendees.ToList() ?? new List<Student>();
         }
 
+        // Adds a resource to an exam if it is not already associated.
         public void AddResourceToExam(int examId, Resource resource)
         {
             var exam = _context.Exams

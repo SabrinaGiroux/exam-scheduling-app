@@ -153,7 +153,7 @@ namespace ExamBooking
 
                     Console.WriteLine("(10) Manage Exam");
                     Console.WriteLine("(11) Manage Resource");
-                }                
+                }
 
                 if (userActions == null)
                 {
@@ -251,10 +251,11 @@ namespace ExamBooking
                         ResourceMenu();
                         break;
                     case "12" when currentUser.Role == "Student":
-                        try{
+                        try
+                        {
                             Console.WriteLine("Enter the id of the exam you'd like to cancel");
                             int examId = Int32.Parse(Console.ReadLine());
-                            ((StudentActions) userActions).RemoveExamRegistration(examId);
+                            ((StudentActions)userActions).RemoveExamRegistration(examId);
                             Console.WriteLine("Successfully unregistered for the exam!");
                         }
                         catch (ArgumentException ex)
@@ -442,20 +443,24 @@ namespace ExamBooking
         /// <summary>
         /// Get a password from the user while hiding their input
         /// </summary>
-        public static string GetPassword(){
+        public static string GetPassword()
+        {
             string password = "";
             ConsoleKeyInfo enteredKey;
 
-            while (true) {
+            while (true)
+            {
                 // Get the entered key without display to the console
                 enteredKey = Console.ReadKey(true);
 
-                if (enteredKey.Key == ConsoleKey.Enter){
+                if (enteredKey.Key == ConsoleKey.Enter)
+                {
                     // If they press the enter key, exit the loop
                     Console.WriteLine();
                     break;
                 }
-                else{
+                else
+                {
                     // Else, concatenate entered key char to password and display "*" symbol
                     password += enteredKey.KeyChar;
                     Console.Write("*");

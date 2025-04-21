@@ -2,9 +2,15 @@ using System.ComponentModel.DataAnnotations.Schema;
 using ExamBooking.BusinessLogic.Users;
 namespace ExamBooking.BusinessLogic
 {
+    /// <summary>
+    /// Represents a reusable examination room resource
+    /// Manages concurrent exam bookings and availability based on overlap and capacity
+    /// </summary>
     public class ExaminationRoom : Resource
     {
 
+        /// Maximum number of exams that can be held in this room
+        /// Default is 1 
         public int MaximumConcurrentUses { get; set; } = 1;
 
         // EF is trying to map CurrentBookings as a relationship, but it doesn't know how because 
@@ -14,6 +20,7 @@ namespace ExamBooking.BusinessLogic
         [NotMapped]
         public List<Exam> CurrentBookings { get; set; } = new List<Exam>();
 
+        // Constructor to initialize the examination room resource
         public ExaminationRoom(string name, string type, int quantity, bool isAvailable, string category, int? capacity, DateTime expiryDate)
             : base(name, "Reusable", quantity, isAvailable, category, capacity, expiryDate)
         {
@@ -23,6 +30,12 @@ namespace ExamBooking.BusinessLogic
         }
 
 
+        /// <summary>
+        /// Checks if the room is available during the given time
+        ///returns false if:
+        /// 1.The resource is expired
+        /// 2.The number of overlapping bookings reaches or exceeds the allowed maximum
+        /// </summary>
         public override bool IsAvailableDuring(DateTime startTime, DateTime endTime)
         {
             if (ExpiryDate < DateTime.Now)
@@ -42,24 +55,6 @@ namespace ExamBooking.BusinessLogic
                 }
             }
             return true;
-        }
-        public bool BookExam(Exam exam)
-        {
-            if (IsAvailableDuring(exam.StartTime, exam.EndTime))
-            {
-                CurrentBookings.Add(exam);
-                return true;
-            }
-            return false;
-        }
-
-        // Method to remove a completed exam booking
-        public void RemoveBooking(Exam exam)
-        {
-            if (CurrentBookings.Contains(exam))
-            {
-                CurrentBookings.Remove(exam);
-            }
         }
     }
 }

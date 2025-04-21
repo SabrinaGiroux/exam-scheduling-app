@@ -37,11 +37,14 @@ public class ExamBookingContext : DbContext
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
+        //----------Resource inheritance mapping
         modelBuilder.Entity<Resource>()
             .HasDiscriminator<string>("ResourceType")
             .HasValue<GenericResource>("Resource")
             .HasValue<ExaminationRoom>("ExaminationRoom");
 
+
+        //----------User inheritance mapping
         modelBuilder.Entity<User>()
             .HasDiscriminator<string>("UserType")
             .HasValue<Student>("Student")
@@ -51,21 +54,28 @@ public class ExamBookingContext : DbContext
             .Property(u => u.HashedPassword)
             .HasColumnName("PasswordHash");
 
+
+        //------------Relationships btw entities
+        // One-to-Many: Each Exam has one Teacher, each Teacher can create many Exams
         modelBuilder.Entity<Exam>()
             .HasOne(e => e.Teacher)
             .WithMany(t => t.Exams)
             .HasForeignKey(e => e.TeacherId);
 
+        // Many-to-Many: An Exam can have many Student attendees, and a Student can join many Exams
         modelBuilder.Entity<Exam>()
             .HasMany(e => e.Attendees)
             .WithMany(s => s.ParticipatingExams)
             .UsingEntity(j => j.ToTable("ExamStudent"));
 
+        // Many-to-Many: Exams can require multiple Resources, and Resources can be used in multiple Exams
         modelBuilder.Entity<Exam>()
             .HasMany(e => e.ProvidedResources)
             .WithMany(r => r.AssignedExams)
             .UsingEntity(j => j.ToTable("ExamResource"));
 
+        // One-to-Many: Each Exam has one Room (which is a Resource),
+        // The Room navigation is of type Resource & x back reference from Room to Exam
         modelBuilder.Entity<Exam>()
             .HasOne(e => e.Room)
             .WithMany()
