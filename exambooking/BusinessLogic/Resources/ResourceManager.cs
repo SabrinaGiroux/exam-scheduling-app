@@ -14,6 +14,7 @@ namespace ExamBooking.BusinessLogic
             _context = context;
         }
 
+        //Add a resource (consumable or reusable)
         public void AddResource(Resource resource, Teacher staff)
         {
             if (staff == null)
@@ -62,6 +63,38 @@ namespace ExamBooking.BusinessLogic
             //If exam is null (no exam with that ID found): Return an empty list instead of throwing a null exception
             return exam?.ProvidedResources.ToList() ?? new List<Resource>();
         }
+
+        // View all resources
+        public List<Resource> GetAllResources()
+        {
+            return _context.Resources.ToList();
+        }
+
+        //Update an existing resource
+        public bool UpdateResource(int resourceId, string? newName = null, int? newQuantity = null, int? newCapacity = null)
+        {
+            var resource = _context.Resources.Find(resourceId);
+            if (resource == null) return false;
+
+            if (!string.IsNullOrWhiteSpace(newName)) resource.Name = newName;
+            if (newQuantity.HasValue && newQuantity.Value > 0) resource.Quantity = newQuantity.Value;
+            if (newCapacity.HasValue && newCapacity.Value > 0) resource.Capacity = newCapacity.Value;
+
+            _context.SaveChanges();
+            return true;
+        }
+
+        // Remove a resource
+        public bool RemoveResource(int resourceId)
+        {
+            var resource = _context.Resources.Find(resourceId);
+            if (resource == null) return false;
+
+            _context.Resources.Remove(resource);
+            _context.SaveChanges();
+            return true;
+        }
+
 
     }
     // ///Author; SungeunKim 
