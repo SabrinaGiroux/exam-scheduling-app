@@ -163,7 +163,7 @@ namespace ExamBooking.BusinessLogic
             }
 
             //Show available resources excluding exam rooms
-            var availableResources = resourceManager.GetAllResources()
+            var availableResources = resourceManager.GetResourcesForExam(chosenExamId)
                 .Where(r => r.GetType() != typeof(ExaminationRoom) && r.IsAvailable && r.Quantity > 0)
                 .ToList();
 
