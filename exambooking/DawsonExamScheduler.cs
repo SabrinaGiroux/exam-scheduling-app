@@ -39,7 +39,7 @@ namespace ExamBooking
                     Console.Write("Enter password: ");
                     string? password = GetPassword();
 
-                    // Input validation
+                    // Input validationd
                     if (string.IsNullOrWhiteSpace(username) || string.IsNullOrWhiteSpace(password))
                     {
                         Console.WriteLine("ERROR: Username and password must not be empty");
@@ -171,15 +171,35 @@ namespace ExamBooking
                         break;
 
                     case "2":
+
+                        var involvedExams = new List<Exam>();
+
                         if (currentUser.Role == "Student")
                         {
-                            userActions = new StudentActions((Student)currentUser, examManager, userManager);
-                            userActions.ViewUserExams();
+                            involvedExams = examManager.GetStudentExams(currentUser, DateTime.Now, DateTime.Now.AddDays(72));
                         }
                         else if (currentUser.Role == "Teacher")
                         {
-                            userActions = new TeacherActions((Teacher)currentUser, examManager, userManager, resourceManager);
-                            userActions.ViewUserExams();
+                            involvedExams = examManager.GetTeacherExams(currentUser.UserID, DateTime.Now, DateTime.Now.AddDays(72));
+                        }
+                        else
+                        {
+                            break;
+                        }
+
+                        if (involvedExams.Count == 0)
+                        {
+                            Console.WriteLine("You have no upcoming exams.");
+                        }
+
+                        else
+                        {
+                            foreach (var exam in involvedExams)
+                            {
+                                // use List<Exam> instead of individual Exam.ToString() 
+                                Console.WriteLine(exam);
+                                Console.WriteLine("------------------------------------");
+                            }
                         }
                         break;
 
@@ -220,7 +240,7 @@ namespace ExamBooking
                         break;
 
                     case "9" when currentUser.Role == "Student":
-                        var studentActions = (StudentActions)userActions;
+                        var studentActions = new StudentActions((Student)currentUser, examManager, userManager);
                         studentActions.BookResourceForExam(resourceManager);
                         break;
 

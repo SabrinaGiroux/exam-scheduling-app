@@ -170,7 +170,7 @@ namespace ExamBooking.BusinessLogic
             }
 
             //Show available resources excluding exam rooms
-            var availableResources = resourceManager.GetAllResources()
+            var availableResources = resourceManager.GetResourcesForExam(chosenExamId)
                 .Where(r => r.GetType() != typeof(ExaminationRoom) && r.IsAvailable && r.Quantity > 0)
                 .ToList();
 
@@ -224,10 +224,7 @@ namespace ExamBooking.BusinessLogic
         // Override UserAction method to show teacher exam specifically
         public override void ViewUserExams()
         {
-            var startUtc = DateTime.Now.ToUniversalTime();
-            var endUtc = DateTime.Now.AddDays(32).ToUniversalTime();
-
-            var involvedExams = _examManager.GetStudentExams(student, startUtc, endUtc);
+            var involvedExams = _examManager.GetTeacherExams(student.UserID, DateTime.Now, DateTime.Now.AddDays(32));
 
             if (involvedExams.Count == 0)
             {
