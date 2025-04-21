@@ -30,6 +30,11 @@ namespace ExamBooking.BusinessLogic
         public int? Capacity { get; set; }
 
         public DateTime ExpiryDate { get; set; }
+
+        // reverse navigation property from Resource to Exam
+        public List<Exam> AssignedExams { get; set; } = new();
+
+
         //public List<Exam> ReservedFor { get; } = new List<Exam>();
 
         /* !! COMMENTED OUT

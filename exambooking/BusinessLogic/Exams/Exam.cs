@@ -28,7 +28,7 @@ namespace ExamBooking.BusinessLogic
         //Teacher for the exam
         public Teacher Teacher { get; set; }
 
-        public int TeacherId {get; set;}
+        public int TeacherId { get; set; }
 
         //public int NumberOfStudents { get; set; }
 
@@ -44,6 +44,10 @@ namespace ExamBooking.BusinessLogic
         public DateTime EndTime { get; set; }
 
         public List<Student> Attendees { get; set; } = new();
+
+        // navigation property to track the resources associated with each exam
+        public List<Resource> ProvidedResources { get; set; } = new();
+
 
         // !! COMMENTED OUT !!: userImporter.ReadFromCSV();
         //public List<Resource> Resources { get; set; } = new List<User>();

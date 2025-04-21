@@ -57,6 +57,11 @@ public class ExamBookingContext : DbContext
         modelBuilder.Entity<Exam>()
             .HasMany(e => e.Attendees)
             .WithMany(s => s.ParticipatingExams)
-            .UsingEntity(j => j.ToTable("ExamStudent")); 
+            .UsingEntity(j => j.ToTable("ExamStudent"));
+
+        modelBuilder.Entity<Exam>()
+            .HasMany(e => e.ProvidedResources)
+            .WithMany(r => r.AssignedExams)
+            .UsingEntity(j => j.ToTable("ExamResource"));
     }
 }

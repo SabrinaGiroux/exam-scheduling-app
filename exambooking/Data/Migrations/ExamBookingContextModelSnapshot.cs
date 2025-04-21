@@ -158,6 +158,21 @@ namespace exambooking.Data.Migrations
                     b.UseTphMappingStrategy();
                 });
 
+            modelBuilder.Entity("ExamResource", b =>
+                {
+                    b.Property<int>("AssignedExamsExamID")
+                        .HasColumnType("integer");
+
+                    b.Property<int>("ProvidedResourcesResourceID")
+                        .HasColumnType("integer");
+
+                    b.HasKey("AssignedExamsExamID", "ProvidedResourcesResourceID");
+
+                    b.HasIndex("ProvidedResourcesResourceID");
+
+                    b.ToTable("ExamResource", (string)null);
+                });
+
             modelBuilder.Entity("ExamStudent", b =>
                 {
                     b.Property<int>("AttendeesUserID")
@@ -218,6 +233,21 @@ namespace exambooking.Data.Migrations
                         .IsRequired();
 
                     b.Navigation("Teacher");
+                });
+
+            modelBuilder.Entity("ExamResource", b =>
+                {
+                    b.HasOne("ExamBooking.BusinessLogic.Exam", null)
+                        .WithMany()
+                        .HasForeignKey("AssignedExamsExamID")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("ExamBooking.BusinessLogic.Resource", null)
+                        .WithMany()
+                        .HasForeignKey("ProvidedResourcesResourceID")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
                 });
 
             modelBuilder.Entity("ExamStudent", b =>
