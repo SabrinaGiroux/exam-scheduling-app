@@ -1,3 +1,4 @@
+using System.ComponentModel.DataAnnotations.Schema;
 using ExamBooking.BusinessLogic.Users;
 namespace ExamBooking.BusinessLogic
 {
@@ -5,10 +6,16 @@ namespace ExamBooking.BusinessLogic
     {
 
         public int MaximumConcurrentUses { get; set; } = 1;
+
+        // EF is trying to map CurrentBookings as a relationship, but it doesn't know how because 
+        //CurrentBookings is a plain List<Exam>, not marked with [NotMapped].
+        // EF don't know how this relates to the database, and EF is assuming it's part of the model, so
+        // add the [NotMapped] attribute to not to save this to the database
+        [NotMapped]
         public List<Exam> CurrentBookings { get; set; } = new List<Exam>();
-        
+
         public ExaminationRoom(string name, string type, int quantity, bool isAvailable, string category, int? capacity, DateTime expiryDate)
-            : base(name,  "Reusable", quantity, isAvailable, category, capacity, expiryDate)
+            : base(name, "Reusable", quantity, isAvailable, category, capacity, expiryDate)
         {
             // !!! COMMENTED OUT !! need to figure out how to map teacher object to fit with Resource. 
             // for some reason it throws an error currently

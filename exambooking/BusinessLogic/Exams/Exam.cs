@@ -28,7 +28,7 @@ namespace ExamBooking.BusinessLogic
         //Teacher for the exam
         public Teacher Teacher { get; set; }
 
-        public int TeacherId {get; set;}
+        public int TeacherId { get; set; }
 
         //public int NumberOfStudents { get; set; }
 
@@ -45,6 +45,17 @@ namespace ExamBooking.BusinessLogic
 
         public List<Student> Attendees { get; set; } = new();
 
+        // navigation property to track the resources associated with each exam
+        public List<Resource> ProvidedResources { get; set; } = new();
+
+        // FK
+        public int? RoomId { get; set; }
+
+        // Navigation property
+        public Resource? Room { get; set; }
+
+
+
         // !! COMMENTED OUT !!: userImporter.ReadFromCSV();
         //public List<Resource> Resources { get; set; } = new List<User>();
 
@@ -60,23 +71,18 @@ namespace ExamBooking.BusinessLogic
         /// <summary>
         /// Constructor to initialize an exam event
         /// </summary>
-        public Exam(int examID, string eventTitle, string eventDescription, DateTime date, DateTime startTime, DateTime endTime, int teacherId)
+        public Exam(int examID, string eventTitle, string eventDescription, DateTime date, DateTime startTime, DateTime endTime, int teacherId, int? roomId = null)
         {
             ExamID = examID;
-            // CourseCode = courseCode;
             EventTitle = eventTitle;
             EventDescription = eventDescription;
-            // Section = section;
-            // CourseName = courseName;
-            // NumberOfStudents = numberOfStudents;
-            // Location = location;
             TeacherId = teacherId;
             Date = date.ToUniversalTime();
             StartTime = startTime.ToUniversalTime();
             EndTime = endTime.ToUniversalTime();
-            // Attendees = new List<User>();
-            // RequiredResources = new List<Resource>();
+            RoomId = roomId;
         }
+
 
         // public override string ToString(){
         //     return
@@ -92,9 +98,10 @@ namespace ExamBooking.BusinessLogic
             return $"Exam ID: {ExamID}\n" +
                 $"Event Title: {EventTitle}\n" +
                 $"Event Description: {EventDescription}\n" +
-                $"Date: {Date.ToString("yyyy-MM-dd")}\n" +
-                $"Start Time: {StartTime.ToString("HH:mm")}\n" +
-                $"End Time: {EndTime.ToString("HH:mm")}\n";
+                $"Date: {Date:yyyy-MM-dd}\n" +
+                $"Start Time: {StartTime:HH:mm}\n" +
+                $"End Time: {EndTime:HH:mm}\n" +
+                $"Room ID: {(RoomId.HasValue ? RoomId.ToString() : "Not Assigned")}";
         }
         // public override string ToString(){
         //       string attendeesList = Attendees.Count > 0 ? string.Join(", ", Attendees) : "No attendees";

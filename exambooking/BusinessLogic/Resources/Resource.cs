@@ -30,10 +30,19 @@ namespace ExamBooking.BusinessLogic
         public int? Capacity { get; set; }
 
         public DateTime ExpiryDate { get; set; }
+
+        // reverse navigation property from Resource to Exam
+        public List<Exam> AssignedExams { get; set; } = new();
+
+
         //public List<Exam> ReservedFor { get; } = new List<Exam>();
 
         /* !! COMMENTED OUT
         public Teacher Staff { get; set; }*/
+
+        //Parameterless constructor for EF Core
+        public Resource() { }
+
 
         //Constructor to initialize a resource
         public Resource(string name, string type, int quantity, bool isAvailable, string category, int? capacity, DateTime expiryDate)
