@@ -34,7 +34,7 @@ namespace ExamBooking.BusinessLogic.Users
 
         public string HashedPassword { get; protected set; }
 
-
+        //Parameterless constructor for EF
         public User() { }
 
 

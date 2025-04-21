@@ -10,36 +10,23 @@ namespace ExamBooking.BusinessLogic.Users
         //!!!COMMENTED!!!!
         //internal readonly ResourceManager _resourceManager;
 
-        //Array of working hours. for example, "08:30-11:30", "13:00-16:00", "16:00-18:00"
+        //Comma-separated working hour ranges & this is used to determine teacher availability for exam scheduling.
         public string WorkingHours { get; set; }
 
-        public List<Exam> Exams {get; set;}
+        // List of exams this teacher is responsible for
+        public List<Exam> Exams { get; set; }
 
+        // Parameterless constructor for EF
         public Teacher() { }
 
+        // Constructor for creating a teacher with specified properties.
         public Teacher(int userID, string username, string name, int age, string pronouns, string[] workingHours, string hashedPassword)
             : base(userID, username, name, age, pronouns, "", "Teacher", hashedPassword)
         {
             this.WorkingHours = string.Join(",", workingHours);
-
-            // if (resourceManager == null)
-            // {
-            //     throw new ArgumentNullException(nameof(resourceManager));
-            // }
-            // !!TODO: Figure out how to map objects in EF database. Having resource manager in the constructor
-            // currently causes an error
-
-            /* !!!! COMMENTED!!!!
-            _resourceManager = new ResourceManager();
-            if (resourceManager == null)
-            {
-                throw new ArgumentNullException(nameof(resourceManager));
-            }
-            _resourceManager = resourceManager;
-            */
         }
 
-        /* !! TO REMOVE: method below added for successful build */
+        // Checks if the teacher is available within a given time range based on working hours
         public bool IsAvailable(DateTime start, DateTime end)
         {
             //throw new ArgumentException("replace IsAvailable method in Teacher!");
@@ -56,51 +43,5 @@ namespace ExamBooking.BusinessLogic.Users
             }
             return false;
         }
-        /* !!!! COMMENTED!!!!
-        //Checks if the admin is available during a time range
-        public bool IsAvailable(DateTime start, DateTime end)
-        {
-            //Iterate through working hours
-            foreach (var hour in WorkingHours)
-            {
-                var parts = hour.Split('-');
-
-                //Parse start and end times for each slot
-                var workStart = TimeSpan.Parse(parts[0]);
-                var workEnd = TimeSpan.Parse(parts[1]);
-
-                // Use TimeOfDay function (returns the current date and time as a formatted string --from learn.microsoft,com)
-                // to check if the given time range fits within any slot
-                if (start.TimeOfDay >= workStart && end.TimeOfDay <= workEnd)
-                {
-                    return true;
-                }
-            }
-            return false;
-        }
-
-        //Adds a resource to the system
-        // public void AddResource(Resource resource)
-        // {
-        //     _resourceManager.AddResource(resource);
-        // }
-
-        /// <summary>
-        /// Updates a teacher's working hours
-        /// </summary>
-        public void UpdateWorkingHours(string newWorkingHoursStr)
-        {
-            // Convert  working hours to an array
-            string[] newWorkingHours = newWorkingHoursStr.Split(",");
-            this.WorkingHours = newWorkingHours;
-        }
-
-        // string representation including base class' string representation + working hours
-        public override string ToString()
-        {
-            return $"{base.ToString()}, Working Hours: {string.Join(", ", WorkingHours)}";
-
-        }
-        */
     }
 }

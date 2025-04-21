@@ -3,9 +3,9 @@ using ExamBooking.Data;
 
 namespace ExamBooking.BusinessLogic
 {
-    /// Author: Sungeun Kim
-    // <summary>
-    /// This class manages actions specific to what Student users can do
+    /// <summary>
+    /// Manages actions specific to Student users, such as registering for exams,
+    /// viewing their exams, and booking exam resources
     /// </summary>
     public class StudentActions : UserActions
     {
@@ -19,7 +19,9 @@ namespace ExamBooking.BusinessLogic
             // _examManager = examManager ?? throw new ArgumentNullException(nameof(examManager));
         }
 
-        // Registers the studnt for an exam
+        /// <summary>
+        /// Registers the student for an exam if not already registered
+        /// </summary>
         public void RegisterForExam(int examId)
         {
             //Retrieve exam by id
@@ -57,13 +59,9 @@ namespace ExamBooking.BusinessLogic
             _examManager.AddAttendee(examId, student);
         }
 
-        // retrieves the student's registered exams
-        public List<Exam> ViewRegisteredExams()
-        {
-            //Create and return a copy of the ParticipatingExams list
-            return new List<Exam>(student.ParticipatingExams);
-        }
-
+        /// <summary>
+        /// Unregisters the student from the specified exam
+        /// </summary>
         public void RemoveExamRegistration(int examId)
         {
             var exam = _examManager.ViewExam(examId);
@@ -98,8 +96,13 @@ namespace ExamBooking.BusinessLogic
             // Remove the exam from the student's list of participating exams
             student.RemoveExam(exam);
         }
-        public void ViewResourcesForExam(ResourceManager resourceManager){
-            var studentExams = _examManager.GetStudentExams(_user, DateTime.Now, DateTime.Now.AddDays(72));
+
+        /// <summary>
+        /// Displays all non-room resources assigned to the student's registered exams
+        /// </summary>
+        public void ViewResourcesForExam(ResourceManager resourceManager)
+        {
+            var studentExams = _examManager.GetStudentExams(student, DateTime.Now, DateTime.Now.AddDays(72));
             if (studentExams.Count == 0)
             {
                 Console.WriteLine("You are not registered for any upcoming exams.");
@@ -130,6 +133,10 @@ namespace ExamBooking.BusinessLogic
                 }
             }
         }
+
+        /// <summary>
+        /// Allows the student to book a non room resource for one of their exams
+        /// </summary>
         public void BookResourceForExam(ResourceManager resourceManager)
         {
             //Get student's exams
@@ -214,6 +221,24 @@ namespace ExamBooking.BusinessLogic
             Console.WriteLine($"Resource '{resourceToBook.Name}' booked successfully for exam '{selectedExam.EventTitle}'.");
         }
 
+        // Override UserAction method to show teacher exam specifically
+        public override void ViewUserExams()
+        {
+            var involvedExams = _examManager.GetTeacherExams(student.UserID, DateTime.Now, DateTime.Now.AddDays(32));
+
+            if (involvedExams.Count == 0)
+            {
+                Console.WriteLine("You have no upcoming exams.");
+            }
+            else
+            {
+                foreach (var exam in involvedExams)
+                {
+                    Console.WriteLine(exam);
+                    Console.WriteLine("------------------------------------");
+                }
+            }
+        }
 
 
     }

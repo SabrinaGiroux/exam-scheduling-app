@@ -5,6 +5,9 @@
 namespace exambooking.Data.Migrations
 {
     /// <inheritdoc />
+
+    // modifies the foreign key column in the Exams table that represents the exam room. 
+    // Specifically, it renames the column from ExaminationRoomResourceID to RoomId, and updates the foreign key constraint and index accordingly.
     public partial class AddRoomToExam : Migration
     {
         /// <inheritdoc />

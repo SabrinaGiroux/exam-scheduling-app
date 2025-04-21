@@ -11,6 +11,7 @@ namespace ExamBooking.BusinessLogic.Users
         // Student's program
         public string Program { get; set; }
 
+        //parameterless constructor for ef
         public Student() { }
 
         //List of exams the student is participating in
@@ -33,15 +34,5 @@ namespace ExamBooking.BusinessLogic.Users
         {
             return $"{base.ToString()}, Program: {Program}";
         }
-
-        /*!!! COMMENTED
-        /// <summary>
-        /// Updates student's program
-        /// </summary>
-        public void UpdateProgram(string newProgram)
-        {
-            this.Program = newProgram;
-        }
-        */
     }
 }
