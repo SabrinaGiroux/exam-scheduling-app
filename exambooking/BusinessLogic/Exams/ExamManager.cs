@@ -222,6 +222,39 @@ namespace ExamBooking.BusinessLogic
             }
         }
 
+        public async Task AddResourceToExamAsync(int examId, int resourceId)
+        {
+            var exam = await _context.Exams
+                .Include(e => e.ProvidedResources)
+                .FirstOrDefaultAsync(e => e.ExamID == examId);
+
+            var resource = await _context.Resources.FindAsync(resourceId);
+
+            if (exam == null || resource == null)
+                throw new KeyNotFoundException("Exam or resource not found");
+
+            if (!exam.ProvidedResources.Any(r => r.ResourceID == resourceId))
+            {
+                exam.ProvidedResources.Add(resource);
+                await _context.SaveChangesAsync();
+            }
+        }
+
+        public async Task RemoveResourceFromExamAsync(int examId, int resourceId)
+        {
+            var exam = await _context.Exams
+                .Include(e => e.ProvidedResources)
+                .FirstOrDefaultAsync(e => e.ExamID == examId);
+
+            var resource = exam?.ProvidedResources.FirstOrDefault(r => r.ResourceID == resourceId);
+
+            if (resource != null)
+            {
+                exam.ProvidedResources.Remove(resource);
+                await _context.SaveChangesAsync();
+            }
+        }
+
         public void RemoveAttendee(int examId, Student user)
         {
             var exam = _context.Exams.Include(e => e.Attendees).FirstOrDefault(e => e.ExamID == examId);
