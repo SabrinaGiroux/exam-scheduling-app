@@ -25,6 +25,15 @@ namespace ExamBooking.BusinessLogic
             _context.SaveChanges();
         }
 
+        public async Task<Resource> AddResourceAsync(Resource resource, int teacherId){
+            var teacher = await _context.Teachers.FindAsync(teacherId);
+            if (teacher == null)
+                throw new InvalidOperationException("Only teachers can add resources");
+
+            await _context.Resources.AddAsync(resource);
+            await _context.SaveChangesAsync();
+            return resource;
+        }
         public List<Resource> GetResourcesByType(string type)
         {
             var resources = _context.Resources
