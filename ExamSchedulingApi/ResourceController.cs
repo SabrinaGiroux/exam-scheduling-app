@@ -1,4 +1,4 @@
-using ExamBooking.BusinessLogic;
+using exambooking.BusinessLogic;
 using Microsoft.AspNetCore.Mvc;
 
 [ApiController]

@@ -1,4 +1,4 @@
-using ExamBooking.Data;
+using exambooking.Data;
 using Microsoft.EntityFrameworkCore;
 
 var builder = WebApplication.CreateBuilder(args);

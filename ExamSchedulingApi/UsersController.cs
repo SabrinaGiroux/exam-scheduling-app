@@ -1,5 +1,5 @@
-using ExamBooking.BusinessLogic;
-using ExamBooking.BusinessLogic.Users;
+using exambooking.BusinessLogic;
+using exambooking.BusinessLogic.Users;
 using Microsoft.AspNetCore.Mvc;
 
 [ApiController]
