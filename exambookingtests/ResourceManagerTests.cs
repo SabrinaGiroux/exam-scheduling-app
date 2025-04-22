@@ -1,127 +1,185 @@
-// using System.Collections.Generic;
-// using ExamBooking.BusinessLogic;
+using ExamBooking.Data;
+using ExamBooking.BusinessLogic;
+using ExamBooking.BusinessLogic.Users;
+using Microsoft.EntityFrameworkCore;
+using Moq;
 
-// namespace ExamBooking.Tests
-// {
-//     /// Author: Sungeun Kim
-//     ///3/20/2025
-//     // <summary>
-//     /// Unit tests for the ResourceManager class, including success and failure scenarios
-//     /// </summary>
-//     [TestClass]
-//     public class ResourceManagerTests
-//     {
-//         private ResourceManager manager;
+namespace ExamBooking.Tests
+{
+    [TestClass]
+    public class ResourceManagerTest
+    {
+        private Teacher GetMockTeacher()
+        {
+            return new Teacher(
+                userID: 1234,
+                username: "teacher1",
+                name: "Teacher One",
+                age: 40,
+                pronouns: "she/her",
+                workingHours: new[] { "08:00-12:00", "13:00-17:00" },
+                hashedPassword: "hashed_pw"
+            );
+        }
 
-//         [TestInitialize]
-//         public void Setup()
-//         {
-//             var list = new List<Resource>
-//             {
-//                 new Resource("1", "Paper", "Consumable", 1000, true, "general", 0),
-//                 new Resource("2", "2F.18", "Reusable", 1, true, "lab", 30)
-//             };
-//             manager = new ResourceManager(list);
-//         }
+        [TestMethod]
+        public void AddResource_ValidTeacher_AddsSuccessfully()
+        {
+            // Arrange
+            var mockSet = new Mock<DbSet<Resource>>();
+            var mockContext = new Mock<ExamBookingContext>();
+            mockContext.Setup(c => c.Resources).Returns(mockSet.Object);
 
-//         [TestMethod]
-//         public void GetResourceById_ReturnCorrectResource()
-//         {
-//             var resource = manager.GetResourceById("1");
-//             Assert.IsNotNull(resource);
-//             Assert.AreEqual("Paper", resource.Name);
-//         }
+            var manager = new ResourceManager(mockContext.Object);
+            var teacher = GetMockTeacher();
+            var resource = new GenericResource("Pen", "Consumable", 50, true, "general", null, DateTime.UtcNow.AddDays(30));
 
-//         [TestMethod]
-//         public void IsAvailable_ReturnTrue_WhenAvailable()
-//         {
-//             bool result = manager.IsAvailable("1");
-//             Assert.IsTrue(result);
-//         }
+            // Act
+            manager.AddResource(resource, teacher);
 
-//         [TestMethod]
-//         public void IsAvailable_ReturnFalse_WhenNotFound()
-//         {
-//             bool result = manager.IsAvailable("456");
-//             Assert.IsFalse(result);
-//         }
+            // Assert
+            mockSet.Verify(m => m.Add(It.IsAny<Resource>()), Times.Once);
+            mockContext.Verify(m => m.SaveChanges(), Times.Once);
+        }
 
-//         [TestMethod]
-//         public void Book_success_WhenEnoughQuantity()
-//         {
-//             bool result = manager.Book("1", 50);
-//             Assert.IsTrue(result);
-//             Assert.AreEqual(950, manager.GetAvailableQuantity("1"));
-//         }
+        [TestMethod]
+        [ExpectedException(typeof(ArgumentException))]
+        public void AddResource_NullTeacher_ThrowsException()
+        {
+            // Arrange
+            var manager = new ResourceManager(new Mock<ExamBookingContext>().Object);
+            var resource = new GenericResource("Pen", "Consumable", 50, true, "Stationery", null, DateTime.UtcNow);
 
-//         [TestMethod]
-//         public void Book_Fail_WhenInsufficientQuantity()
-//         {
-//             bool result = manager.Book("1", 2000);
-//             Assert.IsFalse(result);
-//         }
+            // Act
+            manager.AddResource(resource, null);
+        }
 
-//         [TestMethod]
-//         public void Book_Fail_WhenResourceNotFound()
-//         {
-//             bool result = manager.Book("ink", 10);
-//             Assert.IsFalse(result);
-//         }
+        [TestMethod]
+        public void GetResourcesByType_ReturnsResources()
+        {
+            // Arrange
+            var resources = new List<Resource>
+            {
+                new GenericResource("Pen", "Consumable", 10, true, "Stationery", null, DateTime.UtcNow),
+                new GenericResource("Desk", "Reusable", 3, true, "Furniture", 1, DateTime.UtcNow)
+            }.AsQueryable();
 
-//         [TestMethod]
-//         public void Book_Fail_WhenQuantityIsZeroOrNegative()
-//         {
-//             Assert.IsFalse(manager.Book("1", 0));
-//             Assert.IsFalse(manager.Book("1", -10));
-//         }
+            var mockSet = new Mock<DbSet<Resource>>();
+            mockSet.As<IQueryable<Resource>>().Setup(m => m.Provider).Returns(resources.Provider);
+            mockSet.As<IQueryable<Resource>>().Setup(m => m.Expression).Returns(resources.Expression);
+            mockSet.As<IQueryable<Resource>>().Setup(m => m.ElementType).Returns(resources.ElementType);
+            mockSet.As<IQueryable<Resource>>().Setup(m => m.GetEnumerator()).Returns(resources.GetEnumerator());
 
-//         [TestMethod]
-//         public void Release_IncreaseQuantity()
-//         {
-//             manager.Book("1", 20);
-//             manager.Release("1", 20);
-//             Assert.AreEqual(1000, manager.GetAvailableQuantity("1"));
-//         }
+            var mockContext = new Mock<ExamBookingContext>();
+            mockContext.Setup(c => c.Resources).Returns(mockSet.Object);
 
-//         [TestMethod]
-//         public void Release_Ignore_WhenInvalidQuantity()
-//         {
-//             int before = manager.GetAvailableQuantity("1");
-//             manager.Release("1", -100);
-//             Assert.AreEqual(before, manager.GetAvailableQuantity("1"));
-//         }
+            var manager = new ResourceManager(mockContext.Object);
 
-//         [TestMethod]
-//         public void BookMultiple_Success_WhenAllResourcesSufficient()
-//         {
-//             var ids = new List<string> { "1", "2" };
-//             var quantities = new List<int> { 50, 1 };
-//             bool result = manager.BookMultipleResources(ids, quantities);
-//             Assert.IsTrue(result);
-//         }
+            // Act
+            var result = manager.GetResourcesByType("Reusable");
 
-//         [TestMethod]
-//         public void BookMultiple_Fail_WhenOneResourceInsufficient()
-//         {
-//             var ids = new List<string> { "1", "2" };
-//             var quantities = new List<int> { 50, 5 };
-//             bool result = manager.BookMultipleResources(ids, quantities);
-//             Assert.IsFalse(result);
-//         }
+            // Assert
+            Assert.AreEqual(1, result.Count);
+            Assert.AreEqual("Desk", result[0].Name);
+        }
 
-//         [TestMethod]
-//         public void BookMultiple_Fail_WhenListCountsMismatch()
-//         {
-//             var ids = new List<string> { "1" };
-//             var qtys = new List<int> { 10, 30 };
-//             Assert.IsFalse(manager.BookMultipleResources(ids, qtys));
-//         }
+        [TestMethod]
+        public void GetResourceById_ValidId_ReturnsResource()
+        {
+            // Arrange
+            var resource = new GenericResource("Marker", "Consumable", 30, true, "Office", null, DateTime.UtcNow);
+            var mockSet = new Mock<DbSet<Resource>>();
+            mockSet.Setup(m => m.Find(1)).Returns(resource);
 
-//         [TestMethod]
-//         public void GetResourceById_ReturnNull_WhenIdIsNullOrInvalid()
-//         {
-//             Assert.IsNull(manager.GetResourceById(null));
-//             Assert.IsNull(manager.GetResourceById("ink"));
-//         }
-//     }
-// }
+            var mockContext = new Mock<ExamBookingContext>();
+            mockContext.Setup(c => c.Resources).Returns(mockSet.Object);
+
+            var manager = new ResourceManager(mockContext.Object);
+
+            // Act
+            var result = manager.GetResourceById(1);
+
+            // Assert
+            Assert.IsNotNull(result);
+            Assert.AreEqual("Marker", result.Name);
+        }
+
+        [TestMethod]
+        public void GetResourceById_InvalidId_ReturnsNull()
+        {
+            var mockSet = new Mock<DbSet<Resource>>();
+            mockSet.Setup(m => m.Find(It.IsAny<int>())).Returns((Resource)null);
+
+            var mockContext = new Mock<ExamBookingContext>();
+            mockContext.Setup(c => c.Resources).Returns(mockSet.Object);
+
+            var manager = new ResourceManager(mockContext.Object);
+
+            // Act
+            var result = manager.GetResourceById(99);
+
+            // Assert
+            Assert.IsNull(result);
+        }
+
+        [TestMethod]
+        public void RemoveResource_ExistingResource_ReturnsTrue()
+        {
+            var resource = new GenericResource("Whiteboard", "Reusable", 1, true, "Classroom", 1, DateTime.UtcNow);
+            var mockSet = new Mock<DbSet<Resource>>();
+            mockSet.Setup(m => m.Find(1)).Returns(resource);
+
+            var mockContext = new Mock<ExamBookingContext>();
+            mockContext.Setup(c => c.Resources).Returns(mockSet.Object);
+
+            var manager = new ResourceManager(mockContext.Object);
+
+            // Act
+            var result = manager.RemoveResource(1);
+
+            // Assert
+            Assert.IsTrue(result);
+            mockSet.Verify(m => m.Remove(It.IsAny<Resource>()), Times.Once);
+            mockContext.Verify(m => m.SaveChanges(), Times.Once);
+        }
+
+        [TestMethod]
+        public void RemoveResource_NonExisting_ReturnsFalse()
+        {
+            var mockSet = new Mock<DbSet<Resource>>();
+            mockSet.Setup(m => m.Find(It.IsAny<int>())).Returns((Resource)null);
+
+            var mockContext = new Mock<ExamBookingContext>();
+            mockContext.Setup(c => c.Resources).Returns(mockSet.Object);
+
+            var manager = new ResourceManager(mockContext.Object);
+
+            // Act
+            var result = manager.RemoveResource(500);
+
+            // Assert
+            Assert.IsFalse(result);
+            mockSet.Verify(m => m.Remove(It.IsAny<Resource>()), Times.Never);
+            mockContext.Verify(m => m.SaveChanges(), Times.Never);
+        }
+
+        [TestMethod]
+        public void UpdateResource_ModifiesAndSaves()
+        {
+            var resource = new GenericResource("Laptop", "Reusable", 5, true, "Electronics", 1, DateTime.UtcNow);
+
+            var mockSet = new Mock<DbSet<Resource>>();
+            var mockContext = new Mock<ExamBookingContext>();
+            mockContext.Setup(c => c.Resources).Returns(mockSet.Object);
+
+            var manager = new ResourceManager(mockContext.Object);
+
+            // Act
+            manager.UpdateResource(resource);
+
+            // Assert
+            mockSet.Verify(m => m.Update(resource), Times.Once);
+            mockContext.Verify(m => m.SaveChanges(), Times.Once);
+        }
+    }
+}
