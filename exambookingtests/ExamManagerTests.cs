@@ -40,7 +40,19 @@ namespace ExamBooking.Tests{
         [TestMethod]
         public void AddAttendee_ShouldAddStudentAndSaveChanges(){
             // Arrange
+            var listData = new List<Exam>();
+            listData.Add(new Exam(1, "Math", "Final", 
+                      DateTime.Now, DateTime.Now, DateTime.Now.AddHours(2), 
+                      1));
+
+            var data = listData.AsQueryable();
+
             var mockSet = new Mock<DbSet<Exam>>();
+            mockSet.As<IQueryable<Exam>>().Setup(m => m.Provider).Returns(listData.AsQueryable().Provider);
+            mockSet.As<IQueryable<Exam>>().Setup(m => m.Expression).Returns(listData.AsQueryable().Expression);
+            mockSet.As<IQueryable<Exam>>().Setup(m => m.ElementType).Returns(listData.AsQueryable().ElementType);
+            mockSet.As<IQueryable<Exam>>().Setup(m => m.GetEnumerator()).Returns(listData.AsQueryable().GetEnumerator());
+
             var mockContext = new Mock<ExamBookingContext>();
             mockContext.Setup(m => m.Exams).Returns(mockSet.Object);
     
