@@ -1,4 +1,4 @@
-using ExamBooking.BusinessLogic;
+using ExamBooking.BusinessLogic.Users;
 
 namespace ExamBooking.Tests
 {
