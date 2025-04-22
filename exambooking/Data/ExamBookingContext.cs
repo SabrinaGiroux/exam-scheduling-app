@@ -8,9 +8,9 @@ using static ExamBooking.BusinessLogic.TeacherActions;
 namespace ExamBooking.Data;
 public class ExamBookingContext : DbContext
 {
-    public DbSet<User> Users { get; set; }
-    public DbSet<Exam> Exams { get; set; }
-    public DbSet<Resource> Resources { get; set; }
+    public virtual DbSet<User> Users { get; set; }
+    public virtual DbSet<Exam> Exams { get; set; }
+    public virtual DbSet<Resource> Resources { get; set; }
 
     public string DbPath { get; }
     public string MigrationsDirectory;

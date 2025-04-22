@@ -103,7 +103,7 @@ namespace ExamBooking.BusinessLogic
         public bool UpdateUser(User updatedUser)
         {
             // Since the DbSet sees the user has been changed, we only need to save changes
-            var user = _context.Users.Find(updatedUser.UserID);
+            var user = _context.Users.FirstOrDefault(u => u.UserID == updatedUser.UserID);
             if (user == null) return false;
 
             _context.Users.Update(updatedUser);
@@ -115,7 +115,7 @@ namespace ExamBooking.BusinessLogic
         // True if deletion succeeds, false if user not found
         public bool DeleteUser(int userId)
         {
-            var user = _context.Users.Find(userId);
+            var user = _context.Users.FirstOrDefault(u => u.UserID == userId);
 
             if (user == null) return false;
 
