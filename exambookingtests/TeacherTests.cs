@@ -11,20 +11,20 @@
 //         private Teacher? testTeacher;
 
 
-//         // Tests that a teacher's working hours can be updated successfully
-//         [TestMethod]
-//         public void UpdateWorkingHours_UpdateSuccessfully()
-//         {
-//            // arrange
-//            testTeacher = new Teacher(213, "user", "name", 7, "pronouns", ["1-4", "12-16"], "password", new ResourceManager());
-//            // act
-//            testTeacher.UpdateWorkingHours("2-4,15-21,6-9");
+//         // // Tests that a teacher's working hours can be updated successfully
+//         // [TestMethod]
+//         // public void UpdateWorkingHours_UpdateSuccessfully()
+//         // {
+//         //    // arrange
+//         //    testTeacher = new Teacher(213, "user", "name", 7, "pronouns", ["1-4", "12-16"], "password", new ResourceManager());
+//         //    // act
+//         //    testTeacher.UpdateWorkingHours("2-4,15-21,6-9");
 
-//            // assert
-//            Assert.AreEqual(3, testTeacher.WorkingHours.Length);
-//            Assert.AreEqual("15-21", testTeacher.WorkingHours[1]);
+//         //    // assert
+//         //    Assert.AreEqual(3, testTeacher.WorkingHours.Length);
+//         //    Assert.AreEqual("15-21", testTeacher.WorkingHours[1]);
 
-//         }
+//         // }
 
 //     }
 // }

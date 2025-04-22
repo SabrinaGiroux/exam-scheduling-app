@@ -2,6 +2,8 @@
 
 #nullable disable
 
+// This migration defines a many-to-many relationship between two tables in your database: Exams and Resources. 
+//The migration creates a join table named ExamResource, which links exams to the resources that are assigned to them
 namespace exambooking.Data.Migrations
 {
     /// <inheritdoc />

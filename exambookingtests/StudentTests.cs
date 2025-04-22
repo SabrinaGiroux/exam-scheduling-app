@@ -16,10 +16,10 @@
 //         public void UpdateProgram_UpdateSuccessfully()
 //         {
 //             // arrange
-//             testStudent = new Student(43, "user", "name", 43, "pronouns", "Visual Arts", "password");
+//             // testStudent = new Student(43, "user", "name", 43, "pronouns", "Visual Arts", "password");
 
 //             // act
-//             testStudent.UpdateProgram("Computer Science");
+//             // testStudent.UpdateProgram("Computer Science");
 
 //             // assert
 //             Assert.AreEqual("Computer Science", testStudent.Program);

@@ -1,6 +1,7 @@
 namespace ExamBooking
 {
     using ExamBooking.BusinessLogic;
+    using ExamBooking.BusinessLogic.Helpers;
     using ExamBooking.BusinessLogic.Users;
     using ExamBooking.Data;
 
@@ -39,7 +40,7 @@ namespace ExamBooking
                     Console.Write("Enter password: ");
                     string? password = GetPassword();
 
-                    // Input validation
+                    // Input validationd
                     if (string.IsNullOrWhiteSpace(username) || string.IsNullOrWhiteSpace(password))
                     {
                         Console.WriteLine("ERROR: Username and password must not be empty");
@@ -125,7 +126,8 @@ namespace ExamBooking
 
             while (loggedOn)
             {
-                Console.WriteLine("\n(1) See all exams");
+                Console.WriteLine("\n==== Main Menu ====");
+                Console.WriteLine("(1) See all exams");
                 Console.WriteLine("(2) See your exams");
                 Console.WriteLine("(3) View exam attendees");
                 Console.WriteLine("(4) Update password");
@@ -153,7 +155,7 @@ namespace ExamBooking
 
                     Console.WriteLine("(10) Manage Exam");
                     Console.WriteLine("(11) Manage Resource");
-                }                
+                }
 
                 if (userActions == null)
                 {
@@ -167,12 +169,92 @@ namespace ExamBooking
                 switch (choice)
                 {
                     case "1":
-                        userActions.ViewAllExams();
+                        var allExams = examManager.GetAllExams();
+                        if (allExams.Count == 0)
+                        {
+                            Console.WriteLine("No exams found.");
+                            break;
+                        }
+
+                        Console.WriteLine("How would you like to view exams?");
+                        Console.WriteLine("1. Filter by title");
+                        Console.WriteLine("2. Sort by date");
+                        Console.WriteLine("3. Sort by title");
+                        Console.WriteLine("4. Show all without filter/sort");
+                        Console.Write("Choose an option: ");
+                        var filterChoiceOpt1 = Console.ReadLine();
+
+                        switch (filterChoiceOpt1)
+                        {
+                            case "1":
+                                Console.Write("Enter title keyword: ");
+                                string? keyword = Console.ReadLine();
+                                allExams = SortingFilteringHelper.FilterExamsByTitle(allExams, keyword ?? "");
+                                break;
+                            case "2":
+                                Console.Write("Sort by (a)scending or (d)escending? ");
+                                string? dir = Console.ReadLine()?.ToLower();
+                                allExams = SortingFilteringHelper.SortExamsByDate(allExams, dir == "a");
+                                break;
+                            case "3":
+                                allExams = SortingFilteringHelper.SortExamsByTitle(allExams);
+                                break;
+                            case "4":
+                                // No filter
+                                break;
+                            default:
+                                Console.WriteLine("Invalid option. Showing all exams.");
+                                break;
+                        }
+
+                        foreach (var exam in allExams)
+                        {
+                            Console.WriteLine(exam);
+                            Console.WriteLine("------------------------------------");
+                        }
                         break;
+
 
                     case "2":
 
-                        userActions.ViewUserExams();
+                        var exams = currentUser.Role == "Student"
+                            ? examManager.GetStudentExams(currentUser, DateTime.Now, DateTime.Now.AddDays(90))
+                            : examManager.GetTeacherExams(currentUser.UserID, DateTime.Now, DateTime.Now.AddDays(90));
+
+                        if (exams.Count == 0)
+                        {
+                            Console.WriteLine("You have no upcoming exams.");
+                            break;
+                        }
+
+                        Console.WriteLine("How do you want to filter or sort your exams?");
+                        Console.WriteLine("1. Filter by title");
+                        Console.WriteLine("2. Sort by date");
+                        Console.WriteLine("3. Sort by title");
+                        Console.WriteLine("4. Show all without filter/sort");
+
+                        string? filterChoice = Console.ReadLine();
+                        Console.WriteLine("------------------------------------");
+                        switch (filterChoice)
+                        {
+                            case "1":
+                                Console.Write("Enter keyword in title: ");
+                                string? keyword = Console.ReadLine();
+                                exams = SortingFilteringHelper.FilterExamsByTitle(exams, keyword!);
+                                break;
+                            case "2":
+                                exams = SortingFilteringHelper.SortExamsByDate(exams, true);
+                                break;
+                            case "3":
+                                exams = SortingFilteringHelper.SortExamsByTitle(exams);
+                                break;
+                        }
+
+                        foreach (var exam in exams)
+                        {
+                            Console.WriteLine(exam);
+                            Console.WriteLine("------------------------------------");
+                        }
                         break;
 
                     case "3":
@@ -212,7 +294,7 @@ namespace ExamBooking
                         break;
 
                     case "9" when currentUser.Role == "Student":
-                        var studentActions = (StudentActions) userActions;
+                        var studentActions = new StudentActions((Student)currentUser, examManager, userManager);
                         studentActions.BookResourceForExam(resourceManager);
                         break;
 
@@ -223,10 +305,11 @@ namespace ExamBooking
                         ResourceMenu();
                         break;
                     case "12" when currentUser.Role == "Student":
-                        try{
+                        try
+                        {
                             Console.WriteLine("Enter the id of the exam you'd like to cancel");
                             int examId = Int32.Parse(Console.ReadLine());
-                            ((StudentActions) userActions).RemoveExamRegistration(examId);
+                            ((StudentActions)userActions).RemoveExamRegistration(examId);
                             Console.WriteLine("Successfully unregistered for the exam!");
                         }
                         catch (ArgumentException ex)
@@ -383,7 +466,8 @@ namespace ExamBooking
                 Console.WriteLine("2) Add resource(s)");
                 Console.WriteLine("3) Update a resource");
                 Console.WriteLine("4) Remove resource(s)");
-                Console.WriteLine("5) Back");
+                Console.WriteLine("5) Filter/Sort all the resources in this system");
+                Console.WriteLine("6) Back");
                 Console.Write("Choose an option: ");
 
                 string? manageChoice = Console.ReadLine();
@@ -402,6 +486,50 @@ namespace ExamBooking
                         teacherActions.RemoveResourceFromExam();
                         break;
                     case "5":
+                        Console.WriteLine("Select filter/sort option:");
+                        Console.WriteLine("1) Filter by type");
+                        Console.WriteLine("2) Filter by availability");
+                        Console.WriteLine("3) Filter by category");
+                        Console.WriteLine("4) Sort by name");
+                        Console.WriteLine("5) Sort by quantity");
+                        Console.WriteLine("6) Sort by expiry date");
+                        var allResources = resourceManager.GetAllResources();
+                        var option = Console.ReadLine();
+                        switch (option)
+                        {
+                            case "1":
+                                Console.Write("Enter type: ");
+                                var type = Console.ReadLine();
+                                allResources = SortingFilteringHelper.FilterResourcesByType(allResources, type);
+                                break;
+                            case "2":
+                                Console.Write("Available only? (y/n): ");
+                                var available = Console.ReadLine()?.ToLower() == "y";
+                                allResources = SortingFilteringHelper.FilterResourcesByAvailability(allResources, available);
+                                break;
+                            case "3":
+                                Console.Write("Enter category: ");
+                                var cat = Console.ReadLine();
+                                allResources = SortingFilteringHelper.FilterResourcesByCategory(allResources, cat);
+                                break;
+                            case "4":
+                                allResources = SortingFilteringHelper.SortResourcesByName(allResources);
+                                break;
+                            case "5":
+                                Console.Write("Sort ascending? (y/n): ");
+                                var asc = Console.ReadLine()?.ToLower() == "y";
+                                allResources = SortingFilteringHelper.SortResourcesByQuantity(allResources, asc);
+                                break;
+                            case "6":
+                                allResources = SortingFilteringHelper.SortResourcesByExpiry(allResources);
+                                break;
+                        }
+                        foreach (var r in allResources)
+                        {
+                            Console.WriteLine($"[{r.ResourceID}] {r.Name} | Qty: {r.Quantity} | Exp: {r.ExpiryDate.ToShortDateString()}");
+                        }
+                        break;
+                    case "6":
                         managing = false;
                         break;
                     default:
@@ -414,20 +542,24 @@ namespace ExamBooking
         /// <summary>
         /// Get a password from the user while hiding their input
         /// </summary>
-        public static string GetPassword(){
+        public static string GetPassword()
+        {
             string password = "";
             ConsoleKeyInfo enteredKey;
 
-            while (true) {
+            while (true)
+            {
                 // Get the entered key without display to the console
                 enteredKey = Console.ReadKey(true);
 
-                if (enteredKey.Key == ConsoleKey.Enter){
+                if (enteredKey.Key == ConsoleKey.Enter)
+                {
                     // If they press the enter key, exit the loop
                     Console.WriteLine();
                     break;
                 }
-                else{
+                else
+                {
                     // Else, concatenate entered key char to password and display "*" symbol
                     password += enteredKey.KeyChar;
                     Console.Write("*");

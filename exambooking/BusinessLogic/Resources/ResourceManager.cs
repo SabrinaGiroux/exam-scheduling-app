@@ -6,16 +6,21 @@ using Microsoft.EntityFrameworkCore;
 namespace ExamBooking.BusinessLogic
 {
 
+    /// <summary>
+    /// Manages resources for the exam system, including rooms and generic tools
+    /// Handles creation, lookup, update, and deletion of resources using EF
+    /// </summary>
     public class ResourceManager
     {
         private readonly ExamBookingContext _context;
 
+        // Initializes the ResourceManager with db context.
         public ResourceManager(ExamBookingContext context)
         {
             _context = context;
         }
 
-        //Add a resource (consumable or reusable)
+        //Add a resource (consumable or reusable) to db, Only teacher are allowed to add resource
         public void AddResource(Resource resource, Teacher staff)
         {
             if (staff == null)
@@ -25,6 +30,7 @@ namespace ExamBooking.BusinessLogic
             _context.SaveChanges();
         }
 
+        // Returns all resources of a specific type    
         public List<Resource> GetResourcesByType(string type)
         {
             var resources = _context.Resources
@@ -33,12 +39,15 @@ namespace ExamBooking.BusinessLogic
             return resources;
         }
 
+        // Returns a specific resource by its id
         public Resource? GetResourceById(int resourceId)
         {
             var resource = _context.Resources.Find(resourceId);
             return resource;
         }
 
+        // Returns available exam rooms for a specified time
+        /// This uses IsAvailableDuring() logic defined in ExaminationRoom.
         public List<Resource> GetAvailableRooms(DateTime startTime, DateTime endTime)
         {
             var available = _context.Resources
@@ -65,20 +74,20 @@ namespace ExamBooking.BusinessLogic
             return exam?.ProvidedResources.ToList() ?? new List<Resource>();
         }
 
-        // View all resources
+        // Return all resources currently in the system
         public List<Resource> GetAllResources()
         {
             return _context.Resources.ToList();
         }
 
-        // Update a resource
+        // Update a resource indb
         public void UpdateResource(Resource resource)
         {
             _context.Resources.Update(resource);
             _context.SaveChanges();
         }
 
-        // Remove a resource
+        // Remove a resource from dv by id
         public bool RemoveResource(int resourceId)
         {
             var resource = _context.Resources.Find(resourceId);
@@ -89,7 +98,7 @@ namespace ExamBooking.BusinessLogic
             return true;
         }
 
-
+        // Prompts a teacher to input a new room via console input and creates it.    
         public Resource? PromptSelectAvailableExamRoom(Teacher staff)
         {
             Console.WriteLine("You need to add a room for this specific exam you want to create.");
@@ -126,145 +135,19 @@ namespace ExamBooking.BusinessLogic
 
             return newRoom;
         }
+
+        public List<Resource> GetResourcesSortedByQuantity()
+        {
+            return _context.Resources
+                .OrderByDescending(r => r.Quantity)
+                .ToList();
+        }
+
+        public List<Resource> FilterResourcesByCategory(string category)
+        {
+            return _context.Resources
+                .Where(r => r.Category.ToLower() == category.ToLower())
+                .ToList();
+        }
     }
-    // ///Author; SungeunKim 
-    // /// 3/20/2025
-    // // <summary>
-    // /// Manages resources such as rooms, desk, and exam materials
-    // /// </summary>
-    // public class ResourceManager
-    // {
-    //     // List of all available resources
-    //     private List<Resource> resources;
-
-    //     // Constructor to initialize the resource manager
-    //     public ResourceManager()
-    //     {
-    //         resources = new List<Resource>();
-    //     }
-
-    //     // Returns a resource by id and returns resource object
-    //     public Resource GetResourceById(string id)
-    //     {
-    //         foreach (var resource in resources)
-    //         {
-    //             if (resource.ResourceID == id)
-    //             {
-    //                 return resource;
-    //             }
-    //         }
-    //         return null;
-    //     }
-
-    //     public bool AddResource(User user, Resource resource){
-    //         if(user is Teacher){
-    //             resources.Add(resource);
-    //             return true;
-    //         }
-    //         return false;
-    //     }
-
-    //     // Returns all resources
-    //     public List<Resource> GetAllResources() => new List<Resource>(resources);
-
-    //     // Checks if the resource is available
-    //     //True if available, otherwise false
-    //     public bool IsAvailable(string id)
-    //     {
-    //         var resource = GetResourceById(id);
-    //         return resource != null && resource.IsAvailable && resource.Quantity > 0;
-    //     }
-
-    //     // Checks if a resource has enough quantity to be booked
-    //     public bool HasSufficientQuantity(string id, int requiredQuantity)
-    //     {
-    //         var resource = GetResourceById(id);
-    //         return resource != null && resource.Quantity >= requiredQuantity;
-    //     }
-
-    //     // Books a resource if sufficient quantity is available
-    //     public bool Book(string id, int quantity)
-    //     {
-    //         if (quantity <= 0)
-    //         {
-
-    //             return false;
-    //         }
-
-    //         var resource = GetResourceById(id);
-    //         if (resource != null && resource.IsAvailable && resource.Quantity >= quantity)
-    //         {
-    //             resource.Quantity -= quantity;
-    //             resource.UpdateAvailability();
-    //             return true;
-    //         }
-    //         return false;
-    //     }
-    //     // Releases a specified quantity of a resource
-    //     public void Release(string id, int quantity)
-    //     {
-    //         if (quantity <= 0)
-    //         {
-    //             return;
-    //         }
-
-    //         var resource = GetResourceById(id);
-    //         if (resource != null)
-    //         {
-    //             resource.Quantity += quantity;
-    //             resource.UpdateAvailability();
-    //         }
-    //     }
-
-    //     //to book multiple resources at once
-    //     public bool BookMultipleResources(List<string> resourceIds, List<int> quantities)
-    //     {
-    //         if (resourceIds.Count != quantities.Count)
-    //             return false;
-
-    //         for (int i = 0; i < resourceIds.Count; i++)
-    //         {
-    //             if (!HasSufficientQuantity(resourceIds[i], quantities[i]))
-    //                 return false;
-    //         }
-
-    //         for (int i = 0; i < resourceIds.Count; i++)
-    //         {
-    //             Book(resourceIds[i], quantities[i]);
-    //         }
-
-    //         return true;
-    //     }
-
-    //     // Releases multiple resources at once
-    //     public void ReleaseMultipleResources(List<string> resourceIds, List<int> quantities)
-    //     {
-    //         for (int i = 0; i < resourceIds.Count && i < quantities.Count; i++)
-    //         {
-    //             Release(resourceIds[i], quantities[i]);
-    //         }
-    //     }
-
-    //     //Gets the current quantity available for a resource
-    //     public int GetAvailableQuantity(string id)
-    //     {
-    //         var resource = GetResourceById(id);
-    //         return (resource != null) ? resource.Quantity : 0;
-    //     }
-    //     //Returns a list of all unavailable resources
-    //     public List<Resource> GetUnavailableResources()
-    //     {
-    //         List<Resource> unavailableList = new List<Resource>();
-    //         for (int i = 0; i < resources.Count; i++)
-    //         {
-    //             Resource resource = resources[i];
-    //             if (!resource.IsAvailable || resource.Quantity <= 0)
-    //             {
-    //                 unavailableList.Add(resource);
-    //             }
-    //         }
-    //         return unavailableList;
-    //     }
-
-    // }
 }

@@ -16,10 +16,6 @@ namespace ExamBooking.BusinessLogic
                            string? newUsername = null, string? newPassword = null, string? newDescription = null);
 
         void DeleteAccount(ExamBookingContext context);
-
-        // void AddExam(Exam examToAdd);
-
-        // void RemoveExam(Exam examToRemove);
     }
 
 }
