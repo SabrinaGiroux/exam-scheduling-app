@@ -18,7 +18,10 @@ namespace ExamBooking.BusinessLogic
         public static string HashPassword(string password)
         {
             // Generate the salt 
-            byte[] salt = RandomNumberGenerator.GetBytes(saltSize);
+            byte[] salt = new byte[saltSize];
+            using (RNGCryptoServiceProvider rngCsp = new RNGCryptoServiceProvider()){
+                rngCsp.GetBytes(salt);
+            }
 
             // Get a hashed password using the salt, hash algorithm sha256, and a length of 32 characters
             byte[] hashedPassword = Rfc2898DeriveBytes.Pbkdf2(password, salt, iterations, HashAlgorithmName.SHA256, hashLength);
