@@ -174,6 +174,15 @@ namespace ExamBooking.BusinessLogic
                 }
             }
         }
+
+        public List<Exam> GetAllExams()
+        {
+            return _context.Exams
+                .Include(e => e.Attendees)
+                .Include(e => e.Room)
+                .ToList();
+        }
+
     }
 }
 
