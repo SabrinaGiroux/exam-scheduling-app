@@ -5,6 +5,7 @@ using Microsoft.EntityFrameworkCore;
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using ExamBooking.BusinessLogic.Users;
 
 
 namespace ExamBooking.Tests{
@@ -34,6 +35,28 @@ namespace ExamBooking.Tests{
 
             // Assert
             mockSet.Verify(m => m.Add(It.IsAny<Exam>()), Times.Once());
+            mockContext.Verify(m => m.SaveChanges(), Times.Once());
+        }
+        [TestMethod]
+        public void AddAttendee_ShouldAddStudentAndSaveChanges(){
+            // Arrange
+            var mockSet = new Mock<DbSet<Exam>>();
+            var mockContext = new Mock<ExamBookingContext>();
+            mockContext.Setup(m => m.Exams).Returns(mockSet.Object);
+    
+            var manager = new ExamManager(mockContext.Object);
+            var exam = new Exam(1, "Math", "Final", 
+                      DateTime.Now, DateTime.Now, DateTime.Now.AddHours(2), 
+                      1);
+            var student = new Student(1, "student1", "John", 20, "he/him", "my name is john", "123", "Compsci");
+
+            // Mock Find to return our exam
+            mockSet.Setup(m => m.Find(1)).Returns(exam);
+
+            // Act
+            manager.AddAttendee(1, student);
+
+            // Assert
             mockContext.Verify(m => m.SaveChanges(), Times.Once());
         }
     }
