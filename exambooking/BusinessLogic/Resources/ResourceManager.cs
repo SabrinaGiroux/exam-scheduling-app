@@ -135,5 +135,19 @@ namespace ExamBooking.BusinessLogic
 
             return newRoom;
         }
+
+        public List<Resource> GetResourcesSortedByQuantity()
+        {
+            return _context.Resources
+                .OrderByDescending(r => r.Quantity)
+                .ToList();
+        }
+
+        public List<Resource> FilterResourcesByCategory(string category)
+        {
+            return _context.Resources
+                .Where(r => r.Category.ToLower() == category.ToLower())
+                .ToList();
+        }
     }
 }
