@@ -8,9 +8,6 @@ namespace ExamBooking.Tests
     [TestClass]
     public class UserTests
     {
-        // Need mocking (mockUser) to test this part
-        private User testUser;
-
         /// Tests that updating a user's name correctly updates the value
         [TestMethod]
         public void UpdateProfile_UpdateName()

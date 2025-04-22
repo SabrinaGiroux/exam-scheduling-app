@@ -44,7 +44,30 @@ namespace ExamBooking.Tests
         [TestMethod]
         public void GetUserByUsername_ReturnCorrectUser()
         {
-            //!! TODO: Implement test case for retrieving user!!
+            // Arrange
+            var listData = new List<User>();
+
+            listData.Add(new Student(1032495, "user1439584", "name", 23, "prinouns", "descriptin", "Student", "password"));
+
+            var data = listData.AsQueryable();
+
+            var mockSet = new Mock<DbSet<User>>();
+            mockSet.As<IQueryable<User>>().Setup(m => m.Provider).Returns(data.Provider);
+            mockSet.As<IQueryable<User>>().Setup(m => m.Expression).Returns(data.Expression);
+            mockSet.As<IQueryable<User>>().Setup(m => m.ElementType).Returns(data.ElementType);
+            mockSet.As<IQueryable<User>>().Setup(m => m.GetEnumerator()).Returns(data.GetEnumerator());
+
+            var mockContext = new Mock<ExamBookingContext>();
+            mockContext.Setup(m => m.Users).Returns(mockSet.Object);
+            var service = new UserManager(mockContext.Object);
+            
+            // Act 
+            var user = service.GetUserByUsername("user1439584");
+
+            // Assert
+            Assert.AreEqual(1032495, user.UserID);
+            Assert.AreEqual("user1439584", user.Username);
+
         }
     }
 }
