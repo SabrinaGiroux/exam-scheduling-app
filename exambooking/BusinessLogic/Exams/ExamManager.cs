@@ -120,15 +120,32 @@ namespace ExamBooking.BusinessLogic
             return studentExams;
         }
 
-        public void AddAttendee(int examId, Student student)
-        {
-            var exam = _context.Exams.Include(e => e.Attendees).FirstOrDefault(e => e.ExamID == examId);
-            if (exam != null && !exam.Attendees.Any(u => u.UserID == student.UserID))
-            {
+        // public void AddAttendee(int examId, Student student)
+        // {
+        //     var exam = _context.Exams.Include(e => e.Attendees).FirstOrDefault(e => e.ExamID == examId);
+        //     if (exam != null && !exam.Attendees.Any(u => u.UserID == student.UserID))
+        //     {
+        //         exam.Attendees.Add(student);
+        //         _context.SaveChanges();
+        //     }
+        // }
+        public void AddAttendee(int examId, Student student){
+            var exam = _context.Exams.Find(examId); // Uses EF's Find method instead of LINQ
+
+            if (exam == null){
+                throw new ArgumentException("Exam not found");
+            }
+
+            if (exam.Attendees == null){
+                exam.Attendees = new List<Student>();
+            }
+
+            if (!exam.Attendees.Any(s => s.UserID == student.UserID)){
                 exam.Attendees.Add(student);
                 _context.SaveChanges();
             }
-        }
+        }   
+
 
         public void RemoveAttendee(int examId, Student user)
         {
