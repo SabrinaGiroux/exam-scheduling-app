@@ -1,10 +1,14 @@
-Microsoft Visual Studio Solution File, Format Version 12.00
+﻿Microsoft Visual Studio Solution File, Format Version 12.00
 # Visual Studio Version 17
 VisualStudioVersion = 17.5.2.0
 MinimumVisualStudioVersion = 10.0.40219.1
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "exambooking", "exambooking\exambooking.csproj", "{6EBA5812-EF6D-5AEA-5FE6-4DBB72304E79}"
-EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "exambookingtests", "exambookingtests\exambookingtests.csproj", "{003C7420-978F-8F7A-AF65-A9E8CC140D45}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "DawsonExamScheduler", "DawsonExamScheduler", "{7701F17D-ACB2-4E72-B5DA-A7263D1A9457}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Models", "Models", "{E7C48086-7BD9-4100-842E-7D5D52264191}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "exambooking", "DawsonExamScheduler\Models\exambooking\exambooking.csproj", "{C4045D50-74F8-455C-8A75-AE0F7E0B4243}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
@@ -20,11 +24,19 @@ Global
 		{003C7420-978F-8F7A-AF65-A9E8CC140D45}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{003C7420-978F-8F7A-AF65-A9E8CC140D45}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{003C7420-978F-8F7A-AF65-A9E8CC140D45}.Release|Any CPU.Build.0 = Release|Any CPU
+		{C4045D50-74F8-455C-8A75-AE0F7E0B4243}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{C4045D50-74F8-455C-8A75-AE0F7E0B4243}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{C4045D50-74F8-455C-8A75-AE0F7E0B4243}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{C4045D50-74F8-455C-8A75-AE0F7E0B4243}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
 	EndGlobalSection
 	GlobalSection(ExtensibilityGlobals) = postSolution
 		SolutionGuid = {E6A312FA-624D-4B3A-809D-757FABA3618B}
+	EndGlobalSection
+	GlobalSection(NestedProjects) = preSolution
+		{E7C48086-7BD9-4100-842E-7D5D52264191} = {7701F17D-ACB2-4E72-B5DA-A7263D1A9457}
+		{C4045D50-74F8-455C-8A75-AE0F7E0B4243} = {E7C48086-7BD9-4100-842E-7D5D52264191}
 	EndGlobalSection
 EndGlobal
