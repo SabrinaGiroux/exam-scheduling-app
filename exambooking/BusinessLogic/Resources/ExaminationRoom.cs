@@ -36,20 +36,15 @@ namespace ExamBooking.BusinessLogic
         /// 1.The resource is expired
         /// 2.The number of overlapping bookings reaches or exceeds the allowed maximum
         /// </summary>
-        public override bool IsAvailableDuring(DateTime startTime, DateTime endTime)
-        {
-            if (ExpiryDate < DateTime.Now)
-            {
+        public override bool IsAvailableDuring(DateTime startTime, DateTime endTime){
+            if (ExpiryDate < DateTime.Now){
                 return false;
             }
             int overlappingBookings = 0;
-            foreach (var booking in CurrentBookings)
-            {
-                if (booking.StartTime < endTime && booking.EndTime > startTime)
-                {
+            foreach (var booking in CurrentBookings){
+                if (booking.StartTime < endTime && booking.EndTime > startTime){
                     overlappingBookings++;
-                    if (overlappingBookings >= MaximumConcurrentUses)
-                    {
+                    if (overlappingBookings >= MaximumConcurrentUses){
                         return false;
                     }
                 }
