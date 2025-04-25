@@ -4,5 +4,34 @@
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
              mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
              x:Class="DawsonExamScheduler.Views.LoginView">
-  Welcome to Avalonia!
+
+    Welcome to Dawson Exam Scheduler!
+    <UserControl.DataContext>
+      <vm:LoginViewModel/>
+    </UserControl.DataContext>
+
+    <!-- display children vertically 
+          *StackPanel arranges child elements into a "single line" that can be oriented horizontally or vertically (from microsoft)-->
+    <StackPanel Margin="30" HorizontalAlignment="Center" VerticalAlignment="Center" Width="300">
+        
+        <!--username lable  -->
+        <TextBlock Text="Username"/>
+        <!--input field-->
+        <TextBox Text="{Binding Username}">
+
+        <!--password Label-->
+        <TextBlock Text="Password"/>
+        <!--input foeld-->
+        <TextBox PasswordChar="*" Text="{Binding Password}">
+
+      <!-- horizontally place login & register buttons-->
+      <StackPanel Orientation="Horizontal" Margin="10">
+          <Button Content="Login" Command="{Binding LoginCmd}" Margin="5"/>
+          <Button Content="Register" Command="{Binding RegisterCmd}" Margin="5"/>
+      </StackPanel>
+
+      <!--status message. ex) login successfully / Login failed -->
+      <TextBlock Text="{Binding StatusMsg}" Margin="15"/>
+
+    </StackPanel>
 </UserControl>
