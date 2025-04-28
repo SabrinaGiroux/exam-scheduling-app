@@ -7,13 +7,13 @@ using CommunityToolkit.Mvvm.Input;
 public partial class LoginViewModel : ViewModelBase
 {
     [ObservableProperty]
-    private string Username {get; }
+    private string _username;
     
     [ObservableProperty]
-    private string Password {get; }
+    private string _password;
 
     [ObservableProperty]
-    public string StatusMsg { get; set; }
+    public string _statusMsg;
 
     private readonly UserManager _userManager;
 
@@ -31,10 +31,10 @@ public partial class LoginViewModel : ViewModelBase
 
 
     [RelayCommand (CanExecute= nameof(CanExecuteLogin))]
-    public User LoginUser(){
+    private void LoginUser(){
         User currentUser = _userManager.Login(Username, Password);
         if (currentUser != null){
-            // Go to user dashboard
+            // Go to user dashboard and pass in user
             StatusMsg = $"{Username} succesfully logged in";
         }
         else {
@@ -44,7 +44,7 @@ public partial class LoginViewModel : ViewModelBase
 
     // In future, add CanExecuteRegister that checks for all parameters
     [RelayCommand (CanExecute= nameof(CanExecuteLogin))]
-    public void RegisterUser(){
+    private void RegisterUser(){
         // for now, only can register as student and uses set user id. user id should be automatically genereated
         bool success = _userManager.RegisterUser(50, Username, null, 0, null, "Student", Password);
 
