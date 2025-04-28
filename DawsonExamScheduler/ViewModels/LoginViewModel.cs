@@ -1,7 +1,8 @@
 namespace DawsonExamScheduler.ViewModels;
 using ExamBooking.BusinessLogic;
 using ExamBooking.BusinessLogic.Users;
-
+using CommunityToolkit.Mvvm.ComponentModel;
+using CommunityToolkit.Mvvm.Input;
 
 public partial class LoginViewModel : ViewModelBase
 {
