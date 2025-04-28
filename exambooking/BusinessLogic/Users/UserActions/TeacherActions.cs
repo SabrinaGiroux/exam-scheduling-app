@@ -49,89 +49,181 @@ namespace ExamBooking.BusinessLogic
             var exam = PromptExamSelection();
             if (exam == null) return;
 
-            bool adding = true;
-            while (adding)
+            while (ShouldContinueAdding())
+            {
+                var resource = CreateResourceFromInput();
+                if (resource != null)
+                {
+                    AddResourceToExam(exam, resource);
+                    NotifyResourceAdded(resource, exam);
+                }
+            }
+        //     var exam = PromptExamSelection();
+        //     if (exam == null) return;
+
+        //     bool adding = true;
+        //     while (adding)
+        //     {
+        //         Console.WriteLine("\n--- Add New Resource ---");
+        //         Console.Write("Name: ");
+        //         var name = Console.ReadLine();
+
+        //         Console.Write("Type (Reusable/Consumable): ");
+        //         var type = Console.ReadLine();
+
+        //         Console.Write("Quantity: ");
+        //         if (!int.TryParse(Console.ReadLine(), out int quantity) || quantity <= 0)
+        //         {
+        //             Console.WriteLine("Invalid quantity.");
+        //             continue;
+        //         }
+
+        //         Console.Write("Category: ");
+        //         var category = Console.ReadLine();
+
+        //         Console.Write("Capacity (leave blank if not applicable): ");
+        //         var capacityStr = Console.ReadLine();
+        //         int? capacity = string.IsNullOrWhiteSpace(capacityStr) ? null : int.Parse(capacityStr);
+
+        //         var expiry = PromptExpiryDate();
+
+        //         var resource = new GenericResource(name, type, quantity, true, category, capacity, expiry);
+        //         _resourceManager.AddResource(resource, _teacher);
+        //         _examManager.AddResourceToExam(exam.ExamID, resource);
+
+        //         Console.WriteLine($"Resource '{name}' added successfully to Exam {exam.EventTitle}.");
+
+        //         Console.Write("\nDo you want to add another resource? (y/n): ");
+        //         var response = Console.ReadLine()?.Trim().ToLower();
+        //         adding = (response == "y");
+        //     }
+        // }
+
+        // /// <summary>
+        // ///Updates an existing resource associated with a selected exam
+        // /// </summary>
+        // public void UpdateResourceForExam()
+        // {
+        //     var exam = PromptExamSelection();
+        //     if (exam == null) return;
+
+        //     var resources = _resourceManager.GetResourcesForExam(exam.ExamID);
+        //     if (resources.Count == 0)
+        //     {
+        //         Console.WriteLine("No resources found for this exam.");
+        //         return;
+        //     }
+
+        //     Console.Write("Enter ResourceID to update: ");
+        //     if (!int.TryParse(Console.ReadLine(), out int id))
+        //     {
+        //         Console.WriteLine("Invalid ID.");
+        //         return;
+        //     }
+
+        //     var res = resources.FirstOrDefault(r => r.ResourceID == id);
+        //     if (res == null)
+        //     {
+        //         Console.WriteLine("Resource not found in this exam.");
+        //         return;
+        //     }
+
+        //     Console.WriteLine("Leave field blank to keep existing value.");
+        //     Console.Write($"New name (current: {res.Name}): ");
+        //     var name = Console.ReadLine();
+        //     Console.Write($"New quantity (current: {res.Quantity}): ");
+        //     var qtyStr = Console.ReadLine();
+        //     Console.Write($"New capacity (current: {res.Capacity}): ");
+        //     var capStr = Console.ReadLine();
+
+        //     if (!string.IsNullOrWhiteSpace(name)) res.Name = name;
+        //     if (int.TryParse(qtyStr, out var newQty)) res.Quantity = newQty;
+        //     if (int.TryParse(capStr, out var newCap)) res.Capacity = newCap;
+
+        //     _resourceManager.UpdateResource(res);
+        //     Console.WriteLine("Resource updated.");
+        }
+        private bool ShouldContinueAdding()
+        {
+            Console.Write("\nAdd another resource? (y/n): ");
+            return Console.ReadLine()?.Trim().Equals("y", StringComparison.OrdinalIgnoreCase) ?? false;
+        }
+        private GenericResource? CreateResourceFromInput()
+        {
+            try
             {
                 Console.WriteLine("\n--- Add New Resource ---");
-                Console.Write("Name: ");
-                var name = Console.ReadLine();
-
-                Console.Write("Type (Reusable/Consumable): ");
-                var type = Console.ReadLine();
-
-                Console.Write("Quantity: ");
-                if (!int.TryParse(Console.ReadLine(), out int quantity) || quantity <= 0)
-                {
-                    Console.WriteLine("Invalid quantity.");
-                    continue;
-                }
-
-                Console.Write("Category: ");
-                var category = Console.ReadLine();
-
-                Console.Write("Capacity (leave blank if not applicable): ");
-                var capacityStr = Console.ReadLine();
-                int? capacity = string.IsNullOrWhiteSpace(capacityStr) ? null : int.Parse(capacityStr);
-
-                var expiry = PromptExpiryDate();
-
-                var resource = new GenericResource(name, type, quantity, true, category, capacity, expiry);
-                _resourceManager.AddResource(resource, _teacher);
-                _examManager.AddResourceToExam(exam.ExamID, resource);
-
-                Console.WriteLine($"Resource '{name}' added successfully to Exam {exam.EventTitle}.");
-
-                Console.Write("\nDo you want to add another resource? (y/n): ");
-                var response = Console.ReadLine()?.Trim().ToLower();
-                adding = (response == "y");
+                return new GenericResource(
+                        GetRequiredInput("Name: "),
+                        GetRequiredInput("Type (Reusable/Consumable): "),
+                        GetPositiveInteger("Quantity: "),
+                        true,
+                        GetRequiredInput("Category: "),
+                        GetOptionalInteger("Capacity (leave blank if not applicable): "),
+                        GetOptionalDate("Expiry date (yyyy-MM-dd or blank if none): ")
+                );
+            }
+            catch (InvalidOperationException ex)
+            {
+                Console.WriteLine($"Error: {ex.Message}");
+                return null;
             }
         }
-
-        /// <summary>
-        ///Updates an existing resource associated with a selected exam
-        /// </summary>
-        public void UpdateResourceForExam()
+        private string GetRequiredInput(string prompt)
         {
-            var exam = PromptExamSelection();
-            if (exam == null) return;
-
-            var resources = _resourceManager.GetResourcesForExam(exam.ExamID);
-            if (resources.Count == 0)
-            {
-                Console.WriteLine("No resources found for this exam.");
-                return;
-            }
-
-            Console.Write("Enter ResourceID to update: ");
-            if (!int.TryParse(Console.ReadLine(), out int id))
-            {
-                Console.WriteLine("Invalid ID.");
-                return;
-            }
-
-            var res = resources.FirstOrDefault(r => r.ResourceID == id);
-            if (res == null)
-            {
-                Console.WriteLine("Resource not found in this exam.");
-                return;
-            }
-
-            Console.WriteLine("Leave field blank to keep existing value.");
-            Console.Write($"New name (current: {res.Name}): ");
-            var name = Console.ReadLine();
-            Console.Write($"New quantity (current: {res.Quantity}): ");
-            var qtyStr = Console.ReadLine();
-            Console.Write($"New capacity (current: {res.Capacity}): ");
-            var capStr = Console.ReadLine();
-
-            if (!string.IsNullOrWhiteSpace(name)) res.Name = name;
-            if (int.TryParse(qtyStr, out var newQty)) res.Quantity = newQty;
-            if (int.TryParse(capStr, out var newCap)) res.Capacity = newCap;
-
-            _resourceManager.UpdateResource(res);
-            Console.WriteLine("Resource updated.");
+            Console.Write(prompt);
+            var input = Console.ReadLine()?.Trim();
+            return string.IsNullOrWhiteSpace(input) 
+                ? throw new InvalidOperationException("This field is required")
+                : input;
         }
 
+        private int GetPositiveInteger(string prompt)
+        {
+            while (true)
+            {
+                Console.Write(prompt);
+                if (int.TryParse(Console.ReadLine(), out int result) && result > 0)
+                    return result;
+                Console.WriteLine("Please enter a valid positive number.");
+            }
+        }
+
+        private int? GetOptionalInteger(string prompt)
+        {
+            Console.Write(prompt);
+            var input = Console.ReadLine()?.Trim();
+            return string.IsNullOrWhiteSpace(input) 
+            ? null 
+            : int.TryParse(input, out int result) ? result : null;
+        }
+
+        private DateTime GetOptionalDate(string prompt)
+        {
+            while (true)
+            {
+                Console.Write(prompt);
+                var input = Console.ReadLine()?.Trim();
+
+                if (string.IsNullOrWhiteSpace(input)) 
+                    return DateTime.Now;
+        
+                if (DateTime.TryParse(input, out DateTime result))
+                    return result;
+        
+                Console.WriteLine("Please enter a valid date (yyyy-MM-dd) or leave blank.");
+            }
+    
+        }
+        private void AddResourceToExam(Exam exam, GenericResource resource){
+            _resourceManager.AddResource(resource, _teacher);
+            _examManager.AddResourceToExam(exam.ExamID, resource);
+        }
+
+        private void NotifyResourceAdded(GenericResource resource, Exam exam)
+        {
+            Console.WriteLine($"Resource '{resource.Name}' added successfully to Exam {exam.EventTitle}.");
+        }
         /// <summary>
         /// removes a resource from a specific exam
         /// </summary>
@@ -194,7 +286,7 @@ namespace ExamBooking.BusinessLogic
         /// <summary>
         ///Updates a resource by ResourceID
         /// </summary>
-        public void UpdateResource()
+        public void UpdateResourceForExam()
         {
             Console.Write("Enter ResourceID to update: ");
             int id = int.Parse(Console.ReadLine());

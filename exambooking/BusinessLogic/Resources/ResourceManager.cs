@@ -99,41 +99,81 @@ namespace ExamBooking.BusinessLogic
         }
 
         // Prompts a teacher to input a new room via console input and creates it.    
-        public Resource? PromptSelectAvailableExamRoom(Teacher staff)
-        {
-            Console.WriteLine("You need to add a room for this specific exam you want to create.");
+        // public Resource? PromptSelectAvailableExamRoom(Teacher staff)
+        // {
+        //     Console.WriteLine("You need to add a room for this specific exam you want to create.");
+        //     Console.Write("Enter new room name: ");
+        //     string? name = Console.ReadLine();
+        //     Console.Write("Enter category (for example: Classroom, Lab, Gym): ");
+        //     string? category = Console.ReadLine();
+        //     Console.Write("Enter capacity: ");
+        //     int capacity = int.TryParse(Console.ReadLine(), out int rc) ? rc : 0;
+        //     Console.Write("Enter expiry date (yyyy-MM-dd): ");
+        //     DateTime expiry;
+        //     if (!DateTime.TryParse(Console.ReadLine(), out expiry)){
+        //         Console.WriteLine("Invalid input. Using 1 year from today.");
+        //         expiry = DateTime.UtcNow.AddYears(1);
+        //     }
+        //     var newRoom = new ExaminationRoom(
+        //         name,
+        //         "Reusable",
+        //         1,
+        //         true,
+        //         category,
+        //         capacity,
+        //         expiry
+        //     );
 
+        //     AddResource(newRoom, staff);
+        //     Console.WriteLine($"Room '{name}' added as a new exam room.");
+
+        //     return newRoom;
+        // }
+
+        public Resource? PromptSelectAvailableExamRoom(Teacher staff){
+            Console.WriteLine("You need to add a room for this specific exam you want to create.");
+    
+            var roomDetails = PromptRoomDetails();
+            if (roomDetails == null) return null;
+
+            var newRoom = CreateRoomResource(roomDetails.Value);
+            AddResource(newRoom, staff);
+    
+            Console.WriteLine($"Room '{newRoom.Name}' added as a new exam room.");
+            return newRoom;
+        }
+
+        private (string name, string category, int capacity, DateTime expiry)? PromptRoomDetails(){
             Console.Write("Enter new room name: ");
             string? name = Console.ReadLine();
+            if (string.IsNullOrWhiteSpace(name)) return null;
 
             Console.Write("Enter category (for example: Classroom, Lab, Gym): ");
             string? category = Console.ReadLine();
+            if (string.IsNullOrWhiteSpace(category)) return null;
 
             Console.Write("Enter capacity: ");
             int capacity = int.TryParse(Console.ReadLine(), out int rc) ? rc : 0;
 
             Console.Write("Enter expiry date (yyyy-MM-dd): ");
-            DateTime expiry;
-            if (!DateTime.TryParse(Console.ReadLine(), out expiry))
-            {
+            if (!DateTime.TryParse(Console.ReadLine(), out DateTime expiry)){
                 Console.WriteLine("Invalid input. Using 1 year from today.");
                 expiry = DateTime.UtcNow.AddYears(1);
             }
 
-            var newRoom = new ExaminationRoom(
-                name,
+            return (name, category, capacity, expiry);
+        }
+
+        private ExaminationRoom CreateRoomResource((string name, string category, int capacity, DateTime expiry) details){
+            return new ExaminationRoom(
+                details.name,
                 "Reusable",
                 1,
                 true,
-                category,
-                capacity,
-                expiry
+                details.category,
+                details.capacity,
+                details.expiry
             );
-
-            AddResource(newRoom, staff);
-            Console.WriteLine($"Room '{name}' added as a new exam room.");
-
-            return newRoom;
         }
 
         public List<Resource> GetResourcesSortedByQuantity()

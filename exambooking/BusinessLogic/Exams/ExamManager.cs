@@ -38,31 +38,55 @@ namespace ExamBooking.BusinessLogic
             Console.Write("Enter description: ");
             string? desc = Console.ReadLine();
 
-            Console.Write("Enter date (yyyy-MM-dd): ");
-            if (!DateTime.TryParse(Console.ReadLine(), out DateTime date))
-            {
-                Console.WriteLine("The entered date was incorrectly formatted.");
+            // Console.Write("Enter date (yyyy-MM-dd): ");
+            // if (!DateTime.TryParse(Console.ReadLine(), out DateTime date))
+            // {
+            //     Console.WriteLine("The entered date was incorrectly formatted.");
+            //     return null;
+            // }
+
+            // Console.Write("Enter start time (HH:mm): ");
+            // if (!TimeSpan.TryParse(Console.ReadLine(), out TimeSpan startTime))
+            // {
+            //     Console.WriteLine("The entered start time was incorrectly formatted.");
+            //     return null;
+            // }
+
+            // Console.Write("Enter end time (HH:mm): ");
+            // if (!TimeSpan.TryParse(Console.ReadLine(), out TimeSpan endTime))
+            // {
+            //     Console.WriteLine("The entered end time was incorrectly formatted.");
+            //     return null;
+            // }
+            if (!TryParseExamDateTime(out DateTime start, out DateTime end)){
                 return null;
             }
+            return (eid, title!, desc!, start, end);
+        }
 
+        private bool TryParseExamDateTime(out DateTime start, out DateTime end){
+            Console.Write("Enter date (yyyy-MM-dd): ");
+            if (!DateTime.TryParse(Console.ReadLine(), out DateTime date)){
+                Console.WriteLine("The entered date was incorrectly formatted.");
+                start = end = DateTime.MinValue;
+                return false;
+            }
             Console.Write("Enter start time (HH:mm): ");
-            if (!TimeSpan.TryParse(Console.ReadLine(), out TimeSpan startTime))
-            {
+            if (!TimeSpan.TryParse(Console.ReadLine(), out TimeSpan startTime)){
                 Console.WriteLine("The entered start time was incorrectly formatted.");
-                return null;
+                start = end = DateTime.MinValue;
+                return false;
             }
 
             Console.Write("Enter end time (HH:mm): ");
-            if (!TimeSpan.TryParse(Console.ReadLine(), out TimeSpan endTime))
-            {
+            if (!TimeSpan.TryParse(Console.ReadLine(), out TimeSpan endTime)){
                 Console.WriteLine("The entered end time was incorrectly formatted.");
-                return null;
+                start = end = DateTime.MinValue;
+                return false;
             }
-
-            DateTime start = date + startTime;
-            DateTime end = date + endTime;
-
-            return (eid, title!, desc!, start, end);
+            start = date + startTime;
+            end = date + endTime;
+            return true;
         }
 
         // Updates all properties of an existing exam with values from the given updated object
