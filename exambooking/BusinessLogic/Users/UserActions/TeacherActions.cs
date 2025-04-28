@@ -198,7 +198,7 @@ namespace ExamBooking.BusinessLogic
             : int.TryParse(input, out int result) ? result : null;
         }
 
-        private DateTime? GetOptionalDate(string prompt)
+        private DateTime GetOptionalDate(string prompt)
         {
             while (true)
             {
@@ -206,7 +206,7 @@ namespace ExamBooking.BusinessLogic
                 var input = Console.ReadLine()?.Trim();
 
                 if (string.IsNullOrWhiteSpace(input)) 
-                    return null;
+                    return DateTime.Now;
         
                 if (DateTime.TryParse(input, out DateTime result))
                     return result;
@@ -286,7 +286,7 @@ namespace ExamBooking.BusinessLogic
         /// <summary>
         ///Updates a resource by ResourceID
         /// </summary>
-        public void UpdateResource()
+        public void UpdateResourceForExam()
         {
             Console.Write("Enter ResourceID to update: ");
             int id = int.Parse(Console.ReadLine());
