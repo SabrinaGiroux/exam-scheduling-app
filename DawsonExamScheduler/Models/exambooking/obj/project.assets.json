@@ -3414,19 +3414,19 @@
     ]
   },
   "packageFolders": {
-    "/Users/sungeunkim/.nuget/packages/": {}
+    "C:\\Users\\Sunge\\.nuget\\packages\\": {}
   },
   "project": {
     "version": "1.0.0",
     "restore": {
-      "projectUniqueName": "/Users/sungeunkim/Documents/Dawson College/winter2025/Programming/Project/2025winter_csharp_project/exambooking/exambooking.csproj",
+      "projectUniqueName": "C:\\Users\\Sunge\\OneDrive\\Documents\\Comsci\\winter2025\\Programming\\Project\\2025winter_csharp_project\\DawsonExamScheduler\\Models\\exambooking\\exambooking.csproj",
       "projectName": "exambooking",
-      "projectPath": "/Users/sungeunkim/Documents/Dawson College/winter2025/Programming/Project/2025winter_csharp_project/exambooking/exambooking.csproj",
-      "packagesPath": "/Users/sungeunkim/.nuget/packages/",
-      "outputPath": "/Users/sungeunkim/Documents/Dawson College/winter2025/Programming/Project/2025winter_csharp_project/exambooking/obj/",
+      "projectPath": "C:\\Users\\Sunge\\OneDrive\\Documents\\Comsci\\winter2025\\Programming\\Project\\2025winter_csharp_project\\DawsonExamScheduler\\Models\\exambooking\\exambooking.csproj",
+      "packagesPath": "C:\\Users\\Sunge\\.nuget\\packages\\",
+      "outputPath": "C:\\Users\\Sunge\\OneDrive\\Documents\\Comsci\\winter2025\\Programming\\Project\\2025winter_csharp_project\\DawsonExamScheduler\\Models\\exambooking\\obj\\",
       "projectStyle": "PackageReference",
       "configFilePaths": [
-        "/Users/sungeunkim/.nuget/NuGet/NuGet.Config"
+        "C:\\Users\\Sunge\\AppData\\Roaming\\NuGet\\NuGet.Config"
       ],
       "originalTargetFrameworks": [
         "net8.0"
@@ -3494,7 +3494,7 @@
             "privateAssets": "all"
           }
         },
-        "runtimeIdentifierGraphPath": "/usr/local/share/dotnet/sdk/8.0.405/PortableRuntimeIdentifierGraph.json"
+        "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\8.0.405/PortableRuntimeIdentifierGraph.json"
       }
     }
   }
