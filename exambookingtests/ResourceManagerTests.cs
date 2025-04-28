@@ -65,7 +65,8 @@ namespace ExamBooking.Tests
                 new GenericResource("Pen", "Consumable", 10, true, "Stationery", null, DateTime.UtcNow),
                 new GenericResource("Desk", "Reusable", 3, true, "Furniture", 1, DateTime.UtcNow)
             }.AsQueryable();
-
+            // *AsQueryable method converts a normal List<T> into an IQueryable<T>, so this makes working with my DbSet<Resource>, and used to mock a queryable data source using in memory data, not the simple in memory list
+            
             var mockSet = new Mock<DbSet<Resource>>();
             mockSet.As<IQueryable<Resource>>().Setup(m => m.Provider).Returns(resources.Provider);
             mockSet.As<IQueryable<Resource>>().Setup(m => m.Expression).Returns(resources.Expression);
