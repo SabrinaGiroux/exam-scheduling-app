@@ -31,7 +31,7 @@ public partial class LoginViewModel : ViewModelBase
 
 
     [RelayCommand (CanExecute= nameof(CanExecuteLogin))]
-    private void LoginCmd(){
+    public void LoginCmd(){
         User currentUser = _userManager.Login(Username, Password);
         if (currentUser != null){
             // Go to user dashboard and pass in user
@@ -44,7 +44,7 @@ public partial class LoginViewModel : ViewModelBase
 
     // In future, add CanExecuteRegister that checks for all parameters
     [RelayCommand (CanExecute= nameof(CanExecuteLogin))]
-    private void RegisterCmd(){
+    public void RegisterCmd(){
         // for now, only can register as student and uses set user id. user id should be automatically genereated
         bool success = _userManager.RegisterUser(50, Username, null, 0, null, "Student", Password);
 
