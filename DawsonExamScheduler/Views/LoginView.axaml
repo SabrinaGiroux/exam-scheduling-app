@@ -4,11 +4,9 @@
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
              xmlns:vm="clr-namespace:DawsonExamScheduler.ViewModels" 
              mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
-             x:Class="DawsonExamScheduler.Views.LoginView">
+             x:Class="DawsonExamScheduler.Views.LoginView"
+             x:DataType="vm:LoginViewModel">
 
-    <UserControl.DataContext>
-      <vm:LoginViewModel/>
-    </UserControl.DataContext>
 
     <!-- display children vertically 
           *StackPanel arranges child elements into a "single line" that can be oriented horizontally or vertically (from microsoft)-->
