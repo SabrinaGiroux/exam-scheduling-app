@@ -30,6 +30,8 @@
   </ItemGroup>
 
   <ItemGroup>
-    <ProjectReference Include="Models\exambooking\exambooking.csproj" />
+    <ProjectReference Include="..\exambooking\exambooking.csproj" />
   </ItemGroup>
+
+
 </Project>
