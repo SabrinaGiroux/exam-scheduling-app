@@ -32,8 +32,6 @@ public partial class LoginViewModel : ViewModelBase
 
     public ReactiveCommand<Unit, Unit> Login { get; }
 
-    public ReactiveCommand<Unit, Unit> Register { get; }
-
     public LoginViewModel(UserManager userManager){
         _userManager = userManager;
 
@@ -43,26 +41,11 @@ public partial class LoginViewModel : ViewModelBase
             x => !string.IsNullOrWhiteSpace(x));
 
         //Create the command to bind to the login and register buttons. Enable it only when loginEnabled is set to true.
-            Login = ReactiveCommand.Create(() => {LoginUser();}, loginEnabled);
-            Register = ReactiveCommand.Create(() => {RegisterUser();}, loginEnabled); 
+        Login = ReactiveCommand.Create(() => {LoginUser();}, loginEnabled);
     }
 
     public User? LoginUser(){
         User currentUser = _userManager.Login(Username, Password);
         return currentUser;
-    } 
-
-    // In future, add CanExecuteRegister that checks for all parameters
-    public void RegisterUser(){
-        // for now, only can register as student and uses set user id. user id should be automatically genereated
-        bool success = _userManager.RegisterUser(50, Username, null, 0, null, "Student", Password);
-
-        if (success){
-            // change message on login view
-            StatusMsg = $"{Username} has been registered";
-        }
-        else {
-            StatusMsg = $"Error: Could not register";
-        }
     } 
 }

@@ -29,7 +29,7 @@ namespace DawsonExamScheduler.ViewModels {
             }  
             
             private void ShowLogin(){
-                LoginViewModel vm = new LoginViewModel();
+                LoginViewModel vm = new LoginViewModel(_userManager);
                 vm.Login.Subscribe(_ => { PrepareMainPage(vm.LoginUser()); });
                 Content = vm;
             }

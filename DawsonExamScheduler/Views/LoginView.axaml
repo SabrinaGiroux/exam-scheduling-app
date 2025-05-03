@@ -21,7 +21,6 @@
       <!-- horizontally place login & register buttons-->
       <StackPanel Orientation="Horizontal" Margin="10">
           <Button Content="Login" Command="{Binding Login}" Margin="5"/>
-          <Button Content="Register" Command="{Binding Register}" Margin="5"/>
       </StackPanel>
 
       <!--status message. ex) login successfully / Login failed -->
