@@ -7,33 +7,31 @@ using System.Reactive;
 public partial class LoginViewModel : ViewModelBase
 {
 
-    private string _username;
-    private string _password;
-    private string _statusMsg;
+    private string _username = "";
+    private string _password = "";
+    private string _statusMsg = "";
+
 
     public string Username
     {
         get => _username;
-        private set => this.RaiseAndSetIfChanged(ref _username, value);
+        set => this.RaiseAndSetIfChanged(ref _username, value);
     }
 
     public string Password
     {
         get => _password;
-        private set => this.RaiseAndSetIfChanged(ref _password, value);
+        set => this.RaiseAndSetIfChanged(ref _password, value);
     }
     public string StatusMsg
     {
         get => _statusMsg;
-        private set => this.RaiseAndSetIfChanged(ref _statusMsg, value);
+        set => this.RaiseAndSetIfChanged(ref _statusMsg, value);
     }
 
     private readonly UserManager _userManager;
 
     public ReactiveCommand<Unit, Unit> Login { get; }
-
-    public ReactiveCommand<Unit, Unit> Register { get; }
-
 
     public LoginViewModel(UserManager userManager)
     {
@@ -45,15 +43,38 @@ public partial class LoginViewModel : ViewModelBase
             x => !string.IsNullOrWhiteSpace(x));
 
         //Create the command to bind to the login and register buttons. Enable it only when loginEnabled is set to true.
-        Login = ReactiveCommand.Create(() => { LoginUser(); }, loginEnabled);
-
-        Register = ReactiveCommand.Create(() => { RegisterUser(); }, loginEnabled);
+        Login = ReactiveCommand.Create(() =>
+        {
+            try
+            {
+                var user = LoginUser();
+                if (user != null)
+                {
+                    Console.WriteLine($"Logged in as {user.Username}");
+                    // TODO: Navigate to next screen
+                }
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine($"Login error: {ex.Message}");
+                StatusMsg = $"Error: {ex.Message}";
+            }
+        }, loginEnabled);
 
     }
 
     public User? LoginUser()
     {
-        User currentUser = _userManager.Login(Username, Password);
-        return currentUser;
+        var user = _userManager.Login(Username, Password);
+        if (user != null)
+        {
+            StatusMsg = $"Login successful! Welcome, {user.Name} ({user.GetType().Name})";
+            return user;
+        }
+        else
+        {
+            StatusMsg = "Login failed. Check your username or password.";
+            return null;
+        }
     }
 }
