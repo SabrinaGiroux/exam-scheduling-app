@@ -17,12 +17,12 @@ public partial class LoginViewModel : ViewModelBase
         private set => this.RaiseAndSetIfChanged(ref _username, value);
     }
 
-    public string Password 
+    public string Password
     {
         get => _password;
         private set => this.RaiseAndSetIfChanged(ref _password, value);
     }
-    public string StatusMsg 
+    public string StatusMsg
     {
         get => _statusMsg;
         private set => this.RaiseAndSetIfChanged(ref _statusMsg, value);
@@ -32,7 +32,11 @@ public partial class LoginViewModel : ViewModelBase
 
     public ReactiveCommand<Unit, Unit> Login { get; }
 
-    public LoginViewModel(UserManager userManager){
+    public ReactiveCommand<Unit, Unit> Register { get; }
+
+
+    public LoginViewModel(UserManager userManager)
+    {
         _userManager = userManager;
 
         //Enable the register button only when the user has entered a valid username
@@ -41,11 +45,15 @@ public partial class LoginViewModel : ViewModelBase
             x => !string.IsNullOrWhiteSpace(x));
 
         //Create the command to bind to the login and register buttons. Enable it only when loginEnabled is set to true.
-        Login = ReactiveCommand.Create(() => {LoginUser();}, loginEnabled);
+        Login = ReactiveCommand.Create(() => { LoginUser(); }, loginEnabled);
+
+        Register = ReactiveCommand.Create(() => { RegisterUser(); }, loginEnabled);
+
     }
 
-    public User? LoginUser(){
+    public User? LoginUser()
+    {
         User currentUser = _userManager.Login(Username, Password);
         return currentUser;
-    } 
+    }
 }
