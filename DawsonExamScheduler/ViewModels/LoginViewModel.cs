@@ -1,0 +1,51 @@
+namespace DawsonExamScheduler.ViewModels;
+using ExamBooking.BusinessLogic;
+using ExamBooking.BusinessLogic.Users;
+using ReactiveUI;
+using System.Reactive;
+
+public partial class LoginViewModel : ViewModelBase
+{
+
+    private string _username;
+    private string _password;
+    private string _statusMsg;
+
+    public string Username
+    {
+        get => _username;
+        private set => this.RaiseAndSetIfChanged(ref _username, value);
+    }
+
+    public string Password 
+    {
+        get => _password;
+        private set => this.RaiseAndSetIfChanged(ref _password, value);
+    }
+    public string StatusMsg 
+    {
+        get => _statusMsg;
+        private set => this.RaiseAndSetIfChanged(ref _statusMsg, value);
+    }
+
+    private readonly UserManager _userManager;
+
+    public ReactiveCommand<Unit, Unit> Login { get; }
+
+    public LoginViewModel(UserManager userManager){
+        _userManager = userManager;
+
+        //Enable the register button only when the user has entered a valid username
+        var loginEnabled = this.WhenAnyValue(
+            x => x.Username,
+            x => !string.IsNullOrWhiteSpace(x));
+
+        //Create the command to bind to the login and register buttons. Enable it only when loginEnabled is set to true.
+        Login = ReactiveCommand.Create(() => {LoginUser();}, loginEnabled);
+    }
+
+    public User? LoginUser(){
+        User currentUser = _userManager.Login(Username, Password);
+        return currentUser;
+    } 
+}
