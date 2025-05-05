@@ -20,7 +20,7 @@
   </ItemGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\DawsonExamScheduler\Models\exambooking\exambooking.csproj" />
+    <ProjectReference Include="..\exambooking\exambooking.csproj" />
   </ItemGroup>
 
 </Project>
