@@ -1,59 +1,80 @@
 namespace DawsonExamScheduler.ViewModels;
 using ExamBooking.BusinessLogic;
 using ExamBooking.BusinessLogic.Users;
-using CommunityToolkit.Mvvm.ComponentModel;
-using CommunityToolkit.Mvvm.Input;
+using ReactiveUI;
+using System.Reactive;
 
 public partial class LoginViewModel : ViewModelBase
 {
-    [ObservableProperty]
-    private string _username;
-    
-    [ObservableProperty]
-    private string _password;
 
-    [ObservableProperty]
-    public string _statusMsg;
+    private string _username = "";
+    private string _password = "";
+    private string _statusMsg = "";
+
+
+    public string Username
+    {
+        get => _username;
+        set => this.RaiseAndSetIfChanged(ref _username, value);
+    }
+
+    public string Password
+    {
+        get => _password;
+        set => this.RaiseAndSetIfChanged(ref _password, value);
+    }
+    public string StatusMsg
+    {
+        get => _statusMsg;
+        set => this.RaiseAndSetIfChanged(ref _statusMsg, value);
+    }
 
     private readonly UserManager _userManager;
 
-    public LoginViewModel(UserManager userManager){
-        _userManager = userManager;
-    }
+    public ReactiveCommand<Unit, Unit> Login { get; }
 
-
-
-    // Checks to make sure username and password are both filled in before executing
-    private bool CanExecuteLogin()
+    public LoginViewModel(UserManager userManager)
     {
-        return !string.IsNullOrEmpty(Username) && !string.IsNullOrEmpty(Password);
+        _userManager = userManager;
+
+        //Enable the register button only when the user has entered a valid username
+        var loginEnabled = this.WhenAnyValue(
+            x => x.Username,
+            x => !string.IsNullOrWhiteSpace(x));
+
+        //Create the command to bind to the login and register buttons. Enable it only when loginEnabled is set to true.
+        Login = ReactiveCommand.Create(() =>
+        {
+            try
+            {
+                var user = LoginUser();
+                if (user != null)
+                {
+                    Console.WriteLine($"Logged in as {user.Username}");
+                    // TODO: Navigate to next screen
+                }
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine($"Login error: {ex.Message}");
+                StatusMsg = $"Error: {ex.Message}";
+            }
+        }, loginEnabled);
+
     }
 
-
-    [RelayCommand (CanExecute= nameof(CanExecuteLogin))]
-    public void LoginCmd(){
-        User currentUser = _userManager.Login(Username, Password);
-        if (currentUser != null){
-            // Go to user dashboard and pass in user
-            StatusMsg = $"{Username} succesfully logged in";
+    public User? LoginUser()
+    {
+        var user = _userManager.Login(Username, Password);
+        if (user != null)
+        {
+            StatusMsg = $"Login successful! Welcome, {user.Name} ({user.GetType().Name})";
+            return user;
         }
-        else {
-            StatusMsg = $"Error: Could not login {Username}";
+        else
+        {
+            StatusMsg = "Login failed. Check your username or password.";
+            return null;
         }
-    } 
-
-    // In future, add CanExecuteRegister that checks for all parameters
-    [RelayCommand (CanExecute= nameof(CanExecuteLogin))]
-    public void RegisterCmd(){
-        // for now, only can register as student and uses set user id. user id should be automatically genereated
-        bool success = _userManager.RegisterUser(50, Username, null, 0, null, "Student", Password);
-
-        if (success){
-            // change message on login view
-            StatusMsg = $"{Username} has been registered";
-        }
-        else {
-            StatusMsg = $"Error: Could not register";
-        }
-    } 
+    }
 }

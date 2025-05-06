@@ -19,22 +19,19 @@ namespace ExamBooking.BusinessLogic
         }
 
         // Registers a new user as a Student or Teacher if the username or ID is not already taken
-        public bool RegisterUser(int userID, string username, string name, int age, string pronouns, string role, string password)
+        public bool RegisterUser(int userID, string username, string name, int age, string pronouns, string role, string password, string programOrHours)
         {
             if (_context.Users.Any(u => u.UserID == userID || u.Username == username))
                 return false;
 
-            User? newUser = CreateUser(userID, username, name, age, pronouns, role, password);
+            User? newUser = CreateUser(userID, username, name, age, pronouns, role, password, programOrHours);
 
             if (newUser == null)
-            {
                 return false;
-            }
 
             _context.Users.Add(newUser);
             _context.SaveChanges();
             return true;
-
         }
 
         /// <summary>
@@ -60,7 +57,7 @@ namespace ExamBooking.BusinessLogic
         /// <summary>
         /// Creates a user instance (Student or Teacher) based on the provided role
         /// </summary>
-        internal User? CreateUser(int userID, string username, string name, int age, string pronouns, string role, string password)
+        internal User? CreateUser(int userID, string username, string name, int age, string pronouns, string role, string password, string programOrHours)
         {
             // Hash the user's input password
             string hashedPassword = PasswordAuthenticator.HashPassword(password);
@@ -70,31 +67,24 @@ namespace ExamBooking.BusinessLogic
             // Create a new user based on if they are a student, teacher, or admin
             if (role == "Student")
             {
-                Console.Write("Please enter your program: ");
-                string? program = Console.ReadLine();
-
-                if (program != null)
+                if (!string.IsNullOrWhiteSpace(programOrHours))
                 {
-                    newUser = new Student(userID, username, name, age, pronouns, "", hashedPassword, program);
+                    newUser = new Student(userID, username, name, age, pronouns, "", hashedPassword, programOrHours);
                 }
             }
             else if (role == "Teacher")
             {
-                Console.Write("Please enter your working hours (seperated by commas): ");
-                string? workingHoursInput = Console.ReadLine();
-
-                if (workingHoursInput == null || !workingHoursInput.Contains("-"))
+                if (!string.IsNullOrWhiteSpace(programOrHours) && programOrHours.Contains("-"))
                 {
-                    return null;
+                    string[] workingHours = programOrHours.Split(",");
+                    newUser = new Teacher(userID, username, name, age, pronouns, workingHours, hashedPassword);
                 }
-
-                string[] workingHours = workingHoursInput.Split(",");
-
-                newUser = new Teacher(userID, username, name, age, pronouns, workingHours, hashedPassword);
             }
 
             return newUser;
         }
+
+
 
         // / <summary>
         // / Updates a user's profile info in the database

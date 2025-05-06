@@ -1,0 +1,20 @@
+namespace DawsonExamScheduler.ViewModels;
+
+using ExamBooking.BusinessLogic;
+using ExamBooking.BusinessLogic.Users;
+using ReactiveUI;
+using System.Reactive;
+
+public class DashboardViewModel : ViewModelBase
+{
+    public string WelcomeMessage { get; } = "Welcome to your Dashboard!";
+    public ReactiveCommand<Unit, Unit> GoBackCommand { get; }
+
+    public DashboardViewModel()
+    {
+        GoBackCommand = ReactiveCommand.Create(() =>
+        {
+            Console.WriteLine("Back button pressed.");
+        });
+    }
+}
