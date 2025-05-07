@@ -95,5 +95,16 @@ namespace DawsonExamScheduler.ViewModels
             Console.WriteLine($"Navigating to Dashboard for user {u.Username}");
             Content = new DashboardViewModel();
         }
+
+
+        public void ShowExamDetails(){
+            Content = new ExamViewModel()
+        }
+
+         public void ShowExamList(){
+            var vm = new ExamViewModel()
+            
+
+        }
     }
 }
