@@ -7,9 +7,10 @@ using System.Reactive;
 
 public class ExamViewModel : ViewModelBase
 {
+    private Exam _exam;
 
-    public ExamViewModel()
+    public ExamViewModel(Exam exam)
     {
-
+        _exam = exam;
     }
 }
