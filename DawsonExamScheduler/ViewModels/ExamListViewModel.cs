@@ -17,13 +17,13 @@ public class ExamListViewModel : ViewModelBase
     // }
 
     public string ExamMsg;
-    public ReactiveCommand<Unit, Unit> ViewExam { get; }
+    public ReactiveCommand<Unit, Unit> ViewCreateExam { get; }
 
     public ExamListViewModel(List<Exam> exams, string examMsg)
     {
         _exams = new ObservableCollection<Exam>(exams);
         ExamMsg = examMsg;
 
-        ViewExam = ReactiveCommand.Create(()=> {});
+        ViewCreateExam = ReactiveCommand.Create(()=> {});
     }
 }

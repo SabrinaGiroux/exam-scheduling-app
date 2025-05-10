@@ -6,8 +6,9 @@
              x:Class="DawsonExamScheduler.Views.ExamListView">
   
     <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center">
-        <TextBlock Text="Here are {Binding ExamMsg}" FontSize="20" HorizontalAlignment="Center" />
+        <TextBlock Text="Exam List View" FontSize="20" HorizontalAlignment="Center" />
+        <TextBlock Text="{Binding ExamMsg}" FontSize="20" HorizontalAlignment="Center" />
         <ListBox ItemsSource="{Binding Exams}" />
-        <Button Content="ExamView" Command="{Binding ViewExam}" Margin="10" />
+        <Button Content="Create a new Exam" Command="{Binding ViewCreateExam}" Margin="10" />
     </StackPanel>
 </UserControl>
