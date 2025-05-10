@@ -41,13 +41,8 @@ namespace ExamBooking.BusinessLogic.Users
         /// <summary>
         /// Constructor to initialize user attributes
         /// </summary>
-        public User(int userID, string username, string name, int age, string pronouns, string description, string role, string password)
+        public User(string username, string name, int age, string pronouns, string description, string role, string password)
         {
-            // Validation for properties to throw ArgumentException, not returning error
-            if (userID < 0)
-            {
-                throw new ArgumentException("User ID cannot be negative");
-            }
             if (string.IsNullOrWhiteSpace(username))
             {
                 throw new ArgumentException("Username cannot be empty.");
@@ -61,7 +56,6 @@ namespace ExamBooking.BusinessLogic.Users
                 throw new ArgumentException("Age cannot be negative");
             }
 
-            this.UserID = userID;
             this.Username = username;
             this.Name = name;
             this.Age = age;

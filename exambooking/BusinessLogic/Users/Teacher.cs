@@ -20,8 +20,8 @@ namespace ExamBooking.BusinessLogic.Users
         public Teacher() { }
 
         // Constructor for creating a teacher with specified properties.
-        public Teacher(int userID, string username, string name, int age, string pronouns, string[] workingHours, string hashedPassword)
-            : base(userID, username, name, age, pronouns, "", "Teacher", hashedPassword)
+        public Teacher(string username, string name, int age, string pronouns, string[] workingHours, string hashedPassword)
+            : base(username, name, age, pronouns, "", "Teacher", hashedPassword)
         {
             this.WorkingHours = string.Join(",", workingHours);
         }
