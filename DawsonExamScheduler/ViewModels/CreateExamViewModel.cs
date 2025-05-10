@@ -4,6 +4,7 @@ using ExamBooking.BusinessLogic;
 using ExamBooking.BusinessLogic.Users;
 using ReactiveUI;
 using System.Reactive;
+using System.Collections.ObjectModel;
 
 public class CreateExamViewModel : ViewModelBase
 {
@@ -15,7 +16,7 @@ public class CreateExamViewModel : ViewModelBase
     private TimeSpan _startTime;
     private TimeSpan _endTime;
     private int _teacherId;
-    private int _roomId;
+    private Resource _selectedRoom;
 
     private string _errorMsg;
 
@@ -44,10 +45,10 @@ public class CreateExamViewModel : ViewModelBase
         get => _endTime;
         set => this.RaiseAndSetIfChanged(ref _endTime, value);
     }
-    public int RoomID
+    public Resource SelectedRoom
     {
-        get => _roomId;
-        set => this.RaiseAndSetIfChanged(ref _roomId, value);
+        get => _selectedRoom;
+        set => this.RaiseAndSetIfChanged(ref _selectedRoom, value);
     }
     public string ErrorMsg
     {
@@ -55,23 +56,33 @@ public class CreateExamViewModel : ViewModelBase
         set => this.RaiseAndSetIfChanged(ref _errorMsg, value);
     }
 
+    // List of rooms the teacher can pick
+    public ObservableCollection<Resource> ExamRooms { get; set;}
+
     // Command to create exam
     public ReactiveCommand<Unit, Unit> CreateExam { get; }
 
     private ExamManager _examManager; 
+    private ResourceManager _resourceManager;
 
-    public CreateExamViewModel(ExamManager examManager, User teacher)
+    public CreateExamViewModel(ExamManager examManager, ResourceManager resourceManager, User teacher)
     {
+        // Set teacherid, exam manager, and resource manager
         _teacherId = teacher.UserID;
         _examManager = examManager;
-        ErrorMsg = "Error:";
+        _resourceManager = resourceManager;
 
-        // For testing, setting to one room created manually
-        _roomId = 1;
+        // Get list of rooms available -- TODO!! this should be a seperate page after choosing exam details!!
+        // For now, start time and end time are manually entered from today to five years
+        ExamRooms =  new ObservableCollection<Resource>(_resourceManager.GetAvailableRooms(DateTime.Today, DateTime.Today.AddYears(5)));
 
+        // Setup create exam command
         var addExamEnabled = this.WhenAnyValue(
             x => x.Title,
-            x => !string.IsNullOrWhiteSpace(x));
+            x => x.Description,
+            (title, description) => 
+                !string.IsNullOrWhiteSpace(title) && 
+                !string.IsNullOrWhiteSpace(description));
 
         CreateExam = ReactiveCommand.Create(() => {}, addExamEnabled);
     }
@@ -85,9 +96,12 @@ public class CreateExamViewModel : ViewModelBase
         DateTime endDateTime = _date + _endTime;
 
         // Create and exam and add it to the database
-        Exam newExam = new Exam(_title, _description, _date, startDateTime, endDateTime, _teacherId, _roomId);
+        Exam newExam = new Exam(_title, _description, _date, startDateTime, endDateTime, _teacherId, _selectedRoom.ResourceID);
+        
+        // Add room and exam to database
+        newExam.ProvidedResources.Add(SelectedRoom);
         string addedExam = _examManager.CreateExam(newExam);
-
+        
         if (addedExam != null){
             ErrorMsg = addedExam;
             return false;
