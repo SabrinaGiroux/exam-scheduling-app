@@ -80,9 +80,17 @@ public class CreateExamViewModel : ViewModelBase
         var addExamEnabled = this.WhenAnyValue(
             x => x.Title,
             x => x.Description,
-            (title, description) => 
+            x => x.Date,
+            x => x.StartTime,
+            x => x.EndTime,
+            x => x.SelectedRoom,
+            (title, description, date, start, end, room) => 
                 !string.IsNullOrWhiteSpace(title) && 
-                !string.IsNullOrWhiteSpace(description));
+                !string.IsNullOrWhiteSpace(description) && 
+                date != null &&
+                start != null &&
+                end != null &&
+                room != null);
 
         CreateExam = ReactiveCommand.Create(() => {}, addExamEnabled);
     }
@@ -90,7 +98,6 @@ public class CreateExamViewModel : ViewModelBase
 
 
     public bool AddNewExam(){
-
         // Get datetime for startTime and endTime
         DateTime startDateTime = _date + _startTime;
         DateTime endDateTime = _date + _endTime;
