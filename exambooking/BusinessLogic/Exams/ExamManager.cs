@@ -17,16 +17,23 @@ namespace ExamBooking.BusinessLogic
         }
 
         // Creates a new exam and saves it to the db.
-        public bool CreateExam(Exam newExam)
+        public string? CreateExam(Exam newExam)
         {
             try {
                 _context.Exams.Add(newExam);
                 _context.SaveChanges();
-                return true;
+                return null;
             }
             catch(Exception e) {
-                Console.Write(e.Message);
-                return false;
+                Exception? innerException = e.InnerException;
+                if (innerException == null) {
+                    return e.Message;
+                }
+                else {
+                    Console.WriteLine(innerException.Message);
+                    return innerException.Message;
+                }
+               
             }
             
         }
