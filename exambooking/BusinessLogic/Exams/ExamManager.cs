@@ -17,10 +17,18 @@ namespace ExamBooking.BusinessLogic
         }
 
         // Creates a new exam and saves it to the db.
-        public void CreateExam(Exam newExam)
+        public bool CreateExam(Exam newExam)
         {
-            _context.Exams.Add(newExam);
-            _context.SaveChanges();
+            try {
+                _context.Exams.Add(newExam);
+                _context.SaveChanges();
+                return true;
+            }
+            catch(Exception e) {
+                Console.Write(e.Message);
+                return false;
+            }
+            
         }
 
         // Prompts the user for exam info through console input and returns the values
@@ -97,13 +105,13 @@ namespace ExamBooking.BusinessLogic
         }
 
         // Returns a string summary of all exams, or a message if no exams exist.
-        public string ViewAllExams()
+        public List<Exam> ViewAllExams()
         {
             var exams = _context.Exams.Include(e => e.Attendees).ToList();
             if (exams.Count == 0)
-                return "There are no exams.";
+                return [];
 
-            return string.Join("\n\n", exams.Select(e => e.ToString()));
+            return exams;
         }
 
         // Returns exams assigned to a specific teacher within a date range    
