@@ -18,6 +18,7 @@
         <!-- Buttons -->
         <StackPanel Orientation="Horizontal" Margin="10">
             <Button Content="Login" Command="{Binding Login}" Margin="5" />
+            <Button Content="Back" Command="{Binding BackCommand}" Margin="5"/>
         </StackPanel>
 
         <!-- Status message -->
