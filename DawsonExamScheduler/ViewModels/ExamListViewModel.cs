@@ -8,22 +8,30 @@ using System.Collections.ObjectModel;
 public class ExamListViewModel : ViewModelBase
 {
 
-    public ObservableCollection<Exam> _exams;
+    public ObservableCollection<Exam> Exams {get; set;}
+    private string _examMsg;
 
-    // public string Exams
-    // {
-    //     get => _exams;
-    //     set => this.RaiseAndSetIfChanged(ref _exams, value);
-    // }
+    private Exam _selectedExam;
 
-    public string ExamMsg;
+    public Exam SelectedExam
+    {
+        get => _selectedExam;
+        set => this.RaiseAndSetIfChanged(ref _selectedExam, value);
+    }
+    public string ExamMsg
+    {
+        get => _examMsg;
+        set => this.RaiseAndSetIfChanged(ref _examMsg, value);
+    }
     public ReactiveCommand<Unit, Unit> ViewCreateExam { get; }
+    public ReactiveCommand<Unit, Unit> ViewExamDetails { get; }
 
     public ExamListViewModel(List<Exam> exams, string examMsg)
     {
-        _exams = new ObservableCollection<Exam>(exams);
+        Exams = new ObservableCollection<Exam>(exams);
         ExamMsg = examMsg;
 
         ViewCreateExam = ReactiveCommand.Create(()=> {});
+        ViewExamDetails = ReactiveCommand.Create(()=> {});
     }
 }
