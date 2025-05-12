@@ -72,6 +72,7 @@ namespace DawsonExamScheduler.ViewModels
                     vm.StatusMsg = $"Error: {ex.Message}";
                 }
             });
+            vm.BackRequested.Subscribe(_ => ShowWelcome());
             Content = vm;
         }
 
@@ -93,7 +94,15 @@ namespace DawsonExamScheduler.ViewModels
 
             LoggedInUser = u;
             Console.WriteLine($"Navigating to Dashboard for user {u.Username}");
-            Content = new DashboardViewModel();
+
+            var dashboardVM = new DashboardViewModel();
+            dashboardVM.BackRequested.Subscribe(_ =>
+            {
+                Console.WriteLine("BackRequested from Dashboard");
+                ShowWelcome();
+            });
+
+            Content = dashboardVM;
         }
     }
 }
