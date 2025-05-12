@@ -4,6 +4,8 @@
 
     <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center">
         <TextBlock Text="{Binding WelcomeMessage}" FontSize="20" HorizontalAlignment="Center" />
-        <Button Content="Back to Home" Command="{Binding GoBackCommand}" Margin="10" />
+        <Button Content="Log Out" Command="{Binding LogoutCommand}" Width="200" Margin="10" />
+        <Button Content="Edit My Account" Command="{Binding EditCommand}" Width="200" Margin="10" />
+        <Button Content="Delete My Account" Command="{Binding DeleteCommand}" Width="200" Margin="10" />
     </StackPanel>
 </UserControl>
