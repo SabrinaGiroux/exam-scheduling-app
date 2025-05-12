@@ -11,6 +11,7 @@ public class EditAccountViewModel : ViewModelBase
     private string _username = "";
     private string _pronouns = "";
     private string _description = "";
+    private string _newPassword = "";
     private int _age;
 
     private readonly User _user;
@@ -29,25 +30,26 @@ public class EditAccountViewModel : ViewModelBase
         get => _name;
         set => this.RaiseAndSetIfChanged(ref _name, value);
     }
-
     public string Username
     {
         get => _username;
         set => this.RaiseAndSetIfChanged(ref _username, value);
     }
-
     public string Pronouns
     {
         get => _pronouns;
         set => this.RaiseAndSetIfChanged(ref _pronouns, value);
     }
-
     public string Description
     {
         get => _description;
         set => this.RaiseAndSetIfChanged(ref _description, value);
     }
-
+    public string NewPassword
+    {
+        get => _newPassword;
+        set => this.RaiseAndSetIfChanged(ref _newPassword, value);
+    }
     public int Age
     {
         get => _age;
@@ -58,7 +60,7 @@ public class EditAccountViewModel : ViewModelBase
     {
         _user = user;
 
-        // Load existing info
+        // prefill fields wit current user info
         _name = user.Name;
         _username = user.Username;
         _pronouns = user.Pronouns;
@@ -67,7 +69,16 @@ public class EditAccountViewModel : ViewModelBase
 
         SaveChangesCommand = ReactiveCommand.Create(() =>
         {
-            user.UpdateProfile(Name, Pronouns, Age, Username, null, Description);
+            string? pw = string.IsNullOrWhiteSpace(_newPassword) ? null : _newPassword;
+            _user.UpdateProfile(
+                newName: _name,
+                newPronouns: _pronouns,
+                newAge: _age,
+                newUsername: _username,
+                newPassword: pw,
+                newDescription: _description
+            );
+
             _saveRequested.OnNext(Unit.Default);
         });
 

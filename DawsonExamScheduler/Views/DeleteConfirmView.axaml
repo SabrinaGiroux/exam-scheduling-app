@@ -3,7 +3,8 @@
              x:Class="DawsonExamScheduler.Views.DeleteConfirmView">
 
     <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center" Spacing="10">
-        <TextBlock Text="{Binding Message}" FontSize="16" TextAlignment="Center" />
+        <TextBlock Text="{Binding Message}" FontSize="16" TextAlignment="Center" Margin="30" />
+       
         <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Spacing="15">
             <Button Content="Yes, Delete" Command="{Binding ConfirmCommand}" />
             <Button Content="Cancel" Command="{Binding CancelCommand}" />

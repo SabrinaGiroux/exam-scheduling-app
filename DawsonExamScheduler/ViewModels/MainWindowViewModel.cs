@@ -107,8 +107,22 @@ namespace DawsonExamScheduler.ViewModels
             // Edit user acc
             dashboardVM.EditRequested.Subscribe(_ =>
             {
-                Console.WriteLine("Edit user info");
-                // TODO: actual form for edit user's info popup
+                var editVM = new EditAccountViewModel(LoggedInUser!);
+
+                editVM.SaveRequested.Subscribe(_ =>
+                {
+                    Console.WriteLine("User info updated successfully");
+                    _userManager.UpdateUser(LoggedInUser!);
+                    PrepareMainPage(LoggedInUser);
+                });
+
+                editVM.CancelRequested.Subscribe(_ =>
+                {
+                    Console.WriteLine("User cancelled editing - Keep the current info of user");
+                    PrepareMainPage(LoggedInUser);
+                });
+
+                Content = editVM;
             });
 
             //Delete user account

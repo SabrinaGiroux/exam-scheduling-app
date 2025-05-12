@@ -9,7 +9,7 @@ using System.Reactive.Subjects;
 
 public class DashboardViewModel : ViewModelBase
 {
-    public string WelcomeMessage { get; } = "Welcome to Dawson Exam Scheduler!";
+    public string WelcomeMessage { get; } = "----- Main Menu -----";
     public ReactiveCommand<Unit, Unit> GoBackCommand { get; }
 
     public ReactiveCommand<Unit, Unit> LogoutCommand { get; }
