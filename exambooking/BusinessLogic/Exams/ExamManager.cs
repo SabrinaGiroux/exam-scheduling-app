@@ -111,6 +111,18 @@ namespace ExamBooking.BusinessLogic
             return exam;
         }
 
+        public bool DeleteExam(int examId)
+        {
+            var exam = this.ViewExam(examId);
+
+            if (exam == null){
+                return false;
+            }
+            _context.Exams.Remove(exam);
+            _context.SaveChanges();
+            return true;
+        }
+
         // Returns a string summary of all exams, or a message if no exams exist.
         public List<Exam> ViewAllExams()
         {
