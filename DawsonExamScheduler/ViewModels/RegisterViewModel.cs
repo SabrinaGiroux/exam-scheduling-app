@@ -10,7 +10,6 @@ namespace DawsonExamScheduler.ViewModels
     {
         private readonly UserManager _userManager;
 
-        private int _userID;
         private string _username = "";
         private string _name = "";
         private int _age;
@@ -19,12 +18,6 @@ namespace DawsonExamScheduler.ViewModels
         private string _password = "";
         private string _programOrHours = "";
         private string _statusMsg = "";
-
-        public int UserID
-        {
-            get => _userID;
-            set => this.RaiseAndSetIfChanged(ref _userID, value);
-        }
 
         public string Username
         {
@@ -102,7 +95,7 @@ namespace DawsonExamScheduler.ViewModels
         private void RegisterUser()
         {
             bool success = _userManager.RegisterUser(
-                UserID, Username, Name, Age, Pronouns, Role, Password, ProgramOrHours);
+                Username, Name, Age, Pronouns, Role, Password, ProgramOrHours);
 
             if (success)
             {
