@@ -81,7 +81,7 @@ namespace ExamBooking.BusinessLogic
         }
 
         // Updates all properties of an existing exam with values from the given updated object
-        public void EditExam(int examId, Exam updatedExam)
+        public bool EditExam(int examId, Exam updatedExam)
         {
             var exam = _context.Exams.Include(e => e.Attendees).FirstOrDefault(e => e.ExamID == examId);
             if (exam != null)
@@ -92,6 +92,10 @@ namespace ExamBooking.BusinessLogic
                 exam.StartTime = updatedExam.StartTime;
                 exam.EndTime = updatedExam.EndTime;
                 _context.SaveChanges();
+                return true;
+            }
+            else {
+                return false;
             }
         }
 
