@@ -79,7 +79,7 @@ namespace DawsonExamScheduler.ViewModels
         private void ShowRegister()
         {
             var vm = new RegisterViewModel(_userManager);
-            vm.RegisterSucceeded.Subscribe(_ => ShowWelcome());
+            vm.RegisterSucceeded.Subscribe(_ => ShowLogin());
             vm.BackRequested.Subscribe(_ => ShowWelcome());
             Content = vm;
         }
