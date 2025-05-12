@@ -3,6 +3,8 @@ using ExamBooking.BusinessLogic;
 using ExamBooking.BusinessLogic.Users;
 using ReactiveUI;
 using System.Reactive;
+using System.Reactive.Linq;
+using System.Reactive.Subjects;
 
 public partial class LoginViewModel : ViewModelBase
 {
@@ -32,6 +34,15 @@ public partial class LoginViewModel : ViewModelBase
     private readonly UserManager _userManager;
 
     public ReactiveCommand<Unit, Unit> Login { get; }
+    public ReactiveCommand<Unit, Unit> BackCommand { get; }
+
+    //IObservable<Unit> : stream that sends events of type "Unit"
+    //=> _backRequested : returns orivate "Subject<Unit>" only as "IObservable<Unit>"
+    private readonly Subject<Unit> _backRequested = new();
+    //create private event stream "_backRequested" so it can notify other parts of the app when the back button is pressed
+    //*Subjects : bridge btw consumer and producer ex) allow the LoginViewModel to trigger back event and let other paarts of our app listen it.
+    public IObservable<Unit> BackRequested => _backRequested;
+
 
     public LoginViewModel(UserManager userManager)
     {
@@ -60,6 +71,12 @@ public partial class LoginViewModel : ViewModelBase
                 StatusMsg = $"Error: {ex.Message}";
             }
         }, loginEnabled);
+
+        BackCommand = ReactiveCommand.Create(() =>
+        {
+            Console.WriteLine("Back to Main");
+            _backRequested.OnNext(Unit.Default);
+        });
 
     }
 
