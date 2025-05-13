@@ -12,7 +12,7 @@ public class CreateExamViewModel : ViewModelBase
     // Exam attributes
     private string _title;
     private string _description;
-    private DateTime _date;
+    private DateTimeOffset _date;
     private TimeSpan _startTime;
     private TimeSpan _endTime;
     private int _teacherId;
@@ -30,7 +30,7 @@ public class CreateExamViewModel : ViewModelBase
         get => _description;
         set => this.RaiseAndSetIfChanged(ref _description, value);
     }
-     public DateTime Date
+     public DateTimeOffset Date
     {
         get => _date;
         set => this.RaiseAndSetIfChanged(ref _date, value);
@@ -99,11 +99,13 @@ public class CreateExamViewModel : ViewModelBase
 
     public bool AddNewExam(){
         // Get datetime for startTime and endTime
-        DateTime startDateTime = _date + _startTime;
-        DateTime endDateTime = _date + _endTime;
+        DateTime selectedDate = _date.UtcDateTime;
+
+        DateTime startDateTime = selectedDate + _startTime;
+        DateTime endDateTime = selectedDate + _endTime;
 
         // Create and exam and add it to the database
-        Exam newExam = new Exam(_title, _description, _date, startDateTime, endDateTime, _teacherId, _selectedRoom.ResourceID);
+        Exam newExam = new Exam(_title, _description, selectedDate, startDateTime, endDateTime, _teacherId, _selectedRoom.ResourceID);
         
         // Add room and exam to database
         newExam.ProvidedResources.Add(SelectedRoom);

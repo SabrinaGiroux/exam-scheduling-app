@@ -14,7 +14,7 @@
             <TextBox Text="{Binding Description}"/>
 
             <TextBlock Text="Exam Date" />
-            <DatePicker SelectedDate="{Binding ExamDate}" />
+            <DatePicker SelectedDate="{Binding Date}" />
 
             <StackPanel Orientation="Vertical" Margin="10">
               <TextBlock Text="Start Time:"/>
