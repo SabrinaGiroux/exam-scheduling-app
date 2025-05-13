@@ -1,0 +1,26 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+             x:Class="DawsonExamScheduler.Views.ExamListView">
+  
+    <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center">
+        <TextBlock Text="{Binding ExamMsg}" FontSize="20" HorizontalAlignment="Center" />
+        <ListBox ItemsSource="{Binding Exams}"
+                 SelectedItem="{Binding SelectedExam}">
+            <!-- Item template for each exam list item-->
+            <ListBox.ItemTemplate>
+                <DataTemplate>
+                <StackPanel>
+                    <TextBlock Text="{Binding ExamID}" /> 
+                    <TextBlock Text="{Binding Title}" /> 
+                    <TextBlock Text="{Binding Date}" /> 
+                </StackPanel>
+                </DataTemplate>
+            </ListBox.ItemTemplate>
+        </ListBox>
+        <Button Content="View Exam Details" Command="{Binding ViewExamDetails}" Margin="10"/>
+        <Button Content="Create a new Exam" Command="{Binding ViewCreateExam}" Margin="10" />
+    </StackPanel>
+</UserControl>

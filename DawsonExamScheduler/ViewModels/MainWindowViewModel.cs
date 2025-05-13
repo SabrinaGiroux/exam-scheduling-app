@@ -12,6 +12,10 @@ namespace DawsonExamScheduler.ViewModels
     {
         private ViewModelBase _content = null!;
         private readonly UserManager _userManager;
+
+        private readonly ExamManager _examManager;
+
+        private readonly ResourceManager _resourceManager;
         private readonly ExamBookingContext _context;
 
         User? LoggedInUser;
@@ -26,6 +30,8 @@ namespace DawsonExamScheduler.ViewModels
         {
             _context = new ExamBookingContext();
             _userManager = new UserManager(_context);
+            _examManager = new ExamManager(_context);
+            _resourceManager = new ResourceManager(_context);
             ShowWelcome();
         }
 
@@ -155,6 +161,47 @@ namespace DawsonExamScheduler.ViewModels
             });
 
             Content = dashboardVM;
+        }
+
+
+      
+         public void ShowExamList(){
+            List<Exam> exams = _examManager.ViewAllExams();
+            var vm = new ExamListViewModel(exams, "All Exams");
+            vm.ViewCreateExam.Subscribe(_ => {ShowCreateExam();});
+            vm.ViewExamDetails.Subscribe(_ => {
+                if (vm.SelectedExam != null){
+                    ShowExamDetails(vm.SelectedExam);
+                }
+            });
+            Content = vm;
+        }
+
+        public void ShowCreateExam(){
+            var vm = new CreateExamViewModel(_examManager, _resourceManager, LoggedInUser);
+            vm.CreateExam.Subscribe(_ => {
+                bool success = vm.AddNewExam();
+                if (success){
+                    ShowExamList();
+                }
+            });
+            Content = vm;
+        }
+
+        public void ShowExamDetails(Exam exam){
+            var vm = new ExamViewModel(exam, _examManager);
+            vm.Delete.Subscribe(_ => {
+
+                bool deleted = _examManager.DeleteExam(vm._examId);
+                if (deleted) {
+                    ShowExamList();
+                }
+                else {
+                    vm.StatusMsg="There was an error deleting this exam.";
+                }
+                
+            });
+            Content = vm;
         }
     }
 }

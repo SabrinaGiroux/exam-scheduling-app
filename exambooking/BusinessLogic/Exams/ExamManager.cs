@@ -17,10 +17,25 @@ namespace ExamBooking.BusinessLogic
         }
 
         // Creates a new exam and saves it to the db.
-        public void CreateExam(Exam newExam)
+        public string? CreateExam(Exam newExam)
         {
-            _context.Exams.Add(newExam);
-            _context.SaveChanges();
+            try {
+                _context.Exams.Add(newExam);
+                _context.SaveChanges();
+                return null;
+            }
+            catch(Exception e) {
+                Exception? innerException = e.InnerException;
+                if (innerException == null) {
+                    return e.Message;
+                }
+                else {
+                    Console.WriteLine(innerException.Message);
+                    return innerException.Message;
+                }
+               
+            }
+            
         }
 
         // Prompts the user for exam info through console input and returns the values
@@ -66,7 +81,7 @@ namespace ExamBooking.BusinessLogic
         }
 
         // Updates all properties of an existing exam with values from the given updated object
-        public void EditExam(int examId, Exam updatedExam)
+        public bool EditExam(int examId, Exam updatedExam)
         {
             var exam = _context.Exams.Include(e => e.Attendees).FirstOrDefault(e => e.ExamID == examId);
             if (exam != null)
@@ -77,6 +92,10 @@ namespace ExamBooking.BusinessLogic
                 exam.StartTime = updatedExam.StartTime;
                 exam.EndTime = updatedExam.EndTime;
                 _context.SaveChanges();
+                return true;
+            }
+            else {
+                return false;
             }
         }
 
@@ -96,14 +115,26 @@ namespace ExamBooking.BusinessLogic
             return exam;
         }
 
+        public bool DeleteExam(int examId)
+        {
+            var exam = this.ViewExam(examId);
+
+            if (exam == null){
+                return false;
+            }
+            _context.Exams.Remove(exam);
+            _context.SaveChanges();
+            return true;
+        }
+
         // Returns a string summary of all exams, or a message if no exams exist.
-        public string ViewAllExams()
+        public List<Exam> ViewAllExams()
         {
             var exams = _context.Exams.Include(e => e.Attendees).ToList();
             if (exams.Count == 0)
-                return "There are no exams.";
+                return [];
 
-            return string.Join("\n\n", exams.Select(e => e.ToString()));
+            return exams;
         }
 
         // Returns exams assigned to a specific teacher within a date range    
