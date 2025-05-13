@@ -165,13 +165,17 @@ namespace DawsonExamScheduler.ViewModels
 
 
       
-         public void ShowExamList(){
+        public void ShowExamList(){
             List<Exam> exams = _examManager.ViewAllExams();
             var vm = new ExamListViewModel(exams, "All Exams");
-            vm.ViewCreateExam.Subscribe(_ => {ShowCreateExam();});
             vm.ViewExamDetails.Subscribe(_ => {
                 if (vm.SelectedExam != null){
                     ShowExamDetails(vm.SelectedExam);
+                }
+            });
+            vm.ViewExamAttendees.Subscribe(_ => {
+                if (vm.SelectedExam != null){
+                    ShowExamAttendees(vm.SelectedExam);
                 }
             });
             Content = vm;
@@ -202,6 +206,26 @@ namespace DawsonExamScheduler.ViewModels
                 
             });
             Content = vm;
+        }
+
+        public void ShowExamAttendees(Exam exam){
+            var vm = new ExamAttendeeViewModel(exam);
+            Content = vm;
+        }
+
+        public void ShowBookExam(List<Exam> exams){
+            var vm = new ExamBookingViewModel(exams);
+            Content = vm;
+            vm.BookExam.Subscribe(_ => {
+                try {
+                    Student student = (Student) LoggedInUser;
+                    _examManager.AddAttendee(vm.SelectedExam.ExamID, student);
+                }
+                catch {
+                    return;
+                }
+                
+            });
         }
     }
 }
