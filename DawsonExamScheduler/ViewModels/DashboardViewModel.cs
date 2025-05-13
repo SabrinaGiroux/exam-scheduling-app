@@ -4,17 +4,53 @@ using ExamBooking.BusinessLogic;
 using ExamBooking.BusinessLogic.Users;
 using ReactiveUI;
 using System.Reactive;
+using System.Reactive.Subjects;
+
 
 public class DashboardViewModel : ViewModelBase
 {
-    public string WelcomeMessage { get; } = "Welcome to your Dashboard!";
+    public string WelcomeMessage { get; } = "----- Main Menu -----";
     public ReactiveCommand<Unit, Unit> GoBackCommand { get; }
+
+    public ReactiveCommand<Unit, Unit> LogoutCommand { get; }
+    public ReactiveCommand<Unit, Unit> EditCommand { get; }
+    public ReactiveCommand<Unit, Unit> DeleteCommand { get; }
+
+    public IObservable<Unit> LogoutRequested => _logoutRequested;
+    private readonly Subject<Unit> _logoutRequested = new();
+
+    public IObservable<Unit> EditRequested => _editRequested;
+    private readonly Subject<Unit> _editRequested = new();
+
+    public IObservable<Unit> DeleteRequested => _deleteRequested;
+    private readonly Subject<Unit> _deleteRequested = new();
+
+    //Event for "Back to main"
+    public IObservable<Unit> BackRequested => _backRequested;
+    private readonly Subject<Unit> _backRequested = new();
 
     public DashboardViewModel()
     {
-        GoBackCommand = ReactiveCommand.Create(() =>
+        // user Log out
+        LogoutCommand = ReactiveCommand.Create(() =>
         {
-            Console.WriteLine("Back button pressed.");
+            Console.WriteLine("Log Out");
+            _logoutRequested.OnNext(Unit.Default);
         });
+
+        // Modify user's account info
+        EditCommand = ReactiveCommand.Create(() =>
+        {
+            Console.WriteLine("Edit My Account");
+            _editRequested.OnNext(Unit.Default);
+        });
+
+        // Delete login user's account
+        DeleteCommand = ReactiveCommand.Create(() =>
+        {
+            Console.WriteLine("Delete My Account");
+            _deleteRequested.OnNext(Unit.Default);
+        });
+
     }
 }

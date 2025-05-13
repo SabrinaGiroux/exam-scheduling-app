@@ -72,19 +72,21 @@ namespace DawsonExamScheduler.ViewModels
                     vm.StatusMsg = $"Error: {ex.Message}";
                 }
             });
+            vm.BackRequested.Subscribe(_ => ShowWelcome());
             Content = vm;
         }
 
         private void ShowRegister()
         {
             var vm = new RegisterViewModel(_userManager);
-            vm.RegisterSucceeded.Subscribe(_ => ShowWelcome());
+            vm.RegisterSucceeded.Subscribe(_ => ShowLogin());
             vm.BackRequested.Subscribe(_ => ShowWelcome());
             Content = vm;
         }
 
         public void PrepareMainPage(User? u)
         {
+            var dashboardVM = new DashboardViewModel();
             if (u == null)
             {
                 Console.WriteLine("PrepareMainPage called with null user");
@@ -92,8 +94,67 @@ namespace DawsonExamScheduler.ViewModels
             }
 
             LoggedInUser = u;
-            Console.WriteLine($"Navigating to Dashboard for user {u.Username}");
-            Content = new DashboardViewModel();
+            Console.WriteLine($"Navigating to Dashboard for user: {u.Username}");
+
+            //Log out
+            dashboardVM.LogoutRequested.Subscribe(_ =>
+            {
+                Console.WriteLine("Logging out...");
+                LoggedInUser = null;
+                ShowWelcome();
+            });
+
+            // Edit user acc
+            dashboardVM.EditRequested.Subscribe(_ =>
+            {
+                var editVM = new EditAccountViewModel(LoggedInUser!);
+
+                editVM.SaveRequested.Subscribe(_ =>
+                {
+                    Console.WriteLine("User info updated successfully");
+                    _userManager.UpdateUser(LoggedInUser!);
+                    PrepareMainPage(LoggedInUser);
+                });
+
+                editVM.CancelRequested.Subscribe(_ =>
+                {
+                    Console.WriteLine("User cancelled editing - Keep the current info of user");
+                    PrepareMainPage(LoggedInUser);
+                });
+
+                Content = editVM;
+            });
+
+            //Delete user account
+            dashboardVM.DeleteRequested.Subscribe(_ =>
+            {
+                var confirmVM = new DeleteConfirmViewModel();
+
+                confirmVM.Confirmed.Subscribe(_ =>
+                {
+                    if (_userManager.DeleteUser(u.UserID))
+                    {
+                        Console.WriteLine("User deleted successfully!");
+                        LoggedInUser = null;
+                        ShowWelcome();
+                    }
+                    else
+                    {
+                        Console.WriteLine("Failed to delete user");
+                        PrepareMainPage(LoggedInUser);
+                    }
+                });
+
+                confirmVM.Cancelled.Subscribe(_ =>
+                {
+                    Console.WriteLine("User cancelled deletion - User account is NOT deleted");
+                    PrepareMainPage(LoggedInUser);
+                });
+
+                Content = confirmVM;
+            });
+
+            Content = dashboardVM;
         }
 
 
