@@ -7,5 +7,7 @@
         <Button Content="Log Out" Command="{Binding LogoutCommand}" Width="200" Margin="10" />
         <Button Content="Edit My Account" Command="{Binding EditCommand}" Width="200" Margin="10" />
         <Button Content="Delete My Account" Command="{Binding DeleteCommand}" Width="200" Margin="10" />
+        <Button Content="Teacher Dashboard" Command="{Binding TeacherDashboardCommand}" IsVisible="{Binding IsTeacher}" Width="200" Margin="10" />
+
     </StackPanel>
 </UserControl>

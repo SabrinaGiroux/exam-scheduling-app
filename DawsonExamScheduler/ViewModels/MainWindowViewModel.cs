@@ -92,7 +92,7 @@ namespace DawsonExamScheduler.ViewModels
 
         public void PrepareMainPage(User? u)
         {
-            var dashboardVM = new DashboardViewModel();
+            var dashboardVM = new DashboardViewModel(u);
             if (u == null)
             {
                 Console.WriteLine("PrepareMainPage called with null user");
@@ -160,48 +160,101 @@ namespace DawsonExamScheduler.ViewModels
                 Content = confirmVM;
             });
 
+            //If teacher, setup routing to Teacher's Dashboard
+            if (u.Role == "Teacher")
+            {
+                dashboardVM.TeacherDashboardRequested.Subscribe(_ =>
+                {
+                    ShowTeacherDashboard();
+                });
+            }
+
             Content = dashboardVM;
         }
 
 
-      
-         public void ShowExamList(){
+        public void ShowExamList()
+        {
             List<Exam> exams = _examManager.ViewAllExams();
             var vm = new ExamListViewModel(exams, "All Exams");
-            vm.ViewCreateExam.Subscribe(_ => {ShowCreateExam();});
-            vm.ViewExamDetails.Subscribe(_ => {
-                if (vm.SelectedExam != null){
+            vm.ViewCreateExam.Subscribe(_ => { ShowCreateExam(); });
+            vm.ViewExamDetails.Subscribe(_ =>
+            {
+                if (vm.SelectedExam != null)
+                {
                     ShowExamDetails(vm.SelectedExam);
                 }
             });
             Content = vm;
         }
 
-        public void ShowCreateExam(){
+        public void ShowCreateExam()
+        {
             var vm = new CreateExamViewModel(_examManager, _resourceManager, LoggedInUser);
-            vm.CreateExam.Subscribe(_ => {
+            vm.CreateExam.Subscribe(_ =>
+            {
                 bool success = vm.AddNewExam();
-                if (success){
+                if (success)
+                {
                     ShowExamList();
                 }
             });
             Content = vm;
         }
 
-        public void ShowExamDetails(Exam exam){
+        public void ShowExamDetails(Exam exam)
+        {
             var vm = new ExamViewModel(exam, _examManager);
-            vm.Delete.Subscribe(_ => {
+            vm.Delete.Subscribe(_ =>
+            {
 
                 bool deleted = _examManager.DeleteExam(vm._examId);
-                if (deleted) {
+                if (deleted)
+                {
                     ShowExamList();
                 }
-                else {
-                    vm.StatusMsg="There was an error deleting this exam.";
+                else
+                {
+                    vm.StatusMsg = "There was an error deleting this exam.";
                 }
-                
+
             });
             Content = vm;
         }
+
+        public void ShowManageExamMenu()
+        {
+            var vm = new ManageExamMenuViewModel();
+            vm.CreateRequested.Subscribe(_ => ShowCreateExam());
+            vm.EditRequested.Subscribe(_ => ShowExamList());
+            vm.DeleteRequested.Subscribe(_ => ShowExamList());
+            vm.BackRequested.Subscribe(_ => ShowTeacherDashboard());
+            Content = vm;
+        }
+
+        public void ShowManageResourceMenu()
+        {
+            var vm = new ManageResourceMenuViewModel();
+            vm.ViewRequested.Subscribe(_ => {/* TODO */});
+            vm.AddRequested.Subscribe(_ => {/* TODO */});
+            vm.UpdateRequested.Subscribe(_ => {/* TODO */});
+            vm.RemoveRequested.Subscribe(_ => {/* TODO */});
+            vm.SortRequested.Subscribe(_ => {/* TODO */});
+            vm.BackRequested.Subscribe(_ => ShowTeacherDashboard());
+            Content = vm;
+        }
+
+        public void ShowTeacherDashboard()
+        {
+            var teacherMenu = new TeacherDashboardViewModel();
+
+            teacherMenu.ManageExamsRequested.Subscribe(_ => ShowManageExamMenu());
+            teacherMenu.ManageResourcesRequested.Subscribe(_ => ShowManageResourceMenu());
+            teacherMenu.BackRequested.Subscribe(_ => PrepareMainPage(LoggedInUser));
+
+            Content = teacherMenu;
+        }
+
+
     }
 }
