@@ -168,8 +168,42 @@ namespace DawsonExamScheduler.ViewModels
                     ShowTeacherDashboard();
                 });
             }
+            if (u.Role == "Student")
+            {
+                dashboardVM.StudentDashboardRequested.Subscribe(_ =>
+                {
+                    ShowStudentDashboard();
+                });
+            }
+
 
             Content = dashboardVM;
+        }
+
+        //Teacher dashboard
+        public void ShowTeacherDashboard()
+        {
+            var teacherMenu = new TeacherDashboardViewModel();
+
+            teacherMenu.ManageExamsRequested.Subscribe(_ => ShowManageExamMenu());
+            teacherMenu.ManageResourcesRequested.Subscribe(_ => ShowManageResourceMenu());
+            teacherMenu.BackRequested.Subscribe(_ => PrepareMainPage(LoggedInUser));
+
+            Content = teacherMenu;
+        }
+
+        //student dashboard
+        public void ShowStudentDashboard()
+        {
+            var studentVM = new StudentDashboardViewModel();
+
+            studentVM.BookExamRequested.Subscribe(_ => { /* TODO */ });
+            studentVM.ViewResourcesRequested.Subscribe(_ => { /* TODO */ });
+            studentVM.BookResourceRequested.Subscribe(_ => { /* TODO */ });
+            studentVM.CancelExamRequested.Subscribe(_ => { /* TODO */ });
+            studentVM.BackRequested.Subscribe(_ => PrepareMainPage(LoggedInUser));
+
+            Content = studentVM;
         }
 
 
@@ -243,18 +277,5 @@ namespace DawsonExamScheduler.ViewModels
             vm.BackRequested.Subscribe(_ => ShowTeacherDashboard());
             Content = vm;
         }
-
-        public void ShowTeacherDashboard()
-        {
-            var teacherMenu = new TeacherDashboardViewModel();
-
-            teacherMenu.ManageExamsRequested.Subscribe(_ => ShowManageExamMenu());
-            teacherMenu.ManageResourcesRequested.Subscribe(_ => ShowManageResourceMenu());
-            teacherMenu.BackRequested.Subscribe(_ => PrepareMainPage(LoggedInUser));
-
-            Content = teacherMenu;
-        }
-
-
     }
 }

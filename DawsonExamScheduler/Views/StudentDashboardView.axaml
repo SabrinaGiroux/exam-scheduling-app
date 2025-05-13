@@ -1,0 +1,15 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="DawsonExamScheduler.Views.StudentDashboardView">
+
+    <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center" Margin="20" Spacing="10">
+        <TextBlock Text="Student Dashboard" FontSize="24" HorizontalAlignment="Center" Margin="0,0,0,20" />
+
+        <Button Content="Book an Exam" Command="{Binding BookExamCommand}" Width="300" Margin="0,5" />
+        <Button Content="View Resources for Your Exam" Command="{Binding ViewResourcesCommand}" Width="300" Margin="0,5"/>
+        <Button Content="Book a Resource for Your Exam" Command="{Binding BookResourceCommand}" Width="300" Margin="0,5"/>
+        <Button Content="Cancel an Exam" Command="{Binding CancelExamCommand}" Width="300" Margin="0,5" />
+        
+        <Button Content="Back to Main Dashboard" Command="{Binding BackCommand}" Width="300" Margin="0,5" />
+    </StackPanel>
+</UserControl>
