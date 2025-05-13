@@ -7,6 +7,7 @@ namespace DawsonExamScheduler.ViewModels;
 public class StudentDashboardViewModel : ViewModelBase
 {
     public ReactiveCommand<Unit, Unit> BookExamCommand { get; }
+    public ReactiveCommand<Unit, Unit> ViewExamsCommand { get; }
     public ReactiveCommand<Unit, Unit> ViewResourcesCommand { get; }
     public ReactiveCommand<Unit, Unit> BookResourceCommand { get; }
     public ReactiveCommand<Unit, Unit> CancelExamCommand { get; }
@@ -15,6 +16,8 @@ public class StudentDashboardViewModel : ViewModelBase
     public IObservable<Unit> BookExamRequested => _bookExamRequested;
     private readonly Subject<Unit> _bookExamRequested = new();
 
+    public IObservable<Unit> ViewExamsRequested => _viewExamsRequested;
+    private readonly Subject<Unit> _viewExamsRequested = new();
     public IObservable<Unit> ViewResourcesRequested => _viewResourcesRequested;
     private readonly Subject<Unit> _viewResourcesRequested = new();
 
@@ -34,5 +37,6 @@ public class StudentDashboardViewModel : ViewModelBase
         BookResourceCommand = ReactiveCommand.Create(() => _bookResourceRequested.OnNext(Unit.Default));
         CancelExamCommand = ReactiveCommand.Create(() => _cancelExamRequested.OnNext(Unit.Default));
         BackCommand = ReactiveCommand.Create(() => _backRequested.OnNext(Unit.Default));
+        ViewExamsCommand = ReactiveCommand.Create(() => _viewExamsRequested.OnNext(Unit.Default));
     }
 }
