@@ -61,6 +61,7 @@ public class CreateExamViewModel : ViewModelBase
 
     // Command to create exam
     public ReactiveCommand<Unit, Unit> CreateExam { get; }
+    public ReactiveCommand<Unit, Unit> GoBackCommand;
 
     private ExamManager _examManager; 
     private ResourceManager _resourceManager;
@@ -93,6 +94,7 @@ public class CreateExamViewModel : ViewModelBase
                 room != null);
 
         CreateExam = ReactiveCommand.Create(() => {}, addExamEnabled);
+        GoBackCommand = ReactiveCommand.Create(()=> {});
     }
 
 

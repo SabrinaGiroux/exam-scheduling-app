@@ -11,6 +11,8 @@ public class ExamAttendeeViewModel : ViewModelBase
     public ObservableCollection<User> ExamAttendees {get; set;}
     private Exam _selectedExam;
 
+    public ReactiveCommand<Unit, Unit> GoBackCommand;
+
     public Exam SelectedExam
     {
         get => _selectedExam;
@@ -21,5 +23,7 @@ public class ExamAttendeeViewModel : ViewModelBase
     {
         SelectedExam = exam;
         ExamAttendees = new ObservableCollection<User>(exam.Attendees);
+
+        GoBackCommand = ReactiveCommand.Create(()=> {});
     }
 }

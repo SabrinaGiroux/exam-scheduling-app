@@ -25,7 +25,9 @@ public class ExamListViewModel : ViewModelBase
     }
     public ReactiveCommand<Unit, Unit> ViewExamDetails { get; }
 
-     public ReactiveCommand<Unit, Unit> ViewExamAttendees { get; }
+    public ReactiveCommand<Unit, Unit> ViewExamAttendees { get; }
+
+    public ReactiveCommand<Unit, Unit> GoBackCommand { get; }
 
     public ExamListViewModel(List<Exam> exams, string examMsg)
     {
@@ -34,5 +36,6 @@ public class ExamListViewModel : ViewModelBase
 
         ViewExamAttendees = ReactiveCommand.Create(()=> {});
         ViewExamDetails = ReactiveCommand.Create(()=> {});
+        GoBackCommand = ReactiveCommand.Create(()=> {});
     }
 }

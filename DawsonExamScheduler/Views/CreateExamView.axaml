@@ -35,6 +35,7 @@
 
             </ComboBox>
         <Button Content="Create Exam" Command="{Binding CreateExam}" Margin="10" />
+          <Button Content="Back" Command="{Binding GoBackCommand}" Margin="10" />
         <TextBlock Text="{Binding ErrorMsg}" FontSize="16" HorizontalAlignment="Center"/> 
     </StackPanel>
 </UserControl>

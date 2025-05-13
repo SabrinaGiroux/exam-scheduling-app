@@ -42,5 +42,6 @@
         </ListBox>
         <Button Content="View Exam Details" Command="{Binding ViewExamDetails}" Margin="10"/>
         <Button Content="View Exam Attendees" Command="{Binding ViewExamAttendees}" Margin="10"/>
+        <Button Content="Back" Command="{Binding GoBackCommand}" Margin="10" />
     </StackPanel>
 </UserControl>

@@ -23,6 +23,7 @@ public class ExamBookingViewModel : ViewModelBase
         set => this.RaiseAndSetIfChanged(ref _errorMsg, value);
     }
     public ReactiveCommand<Unit, Unit> BookExam { get; }
+    public ReactiveCommand<Unit, Unit> GoBackCommand { get; }
 
     public ExamBookingViewModel(List<Exam> exams)
     {
@@ -30,5 +31,6 @@ public class ExamBookingViewModel : ViewModelBase
         ErrorMsg = "";
 
         BookExam = ReactiveCommand.Create(()=> {});
+        GoBackCommand = ReactiveCommand.Create(()=> {});
     }
 }

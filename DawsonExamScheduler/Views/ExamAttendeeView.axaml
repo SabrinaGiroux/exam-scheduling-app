@@ -18,6 +18,6 @@
                 </DataTemplate>
             </ListBox.ItemTemplate>
         </ListBox>
-        <Button Content="Back" Command="" Margin="10"/>
+        <Button Content="Back" Command="{Binding GoBackCommand}" Margin="10" />
     </StackPanel>
 </UserControl>

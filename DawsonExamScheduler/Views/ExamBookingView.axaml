@@ -18,5 +18,6 @@
             </ComboBox>
         <Button Content="Book Exam" Command="{Binding BookExam}" Margin="10" />
         <TextBlock Text="{Binding ErrorMsg}" FontSize="16" HorizontalAlignment="Center"/> 
+        <Button Content="Back" Command="{Binding GoBackCommand}" Margin="10" />
     </StackPanel>
 </UserControl>
