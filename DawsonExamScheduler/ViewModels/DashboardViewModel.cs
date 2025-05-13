@@ -31,10 +31,14 @@ public class DashboardViewModel : ViewModelBase
 
     public bool IsTeacher { get; }
 
+    // dashboard of teacher
     public ReactiveCommand<Unit, Unit> TeacherDashboardCommand { get; }
-
     public IObservable<Unit> TeacherDashboardRequested => _teacherDashboardRequested;
     private readonly Subject<Unit> _teacherDashboardRequested = new();
+    //Dashboard of student
+    public ReactiveCommand<Unit, Unit> StudentDashboardCommand { get; }
+    public IObservable<Unit> StudentDashboardRequested => _studentDashboardRequested;
+    private readonly Subject<Unit> _studentDashboardRequested = new();
 
 
     public DashboardViewModel(User user)
@@ -68,6 +72,14 @@ public class DashboardViewModel : ViewModelBase
             {
                 Console.WriteLine("Teacher dashboard");
                 _teacherDashboardRequested.OnNext(Unit.Default);
+            });
+        }
+        else
+        {
+            StudentDashboardCommand = ReactiveCommand.Create(() =>
+            {
+                Console.WriteLine("Student dashboard");
+                _studentDashboardRequested.OnNext(Unit.Default);
             });
         }
 
