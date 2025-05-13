@@ -1,0 +1,13 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="DawsonExamScheduler.Views.ManageResourceMenuView">
+    <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center">
+        <TextBlock Text="Manage Resources" FontSize="20" Margin="0 20 0 10"/>
+        <Button Content="View Resources of an Exam" Command="{Binding ViewCommand}" Width="250" Margin="5"/>
+        <Button Content="Add Resource(s)" Command="{Binding AddCommand}" Width="250" Margin="5"/>
+        <Button Content="Update Resource" Command="{Binding UpdateCommand}" Width="250" Margin="5"/>
+        <Button Content="Remove Resource(s)" Command="{Binding RemoveCommand}" Width="250" Margin="5"/>
+        <Button Content="Filter/Sort All Resources" Command="{Binding SortCommand}" Width="250" Margin="5"/>
+        <Button Content="Back" Command="{Binding BackCommand}" Width="250" Margin="5"/>
+    </StackPanel>
+</UserControl>

@@ -29,8 +29,18 @@ public class DashboardViewModel : ViewModelBase
     public IObservable<Unit> BackRequested => _backRequested;
     private readonly Subject<Unit> _backRequested = new();
 
-    public DashboardViewModel()
+    public bool IsTeacher { get; }
+
+    public ReactiveCommand<Unit, Unit> TeacherDashboardCommand { get; }
+
+    public IObservable<Unit> TeacherDashboardRequested => _teacherDashboardRequested;
+    private readonly Subject<Unit> _teacherDashboardRequested = new();
+
+
+    public DashboardViewModel(User user)
     {
+        IsTeacher = user.Role == "Teacher";
+
         // user Log out
         LogoutCommand = ReactiveCommand.Create(() =>
         {
@@ -51,6 +61,15 @@ public class DashboardViewModel : ViewModelBase
             Console.WriteLine("Delete My Account");
             _deleteRequested.OnNext(Unit.Default);
         });
+
+        if (IsTeacher)
+        {
+            TeacherDashboardCommand = ReactiveCommand.Create(() =>
+            {
+                Console.WriteLine("Teacher dashboard");
+                _teacherDashboardRequested.OnNext(Unit.Default);
+            });
+        }
 
     }
 }
