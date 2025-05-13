@@ -1,0 +1,38 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+             x:Class="DawsonExamScheduler.Views.ExamView">
+   <StackPanel Margin="20" Spacing="10">
+        <TextBlock Text="Edit Exam Details" FontSize="20" />
+
+        <TextBlock Text="Exam Id:" />
+        <TextBlock Text="{Binding ExamId}" />
+
+        <TextBlock Text="Title:" />
+        <TextBox Text="{Binding Title}" />
+
+        <TextBlock Text="Date:" />
+        <DatePicker SelectedDate="{Binding Date}" />
+
+        <TextBlock Text="Start Time:" />
+        <TimePicker SelectedTime="{Binding StartTime}" />
+
+        <TextBlock Text="End Time:" />
+        <TimePicker SelectedTime="{Binding EndTime}" />
+        
+         <TextBlock Text="Teacher Id:" />
+        <TextBlock Text="{Binding TeacherId}" />
+
+         <TextBlock Text="Room Id:" />
+        <TextBlock Text="{Binding RoomId}" />
+
+        <StackPanel Orientation="Horizontal" Spacing="10">
+            <Button Content="Save Changes" Command="{Binding SaveChanges}" />
+            <Button Content="Delete Exam" Command="{Binding Delete}" />
+        </StackPanel>
+        <TextBlock Text="{Binding StatusMsg}" />
+        
+    </StackPanel>
+</UserControl>
