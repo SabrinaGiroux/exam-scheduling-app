@@ -1,6 +1,207 @@
-﻿namespace DawsonExamScheduler.ViewModels;
+﻿using ExamBooking.BusinessLogic.Users;
+using ExamBooking.BusinessLogic;
+using System;
+using System.Reactive.Linq;
+using ExamBooking.Data;
+using System.Reactive;
+using ReactiveUI;
 
-public partial class MainWindowViewModel : ViewModelBase
+namespace DawsonExamScheduler.ViewModels
 {
-    public string Greeting { get; } = "Welcome to Avalonia!";
+    public partial class MainWindowViewModel : ViewModelBase
+    {
+        private ViewModelBase _content = null!;
+        private readonly UserManager _userManager;
+
+        private readonly ExamManager _examManager;
+
+        private readonly ResourceManager _resourceManager;
+        private readonly ExamBookingContext _context;
+
+        User? LoggedInUser;
+
+        public ViewModelBase Content
+        {
+            get => _content;
+            set => this.RaiseAndSetIfChanged(ref _content, value);
+        }
+
+        public MainWindowViewModel()
+        {
+            _context = new ExamBookingContext();
+            _userManager = new UserManager(_context);
+            _examManager = new ExamManager(_context);
+            _resourceManager = new ResourceManager(_context);
+            ShowWelcome();
+        }
+
+        private void ShowWelcome()
+        {
+            var vm = new WelcomeViewModel();
+            vm.LoginRequested.Subscribe(_ =>
+            {
+                Console.WriteLine("LoginRequested fired.");
+                ShowLogin();
+            });
+            vm.RegisterRequested.Subscribe(_ =>
+            {
+                Console.WriteLine("RegisterRequested fired.");
+                ShowRegister();
+            });
+
+            Content = vm;
+        }
+
+        private void ShowLogin()
+        {
+            Console.WriteLine("Switching to LoginViewModel");
+            var vm = new LoginViewModel(_userManager);
+            vm.Login.Subscribe(_ =>
+            {
+                try
+                {
+                    var user = vm.LoginUser();
+                    if (user != null)
+                    {
+                        Console.WriteLine($"Login succeeded, user: {user.Username}");
+                        PrepareMainPage(user);
+                    }
+                    else
+                    {
+                        Console.WriteLine("Login failed: wrong username or password.");
+                        vm.StatusMsg = "Login failed: wrong username or password.";
+                    }
+                }
+                catch (Exception ex)
+                {
+                    Console.WriteLine($"Exception during login: {ex.Message}");
+                    vm.StatusMsg = $"Error: {ex.Message}";
+                }
+            });
+            vm.BackRequested.Subscribe(_ => ShowWelcome());
+            Content = vm;
+        }
+
+        private void ShowRegister()
+        {
+            var vm = new RegisterViewModel(_userManager);
+            vm.RegisterSucceeded.Subscribe(_ => ShowLogin());
+            vm.BackRequested.Subscribe(_ => ShowWelcome());
+            Content = vm;
+        }
+
+        public void PrepareMainPage(User? u)
+        {
+            var dashboardVM = new DashboardViewModel();
+            if (u == null)
+            {
+                Console.WriteLine("PrepareMainPage called with null user");
+                return;
+            }
+
+            LoggedInUser = u;
+            Console.WriteLine($"Navigating to Dashboard for user: {u.Username}");
+
+            //Log out
+            dashboardVM.LogoutRequested.Subscribe(_ =>
+            {
+                Console.WriteLine("Logging out...");
+                LoggedInUser = null;
+                ShowWelcome();
+            });
+
+            // Edit user acc
+            dashboardVM.EditRequested.Subscribe(_ =>
+            {
+                var editVM = new EditAccountViewModel(LoggedInUser!);
+
+                editVM.SaveRequested.Subscribe(_ =>
+                {
+                    Console.WriteLine("User info updated successfully");
+                    _userManager.UpdateUser(LoggedInUser!);
+                    PrepareMainPage(LoggedInUser);
+                });
+
+                editVM.CancelRequested.Subscribe(_ =>
+                {
+                    Console.WriteLine("User cancelled editing - Keep the current info of user");
+                    PrepareMainPage(LoggedInUser);
+                });
+
+                Content = editVM;
+            });
+
+            //Delete user account
+            dashboardVM.DeleteRequested.Subscribe(_ =>
+            {
+                var confirmVM = new DeleteConfirmViewModel();
+
+                confirmVM.Confirmed.Subscribe(_ =>
+                {
+                    if (_userManager.DeleteUser(u.UserID))
+                    {
+                        Console.WriteLine("User deleted successfully!");
+                        LoggedInUser = null;
+                        ShowWelcome();
+                    }
+                    else
+                    {
+                        Console.WriteLine("Failed to delete user");
+                        PrepareMainPage(LoggedInUser);
+                    }
+                });
+
+                confirmVM.Cancelled.Subscribe(_ =>
+                {
+                    Console.WriteLine("User cancelled deletion - User account is NOT deleted");
+                    PrepareMainPage(LoggedInUser);
+                });
+
+                Content = confirmVM;
+            });
+
+            Content = dashboardVM;
+        }
+
+
+      
+         public void ShowExamList(){
+            List<Exam> exams = _examManager.ViewAllExams();
+            var vm = new ExamListViewModel(exams, "All Exams");
+            vm.ViewCreateExam.Subscribe(_ => {ShowCreateExam();});
+            vm.ViewExamDetails.Subscribe(_ => {
+                if (vm.SelectedExam != null){
+                    ShowExamDetails(vm.SelectedExam);
+                }
+            });
+            Content = vm;
+        }
+
+        public void ShowCreateExam(){
+            var vm = new CreateExamViewModel(_examManager, _resourceManager, LoggedInUser);
+            vm.CreateExam.Subscribe(_ => {
+                bool success = vm.AddNewExam();
+                if (success){
+                    ShowExamList();
+                }
+            });
+            Content = vm;
+        }
+
+        public void ShowExamDetails(Exam exam){
+            var vm = new ExamViewModel(exam, _examManager);
+            vm.Delete.Subscribe(_ => {
+
+                bool deleted = _examManager.DeleteExam(vm._examId);
+                if (deleted) {
+                    ShowExamList();
+                }
+                else {
+                    vm.StatusMsg="There was an error deleting this exam.";
+                }
+                
+            });
+            Content = vm;
+        }
+    }
 }
