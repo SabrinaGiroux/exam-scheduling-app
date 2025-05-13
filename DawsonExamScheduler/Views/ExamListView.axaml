@@ -21,6 +21,6 @@
             </ListBox.ItemTemplate>
         </ListBox>
         <Button Content="View Exam Details" Command="{Binding ViewExamDetails}" Margin="10"/>
-        <Button Content="Create a new Exam" Command="{Binding ViewCreateExam}" Margin="10" />
+        <Button Content="View Exam Attendees" Command="{Binding ViewExamAttendees}" Margin="10"/>
     </StackPanel>
 </UserControl>
