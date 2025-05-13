@@ -1,0 +1,31 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="DawsonExamScheduler.Views.EditAccountView">
+
+    <StackPanel Margin="30" Width="450" HorizontalAlignment="Center" VerticalAlignment="Center" Spacing="10">
+        <TextBlock Text="Edit My Account" FontSize="18" HorizontalAlignment="Center" Margin="30" />
+
+        <TextBlock Text="Name"/>
+        <TextBox Text="{Binding Name}" Margin="0 0 0 10" />
+
+        <TextBlock Text="Username"/>
+        <TextBox Text="{Binding Username}" Margin="0 0 0 10" />
+
+        <TextBlock Text="Age"/>
+        <TextBox Text="{Binding Age}" Margin="0 0 0 10" />
+
+        <TextBlock Text="Pronouns"/>
+        <TextBox Text="{Binding Pronouns}" Margin="0 0 0 10" />
+
+        <TextBlock Text="Description"/>
+        <TextBox Text="{Binding Description}" Margin="0 0 0 10" />
+
+        <TextBlock Text="New Password (leave blank to keep current password)"/>
+        <TextBox PasswordChar="*" Text="{Binding NewPassword}" Margin="0 0 0 20" />
+
+        <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Spacing="10">
+            <Button Content="Save" Command="{Binding SaveChangesCommand}" />
+            <Button Content="Cancel" Command="{Binding CancelCommand}" />
+        </StackPanel>
+    </StackPanel>
+</UserControl>

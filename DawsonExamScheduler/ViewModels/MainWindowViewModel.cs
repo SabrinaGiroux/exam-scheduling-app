@@ -86,6 +86,7 @@ namespace DawsonExamScheduler.ViewModels
 
         public void PrepareMainPage(User? u)
         {
+            var dashboardVM = new DashboardViewModel();
             if (u == null)
             {
                 Console.WriteLine("PrepareMainPage called with null user");
@@ -93,13 +94,64 @@ namespace DawsonExamScheduler.ViewModels
             }
 
             LoggedInUser = u;
-            Console.WriteLine($"Navigating to Dashboard for user {u.Username}");
+            Console.WriteLine($"Navigating to Dashboard for user: {u.Username}");
 
-            var dashboardVM = new DashboardViewModel();
-            dashboardVM.BackRequested.Subscribe(_ =>
+            //Log out
+            dashboardVM.LogoutRequested.Subscribe(_ =>
             {
-                Console.WriteLine("BackRequested from Dashboard");
+                Console.WriteLine("Logging out...");
+                LoggedInUser = null;
                 ShowWelcome();
+            });
+
+            // Edit user acc
+            dashboardVM.EditRequested.Subscribe(_ =>
+            {
+                var editVM = new EditAccountViewModel(LoggedInUser!);
+
+                editVM.SaveRequested.Subscribe(_ =>
+                {
+                    Console.WriteLine("User info updated successfully");
+                    _userManager.UpdateUser(LoggedInUser!);
+                    PrepareMainPage(LoggedInUser);
+                });
+
+                editVM.CancelRequested.Subscribe(_ =>
+                {
+                    Console.WriteLine("User cancelled editing - Keep the current info of user");
+                    PrepareMainPage(LoggedInUser);
+                });
+
+                Content = editVM;
+            });
+
+            //Delete user account
+            dashboardVM.DeleteRequested.Subscribe(_ =>
+            {
+                var confirmVM = new DeleteConfirmViewModel();
+
+                confirmVM.Confirmed.Subscribe(_ =>
+                {
+                    if (_userManager.DeleteUser(u.UserID))
+                    {
+                        Console.WriteLine("User deleted successfully!");
+                        LoggedInUser = null;
+                        ShowWelcome();
+                    }
+                    else
+                    {
+                        Console.WriteLine("Failed to delete user");
+                        PrepareMainPage(LoggedInUser);
+                    }
+                });
+
+                confirmVM.Cancelled.Subscribe(_ =>
+                {
+                    Console.WriteLine("User cancelled deletion - User account is NOT deleted");
+                    PrepareMainPage(LoggedInUser);
+                });
+
+                Content = confirmVM;
             });
 
             Content = dashboardVM;
