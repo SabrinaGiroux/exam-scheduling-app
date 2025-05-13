@@ -14,6 +14,7 @@ namespace DawsonExamScheduler.ViewModels
         private string _name = "";
         private int _age;
         private string _pronouns = "";
+        private string _description = "";
         private string _role = "";
         private string _password = "";
         private string _programOrHours = "";
@@ -42,7 +43,11 @@ namespace DawsonExamScheduler.ViewModels
             get => _pronouns;
             set => this.RaiseAndSetIfChanged(ref _pronouns, value);
         }
-
+        public string Description
+        {
+            get => _description;
+            set => this.RaiseAndSetIfChanged(ref _description, value);
+        }
         public string Role
         {
             get => _role;
@@ -95,7 +100,7 @@ namespace DawsonExamScheduler.ViewModels
         private void RegisterUser()
         {
             bool success = _userManager.RegisterUser(
-                Username, Name, Age, Pronouns, Role, Password, ProgramOrHours);
+                Username, Name, Age, Pronouns, Description, Role, Password, ProgramOrHours);
 
             if (success)
             {
@@ -104,7 +109,7 @@ namespace DawsonExamScheduler.ViewModels
             }
             else
             {
-                StatusMsg = "Registration failed. Username or ID might already exist or input is invalid.";
+                StatusMsg = "Registration failed. Username/ID might already exist/input is invalid";
             }
         }
     }

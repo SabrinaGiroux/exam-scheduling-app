@@ -19,12 +19,12 @@ namespace ExamBooking.BusinessLogic
         }
 
         // Registers a new user as a Student or Teacher if the username or ID is not already taken
-        public bool RegisterUser(string username, string name, int age, string pronouns, string role, string password, string programOrHours)
+        public bool RegisterUser(string username, string name, int age, string pronouns, string description, string role, string password, string programOrHours)
         {
             if (_context.Users.Any(u => u.Username == username))
                 return false;
 
-            User? newUser = CreateUser(username, name, age, pronouns, role, password, programOrHours);
+            User? newUser = CreateUser(username, name, age, pronouns, description, role, password, programOrHours);
 
             if (newUser == null)
                 return false;
@@ -57,7 +57,7 @@ namespace ExamBooking.BusinessLogic
         /// <summary>
         /// Creates a user instance (Student or Teacher) based on the provided role
         /// </summary>
-        internal User? CreateUser(string username, string name, int age, string pronouns, string role, string password, string programOrHours)
+        internal User? CreateUser(string username, string name, int age, string pronouns, string description, string role, string password, string programOrHours)
         {
             // Hash the user's input password
             string hashedPassword = PasswordAuthenticator.HashPassword(password);
@@ -69,7 +69,7 @@ namespace ExamBooking.BusinessLogic
             {
                 if (!string.IsNullOrWhiteSpace(programOrHours))
                 {
-                    newUser = new Student(username, name, age, pronouns, "", hashedPassword, programOrHours);
+                    newUser = new Student(username, name, age, pronouns, description, hashedPassword, programOrHours);
                 }
             }
             else if (role == "Teacher")
@@ -77,7 +77,7 @@ namespace ExamBooking.BusinessLogic
                 if (!string.IsNullOrWhiteSpace(programOrHours) && programOrHours.Contains("-"))
                 {
                     string[] workingHours = programOrHours.Split(",");
-                    newUser = new Teacher(username, name, age, pronouns, workingHours, hashedPassword);
+                    newUser = new Teacher(username, name, age, pronouns, description, workingHours, hashedPassword);
                 }
             }
 
