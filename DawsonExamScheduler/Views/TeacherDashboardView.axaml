@@ -1,0 +1,17 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="DawsonExamScheduler.Views.TeacherDashboardView">
+
+    <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center" Margin="20" Spacing="10">
+        <TextBlock Text="Teacher Dashboard" FontSize="24" HorizontalAlignment="Center" Margin="0,0,0,20" />
+
+        <Button Content="Manage Exams" Command="{Binding ManageExamsCommand}" Width="300" Margin="0,5" />
+        <Button Content="Manage Resources" Command="{Binding ManageResourcesCommand}" Width="300" Margin="0,5" />
+
+        <Button Content="See All Exams" Command="{Binding SeeAllExamsCommand}" Width="300" Margin="0,5" />
+        <Button Content="See Your Exams" Command="{Binding SeeYourExamsCommand}" Width="300" Margin="0,5" />
+        <Button Content="View Exam Attendees" Command="{Binding ViewAttendeesCommand}" Width="300" Margin="0,5" />
+
+        <Button Content="Back to Main Dashboard" Command="{Binding BackToMainDashboardCommand}" Width="300" Margin="0,20,0,0" />
+    </StackPanel>
+</UserControl>
