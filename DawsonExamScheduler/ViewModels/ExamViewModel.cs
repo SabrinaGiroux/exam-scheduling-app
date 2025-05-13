@@ -23,6 +23,11 @@ public class ExamViewModel : ViewModelBase
 
     private string _statusMsg;
 
+    public int ExamId
+    {
+        get => _examId;
+        set => this.RaiseAndSetIfChanged(ref _examId, value);
+    }
     public string Title
     {
         get => _title;
@@ -52,6 +57,16 @@ public class ExamViewModel : ViewModelBase
     {
         get => _statusMsg;
         set => this.RaiseAndSetIfChanged(ref _statusMsg, value);
+    }
+    public int TeacherId
+    {
+        get => _teacherId;
+        set => this.RaiseAndSetIfChanged(ref _teacherId, value);
+    }
+    public int? RoomId
+    {
+        get => _roomId;
+        set => this.RaiseAndSetIfChanged(ref _roomId, value);
     }
 
     public ReactiveCommand<Unit, Unit> SaveChanges { get; }
