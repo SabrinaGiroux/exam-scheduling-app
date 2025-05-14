@@ -197,27 +197,46 @@ namespace DawsonExamScheduler.ViewModels
         {
             var studentVM = new StudentDashboardViewModel();
 
-            studentVM.BookExamRequested.Subscribe(_ => { /* TODO */ });
+            List<Exam> exams = _examManager.ViewAllExams();
+            List<Exam> studentExams = _examManager.GetStudentExams(LoggedInUser, DateTime.Now, DateTime.Now.AddYears(1));
+
+            studentVM.BookExamRequested.Subscribe(_ => { ShowBookExam(exams); });
+            studentVM.ViewExamsRequested.Subscribe(_ => { 
+                ShowExamList(studentExams, "Your Exams"); 
+            });
             studentVM.ViewResourcesRequested.Subscribe(_ => { /* TODO */ });
             studentVM.BookResourceRequested.Subscribe(_ => { /* TODO */ });
-            studentVM.CancelExamRequested.Subscribe(_ => { /* TODO */ });
+            studentVM.CancelExamRequested.Subscribe(_ => { 
+                ShowCancelExam(studentExams);
+            });
             studentVM.BackRequested.Subscribe(_ => PrepareMainPage(LoggedInUser));
 
             Content = studentVM;
         }
 
 
-        public void ShowExamList()
+        public void ShowExamList(List<Exam> exams, string examMsg)
         {
-            List<Exam> exams = _examManager.ViewAllExams();
-            var vm = new ExamListViewModel(exams, "All Exams");
-            vm.ViewCreateExam.Subscribe(_ => { ShowCreateExam(); });
-            vm.ViewExamDetails.Subscribe(_ =>
-            {
-                if (vm.SelectedExam != null)
-                {
+        
+            var vm = new ExamListViewModel(exams, examMsg);
+            vm.ViewExamDetails.Subscribe(_ => {
+                if (vm.SelectedExam != null){
                     ShowExamDetails(vm.SelectedExam);
                 }
+            });
+            vm.ViewExamAttendees.Subscribe(_ => {
+                if (vm.SelectedExam != null){
+                    ShowExamAttendees(vm.SelectedExam);
+                }
+            });
+            vm.GoBackCommand.Subscribe(_ => {
+                if (LoggedInUser.Role == "Teacher") {
+                     ShowTeacherDashboard();
+                }
+                else {
+                    ShowStudentDashboard();
+                }
+               
             });
             Content = vm;
         }
@@ -230,8 +249,12 @@ namespace DawsonExamScheduler.ViewModels
                 bool success = vm.AddNewExam();
                 if (success)
                 {
-                    ShowExamList();
+                    List<Exam> exams = _examManager.ViewAllExams();
+                    ShowExamList(exams, "All Exams");
                 }
+            });
+            vm.GoBackCommand.Subscribe(_ => {
+                ShowTeacherDashboard();
             });
             Content = vm;
         }
@@ -245,7 +268,8 @@ namespace DawsonExamScheduler.ViewModels
                 bool deleted = _examManager.DeleteExam(vm._examId);
                 if (deleted)
                 {
-                    ShowExamList();
+                    List<Exam> exams = _examManager.ViewAllExams();
+                    ShowExamList(exams, "All Exams");
                 }
                 else
                 {
@@ -253,15 +277,21 @@ namespace DawsonExamScheduler.ViewModels
                 }
 
             });
+            vm.GoBackCommand.Subscribe(_ => {
+                ShowTeacherDashboard();
+            });
             Content = vm;
         }
 
         public void ShowManageExamMenu()
         {
             var vm = new ManageExamMenuViewModel();
+            
+            List<Exam> exams = _examManager.ViewAllExams();
+
             vm.CreateRequested.Subscribe(_ => ShowCreateExam());
-            vm.EditRequested.Subscribe(_ => ShowExamList());
-            vm.DeleteRequested.Subscribe(_ => ShowExamList());
+            vm.EditRequested.Subscribe(_ => ShowExamList(exams, "All Exams"));
+            vm.DeleteRequested.Subscribe(_ => ShowExamList(exams, "All Exams"));
             vm.BackRequested.Subscribe(_ => ShowTeacherDashboard());
             Content = vm;
         }
@@ -276,6 +306,50 @@ namespace DawsonExamScheduler.ViewModels
             vm.SortRequested.Subscribe(_ => {/* TODO */});
             vm.BackRequested.Subscribe(_ => ShowTeacherDashboard());
             Content = vm;
+        }
+
+        public void ShowExamAttendees(Exam exam){
+            var vm = new ExamAttendeeViewModel(exam);
+            vm.GoBackCommand.Subscribe(_ => {
+                ShowManageExamMenu();
+            });
+            Content = vm;
+            
+        }
+
+        public void ShowBookExam(List<Exam> exams){
+            var vm = new ExamBookingViewModel(exams);
+            Content = vm;
+            vm.BookExam.Subscribe(_ => {
+                try {
+                    Student student = (Student) LoggedInUser;
+                    _examManager.AddAttendee(vm.SelectedExam.ExamID, student);
+                }
+                catch {
+                    return;
+                }
+                
+            });
+            vm.GoBackCommand.Subscribe(_ => {
+                ShowStudentDashboard();
+            });
+        }
+        public void ShowCancelExam(List<Exam> exams){
+            var vm = new CancelExamViewModel(exams);
+            Content = vm;
+            vm.CancelExam.Subscribe(_ => {
+                try {
+                    Student student = (Student) LoggedInUser;
+                    _examManager.RemoveAttendee(vm.SelectedExam.ExamID, student);
+                }
+                catch {
+                    return;
+                }
+                
+            });
+            vm.GoBackCommand.Subscribe(_ => {
+                ShowManageExamMenu();
+            });
         }
     }
 }

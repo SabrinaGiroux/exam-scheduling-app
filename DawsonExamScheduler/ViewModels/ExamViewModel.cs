@@ -72,7 +72,8 @@ public class ExamViewModel : ViewModelBase
     public ReactiveCommand<Unit, Unit> SaveChanges { get; }
     public ReactiveCommand<Unit, Unit> Delete { get; }
 
-    
+    public ReactiveCommand<Unit, Unit> GoBackCommand { get; }
+
 
     public ExamViewModel(Exam exam, ExamManager examManager)
     {
@@ -91,6 +92,7 @@ public class ExamViewModel : ViewModelBase
         
         SaveChanges = ReactiveCommand.Create(()=>{SaveChangesToExam();});
         Delete = ReactiveCommand.Create(()=>{});
+        GoBackCommand = ReactiveCommand.Create(()=> {});
 
     }
 

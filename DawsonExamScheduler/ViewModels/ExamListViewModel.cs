@@ -23,15 +23,19 @@ public class ExamListViewModel : ViewModelBase
         get => _examMsg;
         set => this.RaiseAndSetIfChanged(ref _examMsg, value);
     }
-    public ReactiveCommand<Unit, Unit> ViewCreateExam { get; }
     public ReactiveCommand<Unit, Unit> ViewExamDetails { get; }
+
+    public ReactiveCommand<Unit, Unit> ViewExamAttendees { get; }
+
+    public ReactiveCommand<Unit, Unit> GoBackCommand { get; }
 
     public ExamListViewModel(List<Exam> exams, string examMsg)
     {
         Exams = new ObservableCollection<Exam>(exams);
         ExamMsg = examMsg;
 
-        ViewCreateExam = ReactiveCommand.Create(()=> {});
+        ViewExamAttendees = ReactiveCommand.Create(()=> {});
         ViewExamDetails = ReactiveCommand.Create(()=> {});
+        GoBackCommand = ReactiveCommand.Create(()=> {});
     }
 }

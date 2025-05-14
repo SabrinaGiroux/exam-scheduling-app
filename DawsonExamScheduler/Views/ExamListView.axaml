@@ -8,19 +8,40 @@
     <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center">
         <TextBlock Text="{Binding ExamMsg}" FontSize="20" HorizontalAlignment="Center" />
         <ListBox ItemsSource="{Binding Exams}"
-                 SelectedItem="{Binding SelectedExam}">
-            <!-- Item template for each exam list item-->
+         SelectedItem="{Binding SelectedExam}">
             <ListBox.ItemTemplate>
                 <DataTemplate>
-                <StackPanel>
-                    <TextBlock Text="{Binding ExamID}" /> 
-                    <TextBlock Text="{Binding Title}" /> 
-                    <TextBlock Text="{Binding Date}" /> 
-                </StackPanel>
+                    <StackPanel>
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Text="Exam Id: " FontWeight="Bold"/>
+                            <TextBlock Text="{Binding ExamID}" />
+                        </StackPanel>
+
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Text="Title: " FontWeight="Bold"/>
+                            <TextBlock Text="{Binding EventTitle}" />
+                        </StackPanel>
+
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Text="Date: " FontWeight="Bold"/>
+                            <TextBlock Text="{Binding Date, StringFormat='{}{0:yyyy-MM-dd}'}" />
+                        </StackPanel>
+
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Text="Start: " FontWeight="Bold"/>
+                            <TextBlock Text="{Binding StartTime}" />
+                        </StackPanel>
+
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Text="End: " FontWeight="Bold"/>
+                            <TextBlock Text="{Binding EndTime}" />
+                        </StackPanel>
+                    </StackPanel>
                 </DataTemplate>
             </ListBox.ItemTemplate>
         </ListBox>
         <Button Content="View Exam Details" Command="{Binding ViewExamDetails}" Margin="10"/>
-        <Button Content="Create a new Exam" Command="{Binding ViewCreateExam}" Margin="10" />
+        <Button Content="View Exam Attendees" Command="{Binding ViewExamAttendees}" Margin="10"/>
+        <Button Content="Back" Command="{Binding GoBackCommand}" Margin="10" />
     </StackPanel>
 </UserControl>
