@@ -8,7 +8,7 @@ using System.Collections.ObjectModel;
 public class ExamListViewModel : ViewModelBase
 {
 
-    public ObservableCollection<Exam> Exams {get; set;}
+    public ObservableCollection<Exam> Exams { get; set; }
     private string _examMsg;
 
     private Exam _selectedExam;
@@ -34,8 +34,8 @@ public class ExamListViewModel : ViewModelBase
         Exams = new ObservableCollection<Exam>(exams);
         ExamMsg = examMsg;
 
-        ViewExamAttendees = ReactiveCommand.Create(()=> {});
-        ViewExamDetails = ReactiveCommand.Create(()=> {});
-        GoBackCommand = ReactiveCommand.Create(()=> {});
+        ViewExamAttendees = ReactiveCommand.Create(() => { });
+        ViewExamDetails = ReactiveCommand.Create(() => { });
+        GoBackCommand = ReactiveCommand.Create(() => { });
     }
 }
