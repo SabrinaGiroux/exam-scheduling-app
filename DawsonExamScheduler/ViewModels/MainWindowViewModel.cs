@@ -231,6 +231,11 @@ namespace DawsonExamScheduler.ViewModels
             {
                 ShowCancelExam(studentExams);
             });
+            //view attendees
+            studentVM.ViewAttendeesRequested.Subscribe(_ =>
+            {
+                ShowExamAttendeeSelector();
+            });
             //back to main dashboard
             studentVM.BackRequested.Subscribe(_ => PrepareMainPage(LoggedInUser));
 
@@ -357,18 +362,29 @@ namespace DawsonExamScheduler.ViewModels
             {
                 ShowExamAttendees(exam);
             });
-            selectExamVM.BackRequested.Subscribe(_ => ShowTeacherDashboard());
+            selectExamVM.BackRequested.Subscribe(_ =>
+            {
+                if (LoggedInUser?.Role == "Teacher")
+                    ShowTeacherDashboard();
+                else
+                    ShowStudentDashboard();
+            });
 
             Content = selectExamVM;
         }
         public void ShowExamAttendees(Exam exam)
         {
             var vm = new ExamAttendeeViewModel(exam);
-            vm.GoBackRequested.Subscribe(_ => ShowTeacherDashboard());
+            vm.GoBackRequested.Subscribe(_ =>
+            {
+                if (LoggedInUser?.Role == "Teacher")
+                    ShowTeacherDashboard();
+                else
+                    ShowStudentDashboard();
+            });
+
             Content = vm;
         }
-
-
 
         public void ShowBookExam(List<Exam> exams)
         {
