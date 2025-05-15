@@ -268,7 +268,13 @@ namespace DawsonExamScheduler.ViewModels
             var vm = new CreateExamViewModel(_examManager, _resourceManager, LoggedInUser);
             vm.CreateExam.Subscribe(_ =>
             {
-                bool success = vm.AddNewExam();
+                // Get list of teachers exams 
+                List<Exam> teacherExams = _examManager.GetTeacherExams(
+                    LoggedInUser.UserID,
+                    DateTime.Now,
+                    DateTime.Now.AddYears(1)
+                );
+                bool success = vm.AddNewExam(teacherExams);
                 if (success)
                 {
                     List<Exam> exams = _examManager.ViewAllExams();

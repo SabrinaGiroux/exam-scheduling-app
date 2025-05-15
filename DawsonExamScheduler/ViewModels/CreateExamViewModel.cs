@@ -25,17 +25,17 @@ public class CreateExamViewModel : ViewModelBase
         get => _title;
         set => this.RaiseAndSetIfChanged(ref _title, value);
     }
-     public string Description
+    public string Description
     {
         get => _description;
         set => this.RaiseAndSetIfChanged(ref _description, value);
     }
-     public DateTimeOffset Date
+    public DateTimeOffset Date
     {
         get => _date;
         set => this.RaiseAndSetIfChanged(ref _date, value);
     }
-     public TimeSpan StartTime
+    public TimeSpan StartTime
     {
         get => _startTime;
         set => this.RaiseAndSetIfChanged(ref _startTime, value);
@@ -57,13 +57,13 @@ public class CreateExamViewModel : ViewModelBase
     }
 
     // List of rooms the teacher can pick
-    public ObservableCollection<Resource> ExamRooms { get; set;}
+    public ObservableCollection<Resource> ExamRooms { get; set; }
 
     // Command to create exam
     public ReactiveCommand<Unit, Unit> CreateExam { get; }
     public ReactiveCommand<Unit, Unit> GoBackCommand;
 
-    private ExamManager _examManager; 
+    private ExamManager _examManager;
     private ResourceManager _resourceManager;
 
     public CreateExamViewModel(ExamManager examManager, ResourceManager resourceManager, User teacher)
@@ -75,11 +75,11 @@ public class CreateExamViewModel : ViewModelBase
 
         // Get list of rooms available -- TODO!! this should be a seperate page after choosing exam details!!
         // For now, start time and end time are manually entered from today to five years
-        ExamRooms =  new ObservableCollection<Resource>(_resourceManager.GetAvailableRooms(DateTime.Today, DateTime.Today.AddYears(5)));
+        ExamRooms = new ObservableCollection<Resource>(_resourceManager.GetAvailableRooms(DateTime.Today, DateTime.Today.AddYears(5)));
 
         // Set a default date and time (today, 9:30am, and 10:30am)
-        Date = DateTime.Today; 
-        StartTime = new TimeSpan(9, 30, 0); 
+        Date = DateTime.Today;
+        StartTime = new TimeSpan(9, 30, 0);
         EndTime = StartTime.Add(TimeSpan.FromHours(1));
 
         // Setup create exam command
@@ -90,21 +90,19 @@ public class CreateExamViewModel : ViewModelBase
             x => x.StartTime,
             x => x.EndTime,
             x => x.SelectedRoom,
-            (title, description, date, start, end, room) => 
-                !string.IsNullOrWhiteSpace(title) && 
-                !string.IsNullOrWhiteSpace(description) && 
+            (title, description, date, start, end, room) =>
+                !string.IsNullOrWhiteSpace(title) &&
+                !string.IsNullOrWhiteSpace(description) &&
                 date != null &&
                 start != null &&
                 end != null &&
                 room != null);
 
-        CreateExam = ReactiveCommand.Create(() => {}, addExamEnabled);
-        GoBackCommand = ReactiveCommand.Create(()=> {});
+        CreateExam = ReactiveCommand.Create(() => { }, addExamEnabled);
+        GoBackCommand = ReactiveCommand.Create(() => { });
     }
-
-
-
-    public bool AddNewExam(){
+    
+        public bool AddNewExam(List<Exam> currentExams){
         // Get datetime for startTime and endTime
         DateTime selectedDate = _date.UtcDateTime;
 
@@ -113,10 +111,9 @@ public class CreateExamViewModel : ViewModelBase
 
         // Create and exam and add it to the database
         Exam newExam = new Exam(_title, _description, selectedDate, startDateTime, endDateTime, _teacherId, _selectedRoom.ResourceID);
-        
         // Add room and exam to database
         newExam.ProvidedResources.Add(SelectedRoom);
-        string addedExam = _examManager.CreateExam(newExam);
+        string addedExam = _examManager.CreateExam(newExam, currentExams);
         
         if (addedExam != null){
             ErrorMsg = addedExam;
