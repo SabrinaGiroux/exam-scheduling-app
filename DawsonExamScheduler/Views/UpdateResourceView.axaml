@@ -10,7 +10,7 @@
         <TextBlock Text="Select a Resource to Update" FontSize="20" />
 
         <ComboBox ItemsSource="{Binding AllResources}"
-              SelectedItem="{Binding SelectedResource}">
+            SelectedItem="{Binding SelectedResource}">
             <ComboBox.ItemTemplate>
                 <DataTemplate>
                     <TextBlock Text="{Binding Name}" />
@@ -18,11 +18,11 @@
             </ComboBox.ItemTemplate>
         </ComboBox>
 
-        <TextBox Watermark="New Name" Text="{Binding Name}" Width="300"/>
-        <TextBox Watermark="Type" Text="{Binding Type}" Width="300"/>
-        <TextBox Watermark="Category" Text="{Binding Category}" Width="300"/>
-        <TextBox Watermark="Quantity" Text="{Binding Quantity}" Width="300"/>
-        <DatePicker SelectedDate="{Binding ExpiryDate}" Width="300"/>
+        <TextBox Watermark="New Name" Text="{Binding SelectedResource.Name}" Width="300"/>
+        <TextBox Watermark="Type" Text="{Binding SelectedResource.Type}" Width="300"/>
+        <TextBox Watermark="Category" Text="{Binding SelectedResource.Category}" Width="300"/>
+        <TextBox Watermark="Quantity" Text="{Binding QuantityText}" Width="300"/>
+        <DatePicker SelectedDate="{Binding SelectedExpiryDate}" Width="300"/>
 
         <StackPanel Orientation="Horizontal" Spacing="10">
             <Button Content="Update" Command="{Binding UpdateCommand}" />
