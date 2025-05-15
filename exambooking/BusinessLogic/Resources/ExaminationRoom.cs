@@ -24,6 +24,8 @@ namespace ExamBooking.BusinessLogic
         public ExaminationRoom(string name, string type, int quantity, bool isAvailable, string category, int? capacity, DateTime expiryDate)
             : base(name, "Reusable", quantity, isAvailable, category, capacity, expiryDate)
         {
+            ResourceType = "ExaminationRoom";
+
             // !!! COMMENTED OUT !! need to figure out how to map teacher object to fit with Resource. 
             // for some reason it throws an error currently
             // Staff = new Teacher();
