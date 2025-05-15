@@ -10,6 +10,7 @@ public class GenericResource : Resource
     public GenericResource(string name, string type, int quantity, bool isAvailable, string category, int? capacity, DateTime expiry)
         : base(name, type, quantity, isAvailable, category, capacity, expiry)
     {
+        ResourceType = "GenericResource";
     }
 
     /// <summary>

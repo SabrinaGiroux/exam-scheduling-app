@@ -339,11 +339,8 @@ namespace DawsonExamScheduler.ViewModels
         public void ShowManageResourceMenu()
         {
             var vm = new ManageResourceMenuViewModel();
-            vm.ViewRequested.Subscribe(_ =>
-                {
-                    ShowExamSelectorForResources();
-                });
-            vm.AddRequested.Subscribe(_ => {/* TODO */});
+            vm.ViewRequested.Subscribe(_ => { ShowExamSelectorForResources(); });
+            vm.AddRequested.Subscribe(_ => ShowAddResource());
             vm.UpdateRequested.Subscribe(_ => {/* TODO */});
             vm.RemoveRequested.Subscribe(_ => {/* TODO */});
             vm.SortRequested.Subscribe(_ => {/* TODO */});
@@ -370,6 +367,7 @@ namespace DawsonExamScheduler.ViewModels
             vm.GoBackRequested.Subscribe(_ => ShowTeacherDashboard());
             Content = vm;
         }
+
 
 
         public void ShowBookExam(List<Exam> exams)
@@ -464,25 +462,29 @@ namespace DawsonExamScheduler.ViewModels
 
         public void ShowResourcesOfExam(Exam exam)
         {
-            var resources = _resourceManager.GetResourcesForExam(exam.ExamID)
-                                            // exclude rooms
-                                            .Where(r => r is not ExaminationRoom)
-                                            .ToList();
+            var allResources = _resourceManager.GetResourcesForExam(exam.ExamID);
 
-            var vm = new ViewResourcesForExamViewModel(resources);
+            var nonRoomResources = allResources
+                .Where(r => r.GetType() != typeof(ExaminationRoom))
+                .ToList();
+
+            var vm = new ViewResourcesForExamViewModel(nonRoomResources);
             vm.BackRequested.Subscribe(_ => ShowManageResourceMenu());
             Content = vm;
         }
         public void ShowExamSelectorForResources()
         {
             if (LoggedInUser is not Teacher teacher)
-            {
                 return;
-            }
 
-            var exams = _examManager.GetTeacherExams(teacher.UserID, DateTime.Now, DateTime.Now.AddMonths(3));
+            var exams = _examManager.GetTeacherExams(
+                teacher.UserID,
+                DateTime.Now,
+                DateTime.Now.AddMonths(6)
+            );
 
             var selectExamVM = new SelectExamViewModel(exams);
+
             selectExamVM.ExamSelected.Subscribe(exam =>
             {
                 ShowResourcesOfExam(exam);
@@ -497,6 +499,18 @@ namespace DawsonExamScheduler.ViewModels
         }
 
 
+        //Add resource
+        public void ShowAddResource()
+        {
+            if (LoggedInUser is not Teacher teacher) return;
+
+            var vm = new AddResourceViewModel(_examManager, _resourceManager, teacher);
+
+            vm.ResourceAdded.Subscribe(_ => ShowManageResourceMenu());
+            vm.BackRequested.Subscribe(_ => ShowManageResourceMenu());
+
+            Content = vm;
+        }
 
     }
 }

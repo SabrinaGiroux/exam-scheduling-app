@@ -32,6 +32,9 @@ namespace ExamBooking.BusinessLogic
         // Expiration or deactivation date of the resource - utc
         public DateTime ExpiryDate { get; set; }
 
+        public string ResourceType { get; set; } = "";
+
+
         // reverse navigation property from Resource to Exam: list of exams this resource is assigned to
         public List<Exam> AssignedExams { get; set; } = new();
 
