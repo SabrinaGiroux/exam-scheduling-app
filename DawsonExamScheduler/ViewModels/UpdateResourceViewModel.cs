@@ -10,7 +10,13 @@ namespace DawsonExamScheduler.ViewModels
     public class UpdateResourceViewModel : ViewModelBase
     {
         public ObservableCollection<Resource> AllResources { get; }
-        public Resource? SelectedResource { get; set; }
+
+        private Resource? _selectedResource;
+        public Resource? SelectedResource
+        {
+            get => _selectedResource;
+            set => this.RaiseAndSetIfChanged(ref _selectedResource, value);
+        }
 
         public ReactiveCommand<Unit, Unit> UpdateCommand { get; }
         public ReactiveCommand<Unit, Unit> BackCommand { get; }
@@ -19,6 +25,29 @@ namespace DawsonExamScheduler.ViewModels
 
         private readonly Subject<Unit> _backRequested = new();
         public IObservable<Unit> BackRequested => _backRequested;
+
+        public DateTimeOffset? SelectedExpiryDate
+        {
+            get => SelectedResource?.ExpiryDate;
+            set
+            {
+                if (SelectedResource != null && value.HasValue)
+                {
+                    SelectedResource.ExpiryDate = value.Value.DateTime;
+                }
+            }
+        }
+        public string QuantityText
+        {
+            get => SelectedResource?.Quantity.ToString() ?? "";
+            set
+            {
+                if (SelectedResource != null && int.TryParse(value, out var parsed))
+                {
+                    SelectedResource.Quantity = parsed;
+                }
+            }
+        }
 
         public UpdateResourceViewModel(List<Resource> resources, ResourceManager manager)
         {
@@ -33,10 +62,17 @@ namespace DawsonExamScheduler.ViewModels
 
         private void UpdateResource()
         {
-            if (SelectedResource == null)
-                return;
+            try
+            {
+                if (SelectedResource == null) return;
 
-            _resourceManager.UpdateResource(SelectedResource);
+                Console.WriteLine($"Updating resource: {SelectedResource.Name}, Qty = {SelectedResource.Quantity}");
+                _resourceManager.UpdateResource(SelectedResource);
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine("Update failed: " + ex.Message);
+            }
         }
     }
 }
