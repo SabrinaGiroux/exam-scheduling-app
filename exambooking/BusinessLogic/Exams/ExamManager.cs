@@ -26,6 +26,9 @@ namespace ExamBooking.BusinessLogic
                     return "Error: Exam date cannot be in the past";
                 }
 
+                // Check that start time is before end time
+                if (newExam.StartTime > newExam.EndTime) return "Error: Start time must be before end time!";
+
                 // Check that there is no conflict with the teacher's other exams
                 if (CheckConflict(currentExams, newExam))
                 {
