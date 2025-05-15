@@ -7,41 +7,43 @@
   
     <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center">
         <TextBlock Text="{Binding ExamMsg}" FontSize="20" HorizontalAlignment="Center" />
-        <ListBox ItemsSource="{Binding Exams}"
-         SelectedItem="{Binding SelectedExam}">
+        <ListBox ItemsSource="{Binding Exams}" SelectedItem="{Binding SelectedExam}">
             <ListBox.ItemTemplate>
                 <DataTemplate>
-                    <StackPanel>
-                        <StackPanel Orientation="Horizontal">
-                            <TextBlock Text="Exam Id: " FontWeight="Bold"/>
-                            <TextBlock Text="{Binding ExamID}" />
-                        </StackPanel>
+                    <Button Command="{Binding DataContext.EditExamCommand, RelativeSource={RelativeSource AncestorType=UserControl}}"
+                    CommandParameter="{Binding}">
 
-                        <StackPanel Orientation="Horizontal">
-                            <TextBlock Text="Title: " FontWeight="Bold"/>
-                            <TextBlock Text="{Binding EventTitle}" />
-                        </StackPanel>
+                        <StackPanel>
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock Text="Exam Id: " FontWeight="Bold"/>
+                                <TextBlock Text="{Binding ExamID}" />
+                            </StackPanel>
 
-                        <StackPanel Orientation="Horizontal">
-                            <TextBlock Text="Date: " FontWeight="Bold"/>
-                            <TextBlock Text="{Binding Date, StringFormat='{}{0:yyyy-MM-dd}'}" />
-                        </StackPanel>
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock Text="Title: " FontWeight="Bold"/>
+                                <TextBlock Text="{Binding EventTitle}" />
+                            </StackPanel>
 
-                        <StackPanel Orientation="Horizontal">
-                            <TextBlock Text="Start: " FontWeight="Bold"/>
-                            <TextBlock Text="{Binding StartTime}" />
-                        </StackPanel>
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock Text="Date: " FontWeight="Bold"/>
+                                <TextBlock Text="{Binding Date, StringFormat='{}{0:yyyy-MM-dd}'}" />
+                            </StackPanel>
 
-                        <StackPanel Orientation="Horizontal">
-                            <TextBlock Text="End: " FontWeight="Bold"/>
-                            <TextBlock Text="{Binding EndTime}" />
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock Text="Start: " FontWeight="Bold"/>
+                                <TextBlock Text="{Binding StartTime}" />
+                            </StackPanel>
+
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock Text="End: " FontWeight="Bold"/>
+                                <TextBlock Text="{Binding EndTime}" />
+                            </StackPanel>
                         </StackPanel>
-                    </StackPanel>
+                    </Button>
                 </DataTemplate>
             </ListBox.ItemTemplate>
         </ListBox>
-        <Button Content="View Exam Details" Command="{Binding ViewExamDetails}" Margin="10"/>
-        <Button Content="View Exam Attendees" Command="{Binding ViewExamAttendees}" Margin="10"/>
+
         <Button Content="Back" Command="{Binding GoBackCommand}" Margin="10" />
     </StackPanel>
 </UserControl>

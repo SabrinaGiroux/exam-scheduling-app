@@ -219,36 +219,25 @@ namespace DawsonExamScheduler.ViewModels
 
         public void ShowExamList(List<Exam> exams, string examMsg)
         {
-
-            var vm = new ExamListViewModel(exams, examMsg);
-            vm.ViewExamDetails.Subscribe(_ =>
+            var vm = new ExamListViewModel(exams, examMsg, LoggedInUser, examToEdit =>
             {
-                if (vm.SelectedExam != null)
-                {
-                    ShowExamDetails(vm.SelectedExam);
-                }
+                ShowExamDetails(examToEdit);
             });
+
             vm.ViewExamAttendees.Subscribe(_ =>
             {
-                if (vm.SelectedExam != null)
-                {
-                    ShowExamAttendees(vm.SelectedExam);
-                }
+                /* logic */
             });
+
             vm.GoBackCommand.Subscribe(_ =>
             {
-                if (LoggedInUser.Role == "Teacher")
-                {
-                    ShowTeacherDashboard();
-                }
-                else
-                {
-                    ShowStudentDashboard();
-                }
-
+                if (LoggedInUser.Role == "Teacher") ShowTeacherDashboard();
+                else ShowStudentDashboard();
             });
+
             Content = vm;
         }
+
 
         public void ShowCreateExam()
         {
@@ -296,7 +285,12 @@ namespace DawsonExamScheduler.ViewModels
                 vm.StatusMsg = "You do not have permission to delete this exam";
             }
 
-            vm.GoBackCommand.Subscribe(_ => ShowTeacherDashboard());
+            vm.GoBackCommand.Subscribe(_ =>
+            {
+                var exams = _examManager.GetTeacherExams(LoggedInUser.UserID, DateTime.Now, DateTime.Now.AddYears(1));
+                ShowExamList(exams, "Your Created Exams");
+            });
+
             Content = vm;
         }
 
