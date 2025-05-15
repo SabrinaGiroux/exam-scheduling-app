@@ -1,0 +1,37 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:vm="clr-namespace:DawsonExamScheduler.ViewModels"
+             mc:Ignorable="d"
+             d:DesignWidth="800" d:DesignHeight="600"
+             x:Class="DawsonExamScheduler.Views.ViewResourcesForExamView">
+    
+    <StackPanel Margin="20">
+        <TextBlock Text="Resources for Exam" FontSize="20" Margin="0,0,0,10"/>
+
+        <TextBox Watermark="Category..." Width="400"
+                 Text="{Binding CategoryFilter, Mode=TwoWay}" />
+
+        <StackPanel Orientation="Horizontal" Margin="0,10,0,10" Spacing="10">
+            <Button Content="Filter by Category" Command="{Binding FilterByCategoryCommand}" />
+            <Button Content="Sort by Quantity" Command="{Binding SortByQuantityCommand}" />
+            <Button Content="Sort by Name" Command="{Binding SortByNameCommand}" />
+            <Button Content="Show All" Command="{Binding ResetFiltersCommand}" />
+        </StackPanel>
+
+        <ItemsControl ItemsSource="{Binding Resources}">
+            <ItemsControl.ItemTemplate>
+                <DataTemplate>
+                    <StackPanel Margin="5">
+                        <TextBlock Text="{Binding Name}" FontWeight="Bold"/>
+                        <TextBlock Text="{Binding Category}" FontStyle="Italic"/>
+                        <TextBlock Text="{Binding Quantity}" />
+                    </StackPanel>
+                </DataTemplate>
+            </ItemsControl.ItemTemplate>
+        </ItemsControl>
+
+        <Button Content="Back" Command="{Binding BackCommand}" HorizontalAlignment="Left" Margin="0,20,0,0"/>
+    </StackPanel>
+</UserControl>

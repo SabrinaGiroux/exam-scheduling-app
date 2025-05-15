@@ -339,7 +339,10 @@ namespace DawsonExamScheduler.ViewModels
         public void ShowManageResourceMenu()
         {
             var vm = new ManageResourceMenuViewModel();
-            vm.ViewRequested.Subscribe(_ => {/* TODO */});
+            vm.ViewRequested.Subscribe(_ =>
+                {
+                    ShowExamSelectorForResources();
+                });
             vm.AddRequested.Subscribe(_ => {/* TODO */});
             vm.UpdateRequested.Subscribe(_ => {/* TODO */});
             vm.RemoveRequested.Subscribe(_ => {/* TODO */});
@@ -458,6 +461,42 @@ namespace DawsonExamScheduler.ViewModels
 
             Content = vm;
         }
+
+        public void ShowResourcesOfExam(Exam exam)
+        {
+            var resources = _resourceManager.GetResourcesForExam(exam.ExamID)
+                                            // exclude rooms
+                                            .Where(r => r is not ExaminationRoom)
+                                            .ToList();
+
+            var vm = new ViewResourcesForExamViewModel(resources);
+            vm.BackRequested.Subscribe(_ => ShowManageResourceMenu());
+            Content = vm;
+        }
+        public void ShowExamSelectorForResources()
+        {
+            if (LoggedInUser is not Teacher teacher)
+            {
+                return;
+            }
+
+            var exams = _examManager.GetTeacherExams(teacher.UserID, DateTime.Now, DateTime.Now.AddMonths(3));
+
+            var selectExamVM = new SelectExamViewModel(exams);
+            selectExamVM.ExamSelected.Subscribe(exam =>
+            {
+                ShowResourcesOfExam(exam);
+            });
+
+            selectExamVM.BackRequested.Subscribe(_ =>
+            {
+                ShowManageResourceMenu();
+            });
+
+            Content = selectExamVM;
+        }
+
+
 
     }
 }
