@@ -339,11 +339,11 @@ namespace DawsonExamScheduler.ViewModels
         public void ShowManageResourceMenu()
         {
             var vm = new ManageResourceMenuViewModel();
-            vm.ViewRequested.Subscribe(_ => {/* TODO */});
-            vm.AddRequested.Subscribe(_ => {/* TODO */});
-            vm.UpdateRequested.Subscribe(_ => {/* TODO */});
-            vm.RemoveRequested.Subscribe(_ => {/* TODO */});
-            vm.SortRequested.Subscribe(_ => {/* TODO */});
+            vm.ViewRequested.Subscribe(_ => { ShowExamSelectorForResources(); });
+            vm.AddRequested.Subscribe(_ => ShowAddResource());
+            vm.UpdateRequested.Subscribe(_ => ShowUpdateResource());
+            vm.RemoveRequested.Subscribe(_ => ShowRemoveResource());
+            vm.SortRequested.Subscribe(_ => ShowFilteredResourceList());
             vm.BackRequested.Subscribe(_ => ShowTeacherDashboard());
             Content = vm;
         }
@@ -367,6 +367,7 @@ namespace DawsonExamScheduler.ViewModels
             vm.GoBackRequested.Subscribe(_ => ShowTeacherDashboard());
             Content = vm;
         }
+
 
 
         public void ShowBookExam(List<Exam> exams)
@@ -459,5 +460,113 @@ namespace DawsonExamScheduler.ViewModels
             Content = vm;
         }
 
+        public void ShowResourcesOfExam(Exam exam)
+        {
+            var allResources = _resourceManager.GetResourcesForExam(exam.ExamID);
+
+            var nonRoomResources = allResources
+                .Where(r => r.GetType() != typeof(ExaminationRoom))
+                .ToList();
+
+            var vm = new ViewResourcesForExamViewModel(nonRoomResources);
+            vm.BackRequested.Subscribe(_ => ShowManageResourceMenu());
+            Content = vm;
+        }
+        public void ShowExamSelectorForResources()
+        {
+            if (LoggedInUser is not Teacher teacher)
+                return;
+
+            var exams = _examManager.GetTeacherExams(
+                teacher.UserID,
+                DateTime.Now,
+                DateTime.Now.AddMonths(6)
+            );
+
+            var selectExamVM = new SelectExamViewModel(exams);
+
+            selectExamVM.ExamSelected.Subscribe(exam =>
+            {
+                ShowResourcesOfExam(exam);
+            });
+
+            selectExamVM.BackRequested.Subscribe(_ =>
+            {
+                ShowManageResourceMenu();
+            });
+
+            Content = selectExamVM;
+        }
+
+
+        //Add resource
+        public void ShowAddResource()
+        {
+            if (LoggedInUser is not Teacher teacher) return;
+
+            var vm = new AddResourceViewModel(_examManager, _resourceManager, teacher);
+
+            vm.ResourceAdded.Subscribe(_ => ShowManageResourceMenu());
+            vm.BackRequested.Subscribe(_ => ShowManageResourceMenu());
+
+            Content = vm;
+        }
+        //Update a resource
+        public void ShowUpdateResource()
+        {
+            var allResources = _resourceManager.GetAllResources();
+            var vm = new UpdateResourceViewModel(allResources, _resourceManager);
+
+            vm.BackRequested.Subscribe(_ =>
+            {
+                ShowManageResourceMenu();
+            });
+
+            Content = vm;
+        }
+        //Remove/delete a resource
+        public void ShowRemoveResource()
+        {
+            if (LoggedInUser is not Teacher teacher) return;
+
+            var allResources = _resourceManager.GetAllResources();
+
+            var vm = new RemoveResourceViewModel(allResources);
+
+            vm.RemoveResourceRequested.Subscribe(resourceId =>
+            {
+                try
+                {
+                    bool success = _resourceManager.RemoveResource(resourceId);
+                    if (success)
+                    {
+                        Console.WriteLine($"Resource ID {resourceId} removed successfully");
+                        ShowManageResourceMenu();
+                    }
+                    else
+                    {
+                        Console.WriteLine($"Failed to remove resource with ID {resourceId}");
+                    }
+                }
+                catch (Exception ex)
+                {
+                    Console.WriteLine("Exception while removing resource: " + ex.Message);
+                    ShowManageResourceMenu();
+                }
+            });
+
+            vm.BackRequested.Subscribe(_ => ShowManageResourceMenu());
+
+            Content = vm;
+        }
+        //Show all the resources in this program w filtering&sorting
+        public void ShowFilteredResourceList()
+        {
+            var allResources = _resourceManager.GetAllResources();
+            var vm = new FilteredResourceListViewModel(allResources);
+
+            vm.BackRequested.Subscribe(_ => ShowManageResourceMenu());
+            Content = vm;
+        }
     }
 }

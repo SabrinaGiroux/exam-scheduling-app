@@ -1,0 +1,43 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="DawsonExamScheduler.Views.FilteredResourceListView">
+    <StackPanel Margin="20" Spacing="10">
+
+        <TextBlock Text="Filter/Sort Resources" FontSize="20" FontWeight="Bold"/>
+
+        <!-- Filter Section -->
+        <StackPanel Orientation="Horizontal" Spacing="5">
+            <Button Content="All" Command="{Binding ShowAllCommand}"/>
+            <Button Content="Reusable" Command="{Binding FilterByTypeCommand}" CommandParameter="Reusable"/>
+            <Button Content="Consumable" Command="{Binding FilterByTypeCommand}" CommandParameter="Consumable"/>
+            <Button Content="Available" Command="{Binding FilterByAvailabilityCommand}" CommandParameter="True"/>
+            <Button Content="Unavailable" Command="{Binding FilterByAvailabilityCommand}" CommandParameter="False"/>
+        </StackPanel>
+
+        <!-- Sort Section -->
+        <StackPanel Orientation="Horizontal" Spacing="5">
+            <Button Content="Sort by Name" Command="{Binding SortByNameCommand}"/>
+            <Button Content="Sort by Quantity" Command="{Binding SortByQuantityCommand}"/>
+            <Button Content="Sort by Expiry" Command="{Binding SortByExpiryCommand}"/>
+        </StackPanel>
+
+        <!-- Resource List -->
+        <ItemsControl ItemsSource="{Binding FilteredResources}">
+            <ItemsControl.ItemTemplate>
+                <DataTemplate>
+                    <Border BorderBrush="Gray" BorderThickness="1" Padding="5" Margin="5">
+                        <StackPanel Orientation="Vertical">
+                            <TextBlock Text="{Binding Name}"/>
+                            <TextBlock Text="{Binding Type}"/>
+                            <TextBlock Text="{Binding Category}"/>
+                            <TextBlock Text="{Binding Quantity}"/>
+                            <TextBlock Text="{Binding ExpiryDate}"/>
+                        </StackPanel>
+                    </Border>
+                </DataTemplate>
+            </ItemsControl.ItemTemplate>
+        </ItemsControl>
+
+        <Button Content="Back" Command="{Binding BackCommand}" Margin="0,10,0,0"/>
+    </StackPanel>
+</UserControl>
