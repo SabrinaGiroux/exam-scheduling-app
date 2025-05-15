@@ -189,7 +189,7 @@ namespace DawsonExamScheduler.ViewModels
             teacherMenu.ManageResourcesRequested.Subscribe(_ => ShowManageResourceMenu());
             teacherMenu.SeeAllExamsRequested.Subscribe(_ => ShowAllExams());
             teacherMenu.SeeYourExamsRequested.Subscribe(_ => ShowYourExams());
-            teacherMenu.ViewAttendeesRequested.Subscribe(_ => { /* TOTO */ });
+            teacherMenu.ViewAttendeesRequested.Subscribe(_ => { ShowExamAttendeeSelector(); });
             teacherMenu.BackRequested.Subscribe(_ => PrepareMainPage(LoggedInUser));
 
             Content = teacherMenu;
@@ -348,16 +348,26 @@ namespace DawsonExamScheduler.ViewModels
             Content = vm;
         }
 
+        public void ShowExamAttendeeSelector()
+        {
+            var allExams = _examManager.ViewAllExams();
+
+            var selectExamVM = new SelectExamViewModel(allExams);
+            selectExamVM.ExamSelected.Subscribe(exam =>
+            {
+                ShowExamAttendees(exam);
+            });
+            selectExamVM.BackRequested.Subscribe(_ => ShowTeacherDashboard());
+
+            Content = selectExamVM;
+        }
         public void ShowExamAttendees(Exam exam)
         {
             var vm = new ExamAttendeeViewModel(exam);
-            vm.GoBackCommand.Subscribe(_ =>
-            {
-                ShowManageExamMenu();
-            });
+            vm.GoBackRequested.Subscribe(_ => ShowTeacherDashboard());
             Content = vm;
-
         }
+
 
         public void ShowBookExam(List<Exam> exams)
         {

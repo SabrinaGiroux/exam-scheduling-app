@@ -1,17 +1,23 @@
 namespace DawsonExamScheduler.ViewModels;
 
+using System;
+using System.Collections.Generic;
+using System.Collections.ObjectModel;
+using System.Reactive;
+using System.Reactive.Subjects;
+using ReactiveUI;
 using ExamBooking.BusinessLogic;
 using ExamBooking.BusinessLogic.Users;
-using ReactiveUI;
-using System.Reactive;
-using System.Collections.ObjectModel;
+
 public class ExamAttendeeViewModel : ViewModelBase
 {
 
-    public ObservableCollection<User> ExamAttendees {get; set;}
+    public ObservableCollection<User> ExamAttendees { get; set; }
     private Exam _selectedExam;
 
-    public ReactiveCommand<Unit, Unit> GoBackCommand;
+    private readonly Subject<Unit> _goBack = new();
+    public IObservable<Unit> GoBackRequested => _goBack;
+    public ReactiveCommand<Unit, Unit> GoBackCommand { get; }
 
     public Exam SelectedExam
     {
@@ -24,6 +30,6 @@ public class ExamAttendeeViewModel : ViewModelBase
         SelectedExam = exam;
         ExamAttendees = new ObservableCollection<User>(exam.Attendees);
 
-        GoBackCommand = ReactiveCommand.Create(()=> {});
+        GoBackCommand = ReactiveCommand.Create(() => _goBack.OnNext(Unit.Default));
     }
 }

@@ -1,0 +1,27 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="clr-namespace:DawsonExamScheduler.ViewModels"
+             x:Class="DawsonExamScheduler.Views.SelectExamView">
+    
+    <StackPanel Margin="20" Spacing="10">
+        <TextBlock Text="Select an Exam to View Attendees" FontSize="18" />
+
+        <ItemsControl ItemsSource="{Binding Exams}">
+            <ItemsControl.ItemTemplate>
+                <DataTemplate>
+                    <Button Padding="10"
+                            Command="{Binding DataContext.SelectExamCommand, RelativeSource={RelativeSource AncestorType=UserControl}}"
+                            CommandParameter="{Binding}">
+                        <StackPanel>
+                            <TextBlock Text="{Binding EventTitle}" FontWeight="Bold"/>
+                            <TextBlock Text="{Binding Date, StringFormat='Date: {0:yyyy-MM-dd}'}"/>
+                            <TextBlock Text="{Binding StartTime, StringFormat='Start: {0:hh\\:mm}'}"/>
+                        </StackPanel>
+                    </Button>
+                </DataTemplate>
+            </ItemsControl.ItemTemplate>
+        </ItemsControl>
+
+        <Button Content="Back" Command="{Binding BackCommand}" />
+    </StackPanel>
+</UserControl>
