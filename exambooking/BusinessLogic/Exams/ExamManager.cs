@@ -20,6 +20,12 @@ namespace ExamBooking.BusinessLogic
         public string? CreateExam(Exam newExam)
         {
             try {
+                // Check that the exam date is not in the past 
+                if (newExam.Date < DateTime.Now)
+                {
+                    return "Error: Exam date cannot be in the past";
+                }
+
                 _context.Exams.Add(newExam);
                 _context.SaveChanges();
                 return null;
