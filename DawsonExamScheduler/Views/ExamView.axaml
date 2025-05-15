@@ -31,6 +31,7 @@
         <StackPanel Orientation="Horizontal" Spacing="10">
             <Button Content="Save Changes" Command="{Binding SaveChanges}" />
             <Button Content="Delete Exam" Command="{Binding Delete}" />
+            <Button Content="Back" Command="{Binding GoBackCommand}" Margin="10" />
         </StackPanel>
         <TextBlock Text="{Binding StatusMsg}" />
         

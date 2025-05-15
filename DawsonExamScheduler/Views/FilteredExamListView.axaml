@@ -1,0 +1,32 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="DawsonExamScheduler.Views.FilteredExamListView">
+
+    <StackPanel Margin="20">
+        <TextBlock Text="{Binding ExamMsg}" FontSize="20" HorizontalAlignment="Center" />
+        <TextBox Text="{Binding FilterTitle}" Watermark="Enter title to filter" />
+        <StackPanel Orientation="Horizontal" Margin="10">
+            <Button Content="Filter by Title" Command="{Binding FilterByTitle}" Margin="5"/>
+            <Button Content="Sort by Date" Command="{Binding SortByDate}" Margin="5"/>
+            <Button Content="Sort by Title" Command="{Binding SortByTitle}" Margin="5"/>
+            <Button Content="Show All" Command="{Binding ShowAll}" Margin="5"/>
+        </StackPanel>
+
+        <ListBox ItemsSource="{Binding FilteredExams}">
+            <ListBox.ItemTemplate>
+                <DataTemplate>
+                    <Border Margin="5" Padding="10">
+                        <StackPanel>
+                            <TextBlock Text="{Binding EventTitle}" FontWeight="Bold" />
+                            <TextBlock Text="{Binding Date}" />
+                            <TextBlock Text="{Binding StartTime}" />
+                            <TextBlock Text="{Binding EndTime}" />
+                        </StackPanel>
+                    </Border>
+                </DataTemplate>
+            </ListBox.ItemTemplate>
+        </ListBox>
+
+        <Button Content="Back" Command="{Binding GoBackCommand}" Margin="10"/>
+    </StackPanel>
+</UserControl>

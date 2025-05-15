@@ -27,6 +27,7 @@ public class TeacherDashboardViewModel : ViewModelBase
     public IObservable<Unit> SeeYourExamsRequested => _seeYourExamsRequested;
     private readonly Subject<Unit> _seeYourExamsRequested = new();
 
+    //view exam attendees
     public IObservable<Unit> ViewAttendeesRequested => _viewAttendeesRequested;
     private readonly Subject<Unit> _viewAttendeesRequested = new();
 
