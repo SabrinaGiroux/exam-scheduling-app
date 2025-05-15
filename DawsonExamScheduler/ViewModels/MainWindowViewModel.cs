@@ -341,7 +341,7 @@ namespace DawsonExamScheduler.ViewModels
             var vm = new ManageResourceMenuViewModel();
             vm.ViewRequested.Subscribe(_ => { ShowExamSelectorForResources(); });
             vm.AddRequested.Subscribe(_ => ShowAddResource());
-            vm.UpdateRequested.Subscribe(_ => {/* TODO */});
+            vm.UpdateRequested.Subscribe(_ => ShowUpdateResource());
             vm.RemoveRequested.Subscribe(_ => {/* TODO */});
             vm.SortRequested.Subscribe(_ => {/* TODO */});
             vm.BackRequested.Subscribe(_ => ShowTeacherDashboard());
@@ -511,6 +511,18 @@ namespace DawsonExamScheduler.ViewModels
 
             Content = vm;
         }
+        //Update a resource
+        public void ShowUpdateResource()
+        {
+            var allResources = _resourceManager.GetAllResources();
+            var vm = new UpdateResourceViewModel(allResources, _resourceManager);
 
+            vm.BackRequested.Subscribe(_ =>
+            {
+                ShowManageResourceMenu();
+            });
+
+            Content = vm;
+        }
     }
 }

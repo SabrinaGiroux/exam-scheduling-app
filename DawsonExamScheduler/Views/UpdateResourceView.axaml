@@ -1,0 +1,32 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:vm="clr-namespace:DawsonExamScheduler.ViewModels"
+             x:Class="DawsonExamScheduler.Views.UpdateResourceView"
+             mc:Ignorable="d">
+    
+    <StackPanel Margin="20" Spacing="10">
+        <TextBlock Text="Select a Resource to Update" FontSize="20" />
+
+        <ComboBox ItemsSource="{Binding AllResources}"
+              SelectedItem="{Binding SelectedResource}">
+            <ComboBox.ItemTemplate>
+                <DataTemplate>
+                    <TextBlock Text="{Binding Name}" />
+                </DataTemplate>
+            </ComboBox.ItemTemplate>
+        </ComboBox>
+
+        <TextBox Watermark="New Name" Text="{Binding Name}" Width="300"/>
+        <TextBox Watermark="Type" Text="{Binding Type}" Width="300"/>
+        <TextBox Watermark="Category" Text="{Binding Category}" Width="300"/>
+        <TextBox Watermark="Quantity" Text="{Binding Quantity}" Width="300"/>
+        <DatePicker SelectedDate="{Binding ExpiryDate}" Width="300"/>
+
+        <StackPanel Orientation="Horizontal" Spacing="10">
+            <Button Content="Update" Command="{Binding UpdateCommand}" />
+            <Button Content="Back" Command="{Binding BackCommand}" />
+        </StackPanel>
+    </StackPanel>
+</UserControl>
