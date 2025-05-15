@@ -5,6 +5,7 @@
     <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center" Margin="20" Spacing="10">
         <TextBlock Text="Student Dashboard" FontSize="24" HorizontalAlignment="Center" Margin="0,0,0,20" />
 
+        <Button Content="See All Exams" Command="{Binding SeeAllExamsCommand}" Width="300" Margin="0,5" />
         <Button Content="View your Exams" Command="{Binding ViewExamsCommand}" Width="300" Margin="0,5" />
         <Button Content="Book an Exam" Command="{Binding BookExamCommand}" Width="300" Margin="0,5" />
         <Button Content="View Resources for Your Exam" Command="{Binding ViewResourcesCommand}" Width="300" Margin="0,5"/>

@@ -187,10 +187,14 @@ namespace DawsonExamScheduler.ViewModels
 
             teacherMenu.ManageExamsRequested.Subscribe(_ => ShowManageExamMenu());
             teacherMenu.ManageResourcesRequested.Subscribe(_ => ShowManageResourceMenu());
+            teacherMenu.SeeAllExamsRequested.Subscribe(_ => ShowAllExams());
+            teacherMenu.SeeYourExamsRequested.Subscribe(_ => ShowYourExams());
+            teacherMenu.ViewAttendeesRequested.Subscribe(_ => { /* TOTO */ });
             teacherMenu.BackRequested.Subscribe(_ => PrepareMainPage(LoggedInUser));
 
             Content = teacherMenu;
         }
+
 
         //student dashboard
         public void ShowStudentDashboard()
@@ -200,17 +204,34 @@ namespace DawsonExamScheduler.ViewModels
             List<Exam> exams = _examManager.ViewAllExams();
             List<Exam> studentExams = _examManager.GetStudentExams(LoggedInUser, DateTime.Now, DateTime.Now.AddYears(1));
 
-            studentVM.BookExamRequested.Subscribe(_ => { ShowBookExam(exams); });
+            //show all exams
+            studentVM.SeeAllExamsRequested.Subscribe(_ =>
+            {
+                var allExams = _examManager.ViewAllExams();
+                var vm = new FilteredExamListViewModel(allExams, "All Exams");
+                vm.BackRequested.Subscribe(_ => ShowStudentDashboard());
+                Content = vm;
+            });
+            //Book an exam
+            studentVM.BookExamRequested.Subscribe(_ =>
+            {
+                ShowBookExam(exams);
+            });
+            //Show current student's exams
             studentVM.ViewExamsRequested.Subscribe(_ =>
             {
-                ShowExamList(studentExams, "Your Exams");
+                ShowYourExams();
             });
+            //show resources of a specific exams that student booked
             studentVM.ViewResourcesRequested.Subscribe(_ => { /* TODO */ });
+            // Book a resource(s) that teacher provided for the specific exam
             studentVM.BookResourceRequested.Subscribe(_ => { /* TODO */ });
+            //cancel exam that student booked earlier
             studentVM.CancelExamRequested.Subscribe(_ =>
             {
                 ShowCancelExam(studentExams);
             });
+            //back to main dashboard
             studentVM.BackRequested.Subscribe(_ => PrepareMainPage(LoggedInUser));
 
             Content = studentVM;
@@ -226,7 +247,7 @@ namespace DawsonExamScheduler.ViewModels
 
             vm.ViewExamAttendees.Subscribe(_ =>
             {
-                /* logic */
+                /* logic TODO*/
             });
 
             vm.GoBackCommand.Subscribe(_ =>
@@ -281,7 +302,7 @@ namespace DawsonExamScheduler.ViewModels
             }
             else
             {
-                // Disable delete button visually / do nothing
+                // Disable delete button visually OR do nothing
                 vm.StatusMsg = "You do not have permission to delete this exam";
             }
 
@@ -309,8 +330,8 @@ namespace DawsonExamScheduler.ViewModels
             }
 
             vm.CreateRequested.Subscribe(_ => ShowCreateExam());
-            vm.EditRequested.Subscribe(_ => ShowExamList(exams, "All Exams"));
-            vm.DeleteRequested.Subscribe(_ => ShowExamList(exams, "All Exams"));
+            vm.EditRequested.Subscribe(_ => ShowExamList(exams, "Exams"));
+            vm.DeleteRequested.Subscribe(_ => ShowExamList(exams, "Exams"));
             vm.BackRequested.Subscribe(_ => ShowTeacherDashboard());
             Content = vm;
         }
@@ -382,5 +403,51 @@ namespace DawsonExamScheduler.ViewModels
                 ShowManageExamMenu();
             });
         }
+
+        public void ShowAllExams()
+        {
+            var allExams = _examManager.ViewAllExams();
+            var vm = new FilteredExamListViewModel(allExams, "All Exams");
+            vm.BackRequested.Subscribe(_ => ShowTeacherDashboard());
+            Content = vm;
+        }
+
+        public void ShowYourExams()
+        {
+            if (LoggedInUser == null) return;
+
+            List<Exam> yourExams = new();
+
+            if (LoggedInUser.Role == "Teacher")
+            {
+                yourExams = _examManager.GetTeacherExams(
+                    LoggedInUser.UserID,
+                    DateTime.Now,
+                    DateTime.Now.AddYears(1)
+                );
+            }
+            //casting
+            else if (LoggedInUser is Student student)
+            {
+                yourExams = _examManager.GetStudentExams(
+                    student,
+                    DateTime.Now,
+                    DateTime.Now.AddYears(1)
+                );
+            }
+
+            var vm = new FilteredExamListViewModel(yourExams, "Your Exams");
+
+            vm.BackRequested.Subscribe(_ =>
+            {
+                if (LoggedInUser.Role == "Teacher")
+                    ShowTeacherDashboard();
+                else
+                    ShowStudentDashboard();
+            });
+
+            Content = vm;
+        }
+
     }
 }
