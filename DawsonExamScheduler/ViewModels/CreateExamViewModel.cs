@@ -77,6 +77,11 @@ public class CreateExamViewModel : ViewModelBase
         // For now, start time and end time are manually entered from today to five years
         ExamRooms =  new ObservableCollection<Resource>(_resourceManager.GetAvailableRooms(DateTime.Today, DateTime.Today.AddYears(5)));
 
+        // Set a default date and time (today, 9:30am, and 10:30am)
+        Date = DateTime.Today; 
+        StartTime = new TimeSpan(9, 30, 0); 
+        EndTime = StartTime.Add(TimeSpan.FromHours(1));
+
         // Setup create exam command
         var addExamEnabled = this.WhenAnyValue(
             x => x.Title,
