@@ -60,7 +60,7 @@ namespace ExamBooking.BusinessLogic
 
         public override string ToString()
         {
-            return $"{Name} (Qty: {Quantity})";
+            return $"{Name} ({Type}) - Qty: {Quantity} | Category: {Category} | Expiry date: {ExpiryDate}";
         }
 
     }
