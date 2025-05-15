@@ -342,7 +342,7 @@ namespace DawsonExamScheduler.ViewModels
             vm.ViewRequested.Subscribe(_ => { ShowExamSelectorForResources(); });
             vm.AddRequested.Subscribe(_ => ShowAddResource());
             vm.UpdateRequested.Subscribe(_ => ShowUpdateResource());
-            vm.RemoveRequested.Subscribe(_ => {/* TODO */});
+            vm.RemoveRequested.Subscribe(_ => ShowRemoveResource());
             vm.SortRequested.Subscribe(_ => {/* TODO */});
             vm.BackRequested.Subscribe(_ => ShowTeacherDashboard());
             Content = vm;
@@ -521,6 +521,42 @@ namespace DawsonExamScheduler.ViewModels
             {
                 ShowManageResourceMenu();
             });
+
+            Content = vm;
+        }
+        //Remove/delete a resource
+        public void ShowRemoveResource()
+        {
+            if (LoggedInUser is not Teacher teacher) return;
+
+            var allResources = _resourceManager.GetAllResources();
+
+            var vm = new RemoveResourceViewModel(allResources);
+
+            vm.RemoveResourceRequested.Subscribe(resourceId =>
+            {
+                try
+                {
+                    bool success = _resourceManager.RemoveResource(resourceId);
+                    if (success)
+                    {
+                        Console.WriteLine($"Resource ID {resourceId} removed successfully");
+                        ShowManageResourceMenu();
+                    }
+                    else
+                    {
+                        Console.WriteLine($"Failed to remove resource with ID {resourceId}");
+                    }
+                }
+                catch (Exception ex)
+                {
+                    Console.WriteLine("Exception while removing resource: " + ex.Message);
+                    ShowManageResourceMenu();
+                }
+            });
+
+
+            vm.BackRequested.Subscribe(_ => ShowManageResourceMenu());
 
             Content = vm;
         }
