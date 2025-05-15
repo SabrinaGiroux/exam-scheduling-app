@@ -17,13 +17,19 @@ namespace ExamBooking.BusinessLogic
         }
 
         // Creates a new exam and saves it to the db.
-        public string? CreateExam(Exam newExam)
+        public string? CreateExam(Exam newExam, List<Exam> currentExams)
         {
             try {
                 // Check that the exam date is not in the past 
                 if (newExam.Date < DateTime.Now)
                 {
                     return "Error: Exam date cannot be in the past";
+                }
+
+                // Check that there is no conflict with the teacher's other exams
+                if (CheckConflict(currentExams, newExam))
+                {
+                    return "Error: you have another event scheduled at this time, please try again";
                 }
 
                 _context.Exams.Add(newExam);
@@ -131,6 +137,33 @@ namespace ExamBooking.BusinessLogic
             _context.Exams.Remove(exam);
             _context.SaveChanges();
             return true;
+        }
+
+        private bool CheckConflict(List<Exam> existingExams, Exam newExam)
+        {
+            foreach (var exam in existingExams)
+            {
+
+                if (exam.Date != newExam.Date)
+                {
+                    return false;
+                }
+
+                var existingStart = exam.StartTime;
+                var existingEnd = exam.EndTime;
+
+                var newStart = newExam.StartTime;
+                var newEnd = newExam.EndTime;
+
+                // if on the same date, and new exam start before existing exam ends,
+                // and new end is after existing start, there is a conflict!
+                if (newStart < existingEnd && newEnd > existingStart)
+                {
+                    return true;
+                }
+
+            }
+            return false;
         }
 
         // Returns a string summary of all exams, or a message if no exams exist.
