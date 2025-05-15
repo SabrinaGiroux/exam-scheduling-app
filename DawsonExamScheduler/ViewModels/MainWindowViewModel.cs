@@ -226,11 +226,14 @@ namespace DawsonExamScheduler.ViewModels
             studentVM.ViewResourcesRequested.Subscribe(_ => { /* TODO */ });
             // Book a resource(s) that teacher provided for the specific exam
             studentVM.BookResourceRequested.Subscribe(_ => { /* TODO */ });
+            // show exam attendees (same logic as teacher dashboard)
+            studentVM.ViewAttendeesRequested.Subscribe(_ => { ShowExamAttendeeSelector(); });
             //cancel exam that student booked earlier
             studentVM.CancelExamRequested.Subscribe(_ =>
             {
                 ShowCancelExam(studentExams);
             });
+
             //back to main dashboard
             studentVM.BackRequested.Subscribe(_ => PrepareMainPage(LoggedInUser));
 
@@ -357,7 +360,17 @@ namespace DawsonExamScheduler.ViewModels
             {
                 ShowExamAttendees(exam);
             });
-            selectExamVM.BackRequested.Subscribe(_ => ShowTeacherDashboard());
+            selectExamVM.BackRequested.Subscribe(_ =>
+            {
+                if (LoggedInUser.Role == "Teacher")
+                {
+                    ShowTeacherDashboard();
+                }
+                else
+                {                    
+                    ShowStudentDashboard();
+                }
+            });
 
             Content = selectExamVM;
         }
