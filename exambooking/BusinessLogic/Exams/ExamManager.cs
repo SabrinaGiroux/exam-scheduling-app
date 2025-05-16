@@ -17,10 +17,25 @@ namespace ExamBooking.BusinessLogic
         }
 
         // Creates a new exam and saves it to the db.
-        public string? CreateExam(Exam newExam)
+        public string? CreateExam(Exam newExam, List<Exam> currentExams)
         {
             try
             {
+                // Check that the exam date is not in the past 
+                if (newExam.Date < DateTime.Now)
+                {
+                    return "Error: Exam date cannot be in the past";
+                }
+
+                // Check that start time is before end time
+                if (newExam.StartTime > newExam.EndTime) return "Error: Start time must be before end time!";
+
+                // Check that there is no conflict with the teacher's other exams
+                if (CheckConflict(currentExams, newExam))
+                {
+                    return "Error: you have another event scheduled at this time, please try again";
+                }
+
                 _context.Exams.Add(newExam);
                 _context.SaveChanges();
                 return null;
@@ -133,6 +148,33 @@ namespace ExamBooking.BusinessLogic
             return true;
         }
 
+        private bool CheckConflict(List<Exam> existingExams, Exam newExam)
+        {
+            foreach (var exam in existingExams)
+            {
+
+                if (exam.Date != newExam.Date)
+                {
+                    return false;
+                }
+
+                var existingStart = exam.StartTime;
+                var existingEnd = exam.EndTime;
+
+                var newStart = newExam.StartTime;
+                var newEnd = newExam.EndTime;
+
+                // if on the same date, and new exam start before existing exam ends,
+                // and new end is after existing start, there is a conflict!
+                if (newStart < existingEnd && newEnd > existingStart)
+                {
+                    return true;
+                }
+
+            }
+            return false;
+        }
+
         // Returns a string summary of all exams, or a message if no exams exist.
         public List<Exam> ViewAllExams()
         {
@@ -167,14 +209,22 @@ namespace ExamBooking.BusinessLogic
         }
 
         // Adds a student to the specified exam, if not already added
-        public void AddAttendee(int examId, Student student)
+        public string AddAttendee(int examId, Student student, List<Exam> studentExams)
         {
             var exam = _context.Exams.Include(e => e.Attendees).FirstOrDefault(e => e.ExamID == examId);
+
+            // Check for conflicts
+            if (CheckConflict(studentExams, exam) == true)
+            {
+                return "Error: you have another exam at this time!";
+            }
+
             if (exam != null && !exam.Attendees.Any(u => u.UserID == student.UserID))
             {
                 exam.Attendees.Add(student);
                 _context.SaveChanges();
             }
+            return "";
         }
 
         // Removes a student from the exam attendee list.

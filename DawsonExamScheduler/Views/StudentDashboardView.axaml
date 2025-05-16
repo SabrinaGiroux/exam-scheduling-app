@@ -11,6 +11,7 @@
         <Button Content="View Attendees of an Exam" Command="{Binding ViewAttendeesRequested}" />
         <Button Content="View Resources for Your Exam" Command="{Binding ViewResourcesCommand}" Width="300" Margin="0,5"/>
         <Button Content="Book a Resource for Your Exam" Command="{Binding BookResourceCommand}" Width="300" Margin="0,5"/>
+        <Button Content="View Exam Attendees" Command="{Binding ViewAttendeesCommand}" Width="300" Margin="0,5" />
         <Button Content="Cancel an Exam" Command="{Binding CancelExamCommand}" Width="300" Margin="0,5" />
         
         <Button Content="Back to Main Dashboard" Command="{Binding BackCommand}" Width="300" Margin="0,5" />
