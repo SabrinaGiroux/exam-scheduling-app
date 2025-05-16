@@ -38,7 +38,12 @@ namespace ExamBooking.BusinessLogic.Helpers
         // Filter resources by availability
         public static List<Resource> FilterResourcesByAvailability(List<Resource> resources, bool available)
         {
-            return resources.Where(r => r.IsAvailable == available).ToList();
+            if (resources == null)
+                return new List<Resource>();
+
+            return resources
+                .Where(r => r != null && r.IsAvailable == available)
+                .ToList();
         }
         // Filter resources by category
         public static List<Resource> FilterResourcesByCategory(List<Resource> resources, string category)

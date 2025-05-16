@@ -1,37 +1,35 @@
 <UserControl xmlns="https://github.com/avaloniaui"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
-             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-             xmlns:vm="clr-namespace:DawsonExamScheduler.ViewModels"
-             mc:Ignorable="d"
-             d:DesignWidth="800" d:DesignHeight="600"
              x:Class="DawsonExamScheduler.Views.ViewResourcesForExamView">
-    
-    <StackPanel Margin="20">
-        <TextBlock Text="Resources for Exam" FontSize="20" Margin="0,0,0,10"/>
+    <StackPanel Margin="20" Spacing="10">
+        <TextBlock Text="Resources for This Exam" FontSize="20" FontWeight="Bold" />
+        
+        <StackPanel>
+            <StackPanel Orientation="Horizontal" Spacing="10">
+                <TextBlock Text="Name" Width="120" FontWeight="Bold"/>
+                <TextBlock Text="Category" Width="100" FontWeight="Bold"/>
+                <TextBlock Text="Qty" Width="60" FontWeight="Bold"/>
+                <TextBlock Text="Type" Width="100" FontWeight="Bold"/>
+                <TextBlock Text="Capacity" Width="80" FontWeight="Bold"/>
+                <TextBlock Text="Expiry Date" Width="200" FontWeight="Bold"/>
+            </StackPanel>
 
-        <TextBox Watermark="Category..." Width="400"
-                 Text="{Binding CategoryFilter, Mode=TwoWay}" />
-
-        <StackPanel Orientation="Horizontal" Margin="0,10,0,10" Spacing="10">
-            <Button Content="Filter by Category" Command="{Binding FilterByCategoryCommand}" />
-            <Button Content="Sort by Quantity" Command="{Binding SortByQuantityCommand}" />
-            <Button Content="Sort by Name" Command="{Binding SortByNameCommand}" />
-            <Button Content="Show All" Command="{Binding ResetFiltersCommand}" />
+            <ItemsControl ItemsSource="{Binding ExamResources}">
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate>
+                        <StackPanel Orientation="Horizontal" Spacing="10">
+                            <TextBlock Text="{Binding Name}" Width="120"/>
+                            <TextBlock Text="{Binding Category}" Width="100"/>
+                            <TextBlock Text="{Binding Quantity}" Width="60"/>
+                            <TextBlock Text="{Binding Type}" Width="100"/>
+                            <TextBlock Text="{Binding Capacity}" Width="80"/>
+                            <TextBlock Text="{Binding ExpiryDate}" Width="140"/>
+                        </StackPanel>
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
         </StackPanel>
 
-        <ItemsControl ItemsSource="{Binding Resources}">
-            <ItemsControl.ItemTemplate>
-                <DataTemplate>
-                    <StackPanel Margin="5">
-                        <TextBlock Text="{Binding Name}" FontWeight="Bold"/>
-                        <TextBlock Text="{Binding Category}" FontStyle="Italic"/>
-                        <TextBlock Text="{Binding Quantity}" />
-                    </StackPanel>
-                </DataTemplate>
-            </ItemsControl.ItemTemplate>
-        </ItemsControl>
-
-        <Button Content="Back" Command="{Binding BackCommand}" HorizontalAlignment="Left" Margin="0,20,0,0"/>
+        <Button Content="Back" Command="{Binding BackCommand}" />
     </StackPanel>
 </UserControl>

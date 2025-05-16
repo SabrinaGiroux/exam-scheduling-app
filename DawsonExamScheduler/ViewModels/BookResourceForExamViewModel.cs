@@ -46,14 +46,23 @@ public class BookResourceForExamViewModel : ViewModelBase
 
     private void LoadResources()
     {
-        var resources = _resourceManager.GetResourcesForExam(_exam.ExamID)
-            .Where(r => r.GetType() != typeof(ExaminationRoom) && r.IsAvailable && r.Quantity > 0)
-            .ToList();
+        try
+        {
+            var resources = _resourceManager.GetResourcesForExam(_exam.ExamID)
+                .Where(r => r.ResourceType != "ExaminationRoom" && r.IsAvailable && r.Quantity > 0);
 
-        AvailableResources.Clear();
-        foreach (var r in resources)
-            AvailableResources.Add(r);
+
+            AvailableResources.Clear();
+            foreach (var r in resources)
+                AvailableResources.Add(r);
+        }
+        catch (Exception ex)
+        {
+            StatusMsg = $"Error loading resources: {ex.Message}";
+            Console.WriteLine($"[ERROR] LoadResources: {ex}");
+        }
     }
+
 
     private void BookResource()
     {

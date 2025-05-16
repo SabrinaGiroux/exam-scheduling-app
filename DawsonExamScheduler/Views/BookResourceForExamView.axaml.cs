@@ -1,13 +1,13 @@
-using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Markup.Xaml;
 
-namespace DawsonExamScheduler.Views;
-
-public partial class BookResourceForExamView : UserControl
+namespace DawsonExamScheduler.Views
 {
-    public BookResourceForExamView()
+    public partial class BookResourceForExamView : UserControl
     {
-        InitializeComponent();
+        public BookResourceForExamView()
+        {
+            InitializeComponent();
+        }
     }
 }

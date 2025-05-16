@@ -4,7 +4,7 @@
              x:Class="DawsonExamScheduler.Views.SelectExamView">
     
     <StackPanel Margin="20" Spacing="10">
-        <TextBlock Text="Select an Exam to View Attendees" FontSize="18" />
+        <TextBlock Text="Select an Exam" FontSize="18" />
 
         <ItemsControl ItemsSource="{Binding Exams}">
             <ItemsControl.ItemTemplate>
