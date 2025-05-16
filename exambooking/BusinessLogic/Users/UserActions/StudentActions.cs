@@ -56,7 +56,7 @@ namespace ExamBooking.BusinessLogic
             {
                 exam.Attendees = new List<Student>();
             }
-            _examManager.AddAttendee(examId, student);
+            // _examManager.AddAttendee(examId, student);
         }
 
         /// <summary>

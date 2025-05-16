@@ -310,7 +310,13 @@ namespace DawsonExamScheduler.ViewModels
             var vm = new CreateExamViewModel(_examManager, _resourceManager, LoggedInUser);
             vm.CreateExam.Subscribe(_ =>
             {
-                bool success = vm.AddNewExam();
+                // Get list of teachers exams 
+                List<Exam> teacherExams = _examManager.GetTeacherExams(
+                    LoggedInUser.UserID,
+                    DateTime.Now,
+                    DateTime.Now.AddYears(1)
+                );
+                bool success = vm.AddNewExam(teacherExams);
                 if (success)
                 {
                     List<Exam> exams = _examManager.ViewAllExams();
@@ -435,7 +441,23 @@ namespace DawsonExamScheduler.ViewModels
                 try
                 {
                     Student student = (Student)LoggedInUser;
-                    _examManager.AddAttendee(vm.SelectedExam.ExamID, student);
+
+                    // Get exams for the student
+                    List<Exam> studentExams = _examManager.GetStudentExams(
+                    student,
+                    DateTime.Now,
+                    DateTime.Now.AddYears(1)
+                    );
+
+                    // Add an attendee, display an error message if it doesn't succeed
+                    string msg = _examManager.AddAttendee(vm.SelectedExam.ExamID, student, exams);
+                    if (msg != "")
+                    {
+                        vm.ErrorMsg = msg;
+                    }
+                    else {
+                        ShowYourExams();
+                    }
                 }
                 catch
                 {
@@ -467,7 +489,15 @@ namespace DawsonExamScheduler.ViewModels
             });
             vm.GoBackCommand.Subscribe(_ =>
             {
-                ShowManageExamMenu();
+                if (LoggedInUser.Role == "Teacher")
+                {
+                    ShowManageExamMenu();
+                }
+                else
+                {
+                    ShowStudentDashboard();
+                }
+                
             });
         }
 
