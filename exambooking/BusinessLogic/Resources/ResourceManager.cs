@@ -149,5 +149,22 @@ namespace ExamBooking.BusinessLogic
                 .Where(r => r.Category.ToLower() == category.ToLower())
                 .ToList();
         }
+
+        // Checks if a resource is in use by any of the exams
+        public bool IsResourceInUse(List<Exam> exams, int resourceId)
+        {
+            foreach (var exam in exams)
+            {
+                if (exam.ProvidedResources.Any(r => r.ResourceID == resourceId))
+                {
+                    return true;
+                }
+                else if (exam.RoomId == resourceId)
+                {
+                    return true;
+                }
+            }
+            return false;
+        }
     }
 }
