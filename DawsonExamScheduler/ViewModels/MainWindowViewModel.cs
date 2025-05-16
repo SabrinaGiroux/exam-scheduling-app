@@ -616,6 +616,7 @@ namespace DawsonExamScheduler.ViewModels
             if (LoggedInUser is not Teacher teacher) return;
 
             var allResources = _resourceManager.GetAllResources();
+            var allExams = _examManager.ViewAllExams();
 
             var vm = new RemoveResourceViewModel(allResources);
 
@@ -623,6 +624,15 @@ namespace DawsonExamScheduler.ViewModels
             {
                 try
                 {
+                    // check if the resource has an exam associated with it 
+                    bool hasExam = _resourceManager.IsResourceInUse(allExams, resourceId);
+
+                    if (hasExam)
+                    {
+                        vm.ErrorMsg = "This resource is currently associated with an exam. Please delete the exam first.";
+                        return;
+                    }
+
                     bool success = _resourceManager.RemoveResource(resourceId);
                     if (success)
                     {
@@ -636,8 +646,7 @@ namespace DawsonExamScheduler.ViewModels
                 }
                 catch (Exception ex)
                 {
-                    Console.WriteLine("Exception while removing resource: " + ex.Message);
-                    ShowManageResourceMenu();
+                    vm.ErrorMsg = "Exception while removing resource: " + ex.Message;
                 }
             });
 
