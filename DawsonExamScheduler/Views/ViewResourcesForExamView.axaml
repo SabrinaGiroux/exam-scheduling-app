@@ -1,0 +1,35 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="DawsonExamScheduler.Views.ViewResourcesForExamView">
+    <StackPanel Margin="20" Spacing="10">
+        <TextBlock Text="Resources for This Exam" FontSize="20" FontWeight="Bold" />
+        
+        <StackPanel>
+            <StackPanel Orientation="Horizontal" Spacing="10">
+                <TextBlock Text="Name" Width="120" FontWeight="Bold"/>
+                <TextBlock Text="Category" Width="100" FontWeight="Bold"/>
+                <TextBlock Text="Qty" Width="60" FontWeight="Bold"/>
+                <TextBlock Text="Type" Width="100" FontWeight="Bold"/>
+                <TextBlock Text="Capacity" Width="80" FontWeight="Bold"/>
+                <TextBlock Text="Expiry Date" Width="200" FontWeight="Bold"/>
+            </StackPanel>
+
+            <ItemsControl ItemsSource="{Binding ExamResources}">
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate>
+                        <StackPanel Orientation="Horizontal" Spacing="10">
+                            <TextBlock Text="{Binding Name}" Width="120"/>
+                            <TextBlock Text="{Binding Category}" Width="100"/>
+                            <TextBlock Text="{Binding Quantity}" Width="60"/>
+                            <TextBlock Text="{Binding Type}" Width="100"/>
+                            <TextBlock Text="{Binding Capacity}" Width="80"/>
+                            <TextBlock Text="{Binding ExpiryDate}" Width="140"/>
+                        </StackPanel>
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
+        </StackPanel>
+
+        <Button Content="Back" Command="{Binding BackCommand}" />
+    </StackPanel>
+</UserControl>

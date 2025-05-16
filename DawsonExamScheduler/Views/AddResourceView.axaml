@@ -1,0 +1,34 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:vm="clr-namespace:DawsonExamScheduler.ViewModels"
+             mc:Ignorable="d"
+             d:DesignWidth="800" d:DesignHeight="600"
+             x:Class="DawsonExamScheduler.Views.AddResourceView">
+    
+    <StackPanel Margin="20" Spacing="10">
+        <TextBlock Text="Add Resource to Exam" FontSize="20" />
+        
+        <ComboBox ItemsSource="{Binding TeacherExams}"
+          SelectedItem="{Binding SelectedExam}"
+          Width="300">
+            <ComboBox.ItemTemplate>
+                <DataTemplate>
+                    <TextBlock Text="{Binding EventTitle}" />
+                </DataTemplate>
+            </ComboBox.ItemTemplate>
+        </ComboBox>
+
+        <TextBox Watermark="Resource Name" Text="{Binding Name}" Width="300"/>
+        <TextBox Watermark="Type (consumable/reusable)" Text="{Binding Type}" Width="300"/>
+        <TextBox Watermark="Category" Text="{Binding Category}" Width="300"/>
+        <TextBox Watermark="Quantity" Text="{Binding Quantity}" Width="300"/>
+        <DatePicker SelectedDate="{Binding ExpiryDate}" Width="300"/>
+
+        <StackPanel Orientation="Horizontal" Spacing="10">
+            <Button Content="Add" Command="{Binding AddResourceCommand}" />
+            <Button Content="Back" Command="{Binding BackCommand}" />
+        </StackPanel>
+    </StackPanel>
+</UserControl>

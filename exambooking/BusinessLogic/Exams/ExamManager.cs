@@ -19,7 +19,8 @@ namespace ExamBooking.BusinessLogic
         // Creates a new exam and saves it to the db.
         public string? CreateExam(Exam newExam, List<Exam> currentExams)
         {
-            try {
+            try
+            {
                 // Check that the exam date is not in the past 
                 if (newExam.Date < DateTime.Now)
                 {
@@ -39,18 +40,21 @@ namespace ExamBooking.BusinessLogic
                 _context.SaveChanges();
                 return null;
             }
-            catch(Exception e) {
+            catch (Exception e)
+            {
                 Exception? innerException = e.InnerException;
-                if (innerException == null) {
+                if (innerException == null)
+                {
                     return e.Message;
                 }
-                else {
+                else
+                {
                     Console.WriteLine(innerException.Message);
                     return innerException.Message;
                 }
-               
+
             }
-            
+
         }
 
         // Prompts the user for exam info through console input and returns the values
@@ -109,7 +113,8 @@ namespace ExamBooking.BusinessLogic
                 _context.SaveChanges();
                 return true;
             }
-            else {
+            else
+            {
                 return false;
             }
         }
@@ -134,7 +139,8 @@ namespace ExamBooking.BusinessLogic
         {
             var exam = this.ViewExam(examId);
 
-            if (exam == null){
+            if (exam == null)
+            {
                 return false;
             }
             _context.Exams.Remove(exam);

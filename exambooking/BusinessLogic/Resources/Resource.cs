@@ -32,6 +32,9 @@ namespace ExamBooking.BusinessLogic
         // Expiration or deactivation date of the resource - utc
         public DateTime ExpiryDate { get; set; }
 
+        public string ResourceType { get; set; } = "";
+
+
         // reverse navigation property from Resource to Exam: list of exams this resource is assigned to
         public List<Exam> AssignedExams { get; set; } = new();
 
@@ -54,5 +57,11 @@ namespace ExamBooking.BusinessLogic
         /// Abstract method to determine if the resource is available during a specific time
         ///Subclasses must implement their own availability logic
         public abstract bool IsAvailableDuring(DateTime startTime, DateTime endTime);
+
+        public override string ToString()
+        {
+            return $"{Name} ({Type}) - Qty: {Quantity} | Category: {Category} | Expiry date: {ExpiryDate}";
+        }
+
     }
 }

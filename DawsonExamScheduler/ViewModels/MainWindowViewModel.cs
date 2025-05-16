@@ -5,6 +5,8 @@ using System.Reactive.Linq;
 using ExamBooking.Data;
 using System.Reactive;
 using ReactiveUI;
+using DawsonExamScheduler.ViewModels;
+
 
 namespace DawsonExamScheduler.ViewModels
 {
@@ -223,17 +225,57 @@ namespace DawsonExamScheduler.ViewModels
                 ShowYourExams();
             });
             //show resources of a specific exams that student booked
-            studentVM.ViewResourcesRequested.Subscribe(_ => { /* TODO */ });
+            studentVM.ViewResourcesRequested.Subscribe(_ =>
+            {
+                var exams = _examManager.GetStudentExams((Student)LoggedInUser, DateTime.Now, DateTime.Now.AddMonths(3));
+                if (exams.Count == 0)
+                {
+                    Console.WriteLine("You are not registered for any exams");
+                    return;
+                }
+
+                var selectExamVM = new SelectExamViewModel(exams);
+                selectExamVM.ExamSelected.Subscribe(exam =>
+                {
+                    var vm = new ViewResourcesForExamViewModel(exam, _resourceManager);
+                    vm.BackRequested.Subscribe(__ => ShowStudentDashboard());
+                    Content = vm;
+                });
+                selectExamVM.BackRequested.Subscribe(__ => ShowStudentDashboard());
+
+                Content = selectExamVM;
+            });
             // Book a resource(s) that teacher provided for the specific exam
-            studentVM.BookResourceRequested.Subscribe(_ => { /* TODO */ });
-            // show exam attendees (same logic as teacher dashboard)
-            studentVM.ViewAttendeesRequested.Subscribe(_ => { ShowExamAttendeeSelector(); });
+            studentVM.BookResourceRequested.Subscribe(_ =>
+            {
+                var exams = _examManager.GetStudentExams((Student)LoggedInUser, DateTime.Now, DateTime.Now.AddMonths(3));
+                if (exams.Count == 0)
+                {
+                    Console.WriteLine("You are not registered for any exams");
+                    return;
+                }
+
+                var selectExamVM = new SelectExamViewModel(exams);
+                selectExamVM.ExamSelected.Subscribe(exam =>
+                {
+                    var bookVM = new BookResourceForExamViewModel(exam, (Student)LoggedInUser, _resourceManager, _examManager);
+                    bookVM.BackRequested.Subscribe(__ => ShowStudentDashboard());
+                    Content = bookVM;
+                });
+                selectExamVM.BackRequested.Subscribe(__ => ShowStudentDashboard());
+
+                Content = selectExamVM;
+            });
             //cancel exam that student booked earlier
             studentVM.CancelExamRequested.Subscribe(_ =>
             {
                 ShowCancelExam(studentExams);
             });
-
+            //view attendees
+            studentVM.ViewAttendeesRequested.Subscribe(_ =>
+            {
+                ShowExamAttendeeSelector();
+            });
             //back to main dashboard
             studentVM.BackRequested.Subscribe(_ => PrepareMainPage(LoggedInUser));
 
@@ -348,11 +390,11 @@ namespace DawsonExamScheduler.ViewModels
         public void ShowManageResourceMenu()
         {
             var vm = new ManageResourceMenuViewModel();
-            vm.ViewRequested.Subscribe(_ => {/* TODO */});
-            vm.AddRequested.Subscribe(_ => {/* TODO */});
-            vm.UpdateRequested.Subscribe(_ => {/* TODO */});
-            vm.RemoveRequested.Subscribe(_ => {/* TODO */});
-            vm.SortRequested.Subscribe(_ => {/* TODO */});
+            vm.ViewRequested.Subscribe(_ => { ShowExamSelectorForResources(); });
+            vm.AddRequested.Subscribe(_ => ShowAddResource());
+            vm.UpdateRequested.Subscribe(_ => ShowUpdateResource());
+            vm.RemoveRequested.Subscribe(_ => ShowRemoveResource());
+            vm.SortRequested.Subscribe(_ => ShowFilteredResourceList());
             vm.BackRequested.Subscribe(_ => ShowTeacherDashboard());
             Content = vm;
         }
@@ -368,14 +410,10 @@ namespace DawsonExamScheduler.ViewModels
             });
             selectExamVM.BackRequested.Subscribe(_ =>
             {
-                if (LoggedInUser.Role == "Teacher")
-                {
+                if (LoggedInUser?.Role == "Teacher")
                     ShowTeacherDashboard();
-                }
                 else
-                {                    
                     ShowStudentDashboard();
-                }
             });
 
             Content = selectExamVM;
@@ -383,10 +421,16 @@ namespace DawsonExamScheduler.ViewModels
         public void ShowExamAttendees(Exam exam)
         {
             var vm = new ExamAttendeeViewModel(exam);
-            vm.GoBackRequested.Subscribe(_ => ShowTeacherDashboard());
+            vm.GoBackRequested.Subscribe(_ =>
+            {
+                if (LoggedInUser?.Role == "Teacher")
+                    ShowTeacherDashboard();
+                else
+                    ShowStudentDashboard();
+            });
+
             Content = vm;
         }
-
 
         public void ShowBookExam(List<Exam> exams)
         {
@@ -502,5 +546,113 @@ namespace DawsonExamScheduler.ViewModels
             Content = vm;
         }
 
+        public void ShowResourcesOfExam(Exam exam)
+        {
+            var allResources = _resourceManager.GetResourcesForExam(exam.ExamID);
+
+            var nonRoomResources = allResources
+                .Where(r => r.GetType() != typeof(ExaminationRoom))
+                .ToList();
+
+            var vm = new ViewResourcesForExamViewModel(exam, _resourceManager);
+            vm.BackRequested.Subscribe(_ => ShowManageResourceMenu());
+            Content = vm;
+        }
+        public void ShowExamSelectorForResources()
+        {
+            if (LoggedInUser is not Teacher teacher)
+                return;
+
+            var exams = _examManager.GetTeacherExams(
+                teacher.UserID,
+                DateTime.Now,
+                DateTime.Now.AddMonths(6)
+            );
+
+            var selectExamVM = new SelectExamViewModel(exams);
+
+            selectExamVM.ExamSelected.Subscribe(exam =>
+            {
+                ShowResourcesOfExam(exam);
+            });
+
+            selectExamVM.BackRequested.Subscribe(_ =>
+            {
+                ShowManageResourceMenu();
+            });
+
+            Content = selectExamVM;
+        }
+
+
+        //Add resource
+        public void ShowAddResource()
+        {
+            if (LoggedInUser is not Teacher teacher) return;
+
+            var vm = new AddResourceViewModel(_examManager, _resourceManager, teacher);
+
+            vm.ResourceAdded.Subscribe(_ => ShowManageResourceMenu());
+            vm.BackRequested.Subscribe(_ => ShowManageResourceMenu());
+
+            Content = vm;
+        }
+        //Update a resource
+        public void ShowUpdateResource()
+        {
+            var allResources = _resourceManager.GetAllResources();
+            var vm = new UpdateResourceViewModel(allResources, _resourceManager);
+
+            vm.BackRequested.Subscribe(_ =>
+            {
+                ShowManageResourceMenu();
+            });
+
+            Content = vm;
+        }
+        //Remove/delete a resource
+        public void ShowRemoveResource()
+        {
+            if (LoggedInUser is not Teacher teacher) return;
+
+            var allResources = _resourceManager.GetAllResources();
+
+            var vm = new RemoveResourceViewModel(allResources);
+
+            vm.RemoveResourceRequested.Subscribe(resourceId =>
+            {
+                try
+                {
+                    bool success = _resourceManager.RemoveResource(resourceId);
+                    if (success)
+                    {
+                        Console.WriteLine($"Resource ID {resourceId} removed successfully");
+                        ShowManageResourceMenu();
+                    }
+                    else
+                    {
+                        Console.WriteLine($"Failed to remove resource with ID {resourceId}");
+                    }
+                }
+                catch (Exception ex)
+                {
+                    Console.WriteLine("Exception while removing resource: " + ex.Message);
+                    ShowManageResourceMenu();
+                }
+            });
+
+            vm.BackRequested.Subscribe(_ => ShowManageResourceMenu());
+
+            Content = vm;
+        }
+        //Show all the resources in this program w filtering&sorting
+        public void ShowFilteredResourceList()
+        {
+            var allResources = _resourceManager.GetAllResources();
+            var vm = new FilteredResourceListViewModel(allResources);
+
+            vm.BackRequested.Subscribe(_ => ShowManageResourceMenu());
+            Content = vm;
+        }
     }
 }
