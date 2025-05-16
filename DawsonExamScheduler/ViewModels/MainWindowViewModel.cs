@@ -5,6 +5,8 @@ using System.Reactive.Linq;
 using ExamBooking.Data;
 using System.Reactive;
 using ReactiveUI;
+using DawsonExamScheduler.ViewModels;
+
 
 namespace DawsonExamScheduler.ViewModels
 {
@@ -223,7 +225,26 @@ namespace DawsonExamScheduler.ViewModels
                 ShowYourExams();
             });
             //show resources of a specific exams that student booked
-            studentVM.ViewResourcesRequested.Subscribe(_ => { /* TODO */ });
+            studentVM.ViewResourcesRequested.Subscribe(_ =>
+            {
+                var exams = _examManager.GetStudentExams((Student)LoggedInUser, DateTime.Now, DateTime.Now.AddMonths(3));
+                if (exams.Count == 0)
+                {
+                    Console.WriteLine("You are not registered for any exams");
+                    return;
+                }
+
+                var selectExamVM = new SelectExamViewModel(exams);
+                selectExamVM.ExamSelected.Subscribe(exam =>
+                {
+                    var vm = new ViewResourcesForExamViewModel(exam, _resourceManager);
+                    vm.BackRequested.Subscribe(__ => ShowStudentDashboard());
+                    Content = vm;
+                });
+                selectExamVM.BackRequested.Subscribe(__ => ShowStudentDashboard());
+
+                Content = selectExamVM;
+            });
             // Book a resource(s) that teacher provided for the specific exam
             studentVM.BookResourceRequested.Subscribe(_ =>
             {
@@ -503,7 +524,7 @@ namespace DawsonExamScheduler.ViewModels
                 .Where(r => r.GetType() != typeof(ExaminationRoom))
                 .ToList();
 
-            var vm = new ViewResourcesForExamViewModel(nonRoomResources);
+            var vm = new ViewResourcesForExamViewModel(exam, _resourceManager);
             vm.BackRequested.Subscribe(_ => ShowManageResourceMenu());
             Content = vm;
         }
