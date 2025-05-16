@@ -3,25 +3,40 @@
              xmlns:vm="clr-namespace:DawsonExamScheduler.ViewModels"
              x:Class="DawsonExamScheduler.Views.SelectExamView">
     
-    <StackPanel Margin="20" Spacing="10">
-        <TextBlock Text="Select an Exam" FontSize="18" />
 
-        <ItemsControl ItemsSource="{Binding Exams}">
+    <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center">
+        <TextBlock Text="Select an Exam" FontSize="18" HorizontalAlignment="Center" />
+        <TextBox Text="{Binding FilterUser}" Watermark="Enter username to filter" />
+        <StackPanel Orientation="Horizontal" Margin="10">
+            <Button Content="Filter by User" Command="{Binding FilterByUser}" Margin="5"/>
+            <Button Content="Show All" Command="{Binding ShowAll}" Margin="5"/>
+        </StackPanel>
+
+      <ItemsControl ItemsSource="{Binding FilteredExams}">
             <ItemsControl.ItemTemplate>
                 <DataTemplate>
-                    <Button Padding="10"
+                    <Button Padding="10" Margin="5" Width="300"
                             Command="{Binding DataContext.SelectExamCommand, RelativeSource={RelativeSource AncestorType=UserControl}}"
                             CommandParameter="{Binding}">
                         <StackPanel>
-                            <TextBlock Text="{Binding EventTitle}" FontWeight="Bold"/>
-                            <TextBlock Text="{Binding Date, StringFormat='Date: {0:yyyy-MM-dd}'}"/>
-                            <TextBlock Text="{Binding StartTime, StringFormat='Start: {0:hh\\:mm}'}"/>
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock Text="Exam Title: " FontWeight="Bold"/>
+                                <TextBlock Text="{Binding EventTitle}" />
+                            </StackPanel>
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock Text="Date: " FontWeight="Bold"/>
+                                <TextBlock Text="{Binding Date, StringFormat='{}{0:yyyy-MM-dd}'}"/>
+                            </StackPanel>
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock Text="Date: " FontWeight="Bold"/>
+                                <TextBlock Text="{Binding StartTime, StringFormat='{}{0:hh\\:mm}'}"/>
+                            </StackPanel>
                         </StackPanel>
                     </Button>
                 </DataTemplate>
             </ItemsControl.ItemTemplate>
         </ItemsControl>
 
-        <Button Content="Back" Command="{Binding BackCommand}" />
+        <Button Content="Back" Command="{Binding BackCommand}" Margin="5" HorizontalAlignment="Center"/>
     </StackPanel>
 </UserControl>

@@ -5,7 +5,7 @@
         Width="600" Height="450"
         Title="DawsonExamScheduler">
 
-   <ScrollViewer VerticalScrollBarVisibility="Auto">
+   <ScrollViewer Background="#05316c" VerticalScrollBarVisibility="Auto">
         <ContentControl Content="{Binding Content}" />
     </ScrollViewer>
 
