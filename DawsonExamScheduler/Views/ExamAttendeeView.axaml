@@ -4,20 +4,33 @@
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
              mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
              x:Class="DawsonExamScheduler.Views.ExamAttendeeView">
-  <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center">
+
+
+    <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center">
         <TextBlock Text="{Binding SelectedExam.ExamId}" FontSize="20" HorizontalAlignment="Center" />
         <ListBox ItemsSource="{Binding ExamAttendees}">
             <!-- Item template for each user item-->
             <ListBox.ItemTemplate>
                 <DataTemplate>
-                <StackPanel>
-                    <TextBlock Text="{Binding UserID}" /> 
-                    <TextBlock Text="{Binding Name}" /> 
-                    <TextBlock Text="{Binding Program}" /> 
-                </StackPanel>
+                <Border Margin="5" Padding="10">
+                    <StackPanel>
+                        <StackPanel Orientation="Horizontal">
+                                    <TextBlock Text="User ID: " FontWeight="Bold"/>
+                                    <TextBlock Text="{Binding UserID}" />
+                        </StackPanel>
+                        <StackPanel Orientation="Horizontal">
+                                    <TextBlock Text="Name: " FontWeight="Bold"/>
+                                    <TextBlock Text="{Binding Name}" />
+                        </StackPanel>
+                        <StackPanel Orientation="Horizontal">
+                                    <TextBlock Text="Program: " FontWeight="Bold"/>
+                                    <TextBlock Text="{Binding Program}" />
+                        </StackPanel>
+                    </StackPanel>
+                </Border>
                 </DataTemplate>
             </ListBox.ItemTemplate>
         </ListBox>
         <Button Content="Back" Command="{Binding GoBackCommand}" Margin="10" />
-    </StackPanel>
+    </StackPanel>       
 </UserControl>

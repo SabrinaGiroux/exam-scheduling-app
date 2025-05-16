@@ -19,6 +19,14 @@ public class RemoveResourceViewModel : ViewModelBase
     private readonly Subject<Unit> _backRequested = new();
     private readonly Subject<int> _removeRequested = new();
 
+    private string _errorMsg;
+
+    public string ErrorMsg
+    {
+        get => _errorMsg;
+        set => this.RaiseAndSetIfChanged(ref _errorMsg, value);
+    }
+
     public RemoveResourceViewModel(List<Resource> resources)
     {
         Resources = new ObservableCollection<Resource>(resources);

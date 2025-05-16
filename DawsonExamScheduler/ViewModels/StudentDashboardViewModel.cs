@@ -11,7 +11,6 @@ public class StudentDashboardViewModel : ViewModelBase
     public ReactiveCommand<Unit, Unit> ViewExamsCommand { get; }
     public ReactiveCommand<Unit, Unit> ViewResourcesCommand { get; }
     public ReactiveCommand<Unit, Unit> BookResourceCommand { get; }
-    public ReactiveCommand<Unit, Unit> ViewAttendeesCommand { get; }
     public ReactiveCommand<Unit, Unit> CancelExamCommand { get; }
     public ReactiveCommand<Unit, Unit> BackCommand { get; }
 
@@ -25,9 +24,6 @@ public class StudentDashboardViewModel : ViewModelBase
 
     public IObservable<Unit> BookResourceRequested => _bookResourceRequested;
     private readonly Subject<Unit> _bookResourceRequested = new();
-
-    public IObservable<Unit> ViewAttendeesRequested => _viewAttendeesRequested;
-    private readonly Subject<Unit> _viewAttendeesRequested = new();
 
     public IObservable<Unit> CancelExamRequested => _cancelExamRequested;
     private readonly Subject<Unit> _cancelExamRequested = new();

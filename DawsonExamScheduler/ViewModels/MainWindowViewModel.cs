@@ -1,6 +1,7 @@
 ﻿using ExamBooking.BusinessLogic.Users;
 using ExamBooking.BusinessLogic;
 using System;
+using System.Collections.ObjectModel;
 using System.Reactive.Linq;
 using ExamBooking.Data;
 using System.Reactive;
@@ -415,6 +416,29 @@ namespace DawsonExamScheduler.ViewModels
                 else
                     ShowStudentDashboard();
             });
+            selectExamVM.FilterByUser.Subscribe(_ =>
+            {
+                // get user by username
+                User chosenUser = _userManager.GetUserByUsername(selectExamVM.FilterUser);
+                if (chosenUser == null) { selectExamVM.FilterUser = ""; }
+                // if they are a student, filter exams, else, catch exception
+                try
+                {
+                    Student chosenStudent = (Student)chosenUser;
+                    var filteredExams = _examManager.GetStudentExams(
+                        chosenStudent,
+                        DateTime.Now,
+                        DateTime.Now.AddYears(1)
+                    );
+                    selectExamVM.SetList(new ObservableCollection<Exam>(filteredExams)); 
+
+                }
+                catch
+                {
+                    selectExamVM.FilterUser = "";
+                }
+
+            });
 
             Content = selectExamVM;
         }
@@ -616,6 +640,7 @@ namespace DawsonExamScheduler.ViewModels
             if (LoggedInUser is not Teacher teacher) return;
 
             var allResources = _resourceManager.GetAllResources();
+            var allExams = _examManager.ViewAllExams();
 
             var vm = new RemoveResourceViewModel(allResources);
 
@@ -623,6 +648,15 @@ namespace DawsonExamScheduler.ViewModels
             {
                 try
                 {
+                    // check if the resource has an exam associated with it 
+                    bool hasExam = _resourceManager.IsResourceInUse(allExams, resourceId);
+
+                    if (hasExam)
+                    {
+                        vm.ErrorMsg = "This resource is currently associated with an exam. Please delete the exam first.";
+                        return;
+                    }
+
                     bool success = _resourceManager.RemoveResource(resourceId);
                     if (success)
                     {
@@ -636,8 +670,7 @@ namespace DawsonExamScheduler.ViewModels
                 }
                 catch (Exception ex)
                 {
-                    Console.WriteLine("Exception while removing resource: " + ex.Message);
-                    ShowManageResourceMenu();
+                    vm.ErrorMsg = "Exception while removing resource: " + ex.Message;
                 }
             });
 

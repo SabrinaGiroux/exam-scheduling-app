@@ -49,7 +49,7 @@ namespace ExamBooking.BusinessLogic
         /// </summary>
         public User? GetUserByUsername(string username)
         {
-            User? userToFind = _context.Users.Single(u => u.Username == username);
+            User? userToFind = _context.Users.FirstOrDefault(u => u.Username == username);
 
             return userToFind;
         }
