@@ -1,6 +1,7 @@
 ﻿using ExamBooking.BusinessLogic.Users;
 using ExamBooking.BusinessLogic;
 using System;
+using System.Collections.ObjectModel;
 using System.Reactive.Linq;
 using ExamBooking.Data;
 using System.Reactive;
@@ -414,6 +415,29 @@ namespace DawsonExamScheduler.ViewModels
                     ShowTeacherDashboard();
                 else
                     ShowStudentDashboard();
+            });
+            selectExamVM.FilterByUser.Subscribe(_ =>
+            {
+                // get user by username
+                User chosenUser = _userManager.GetUserByUsername(selectExamVM.FilterUser);
+                if (chosenUser == null) { selectExamVM.FilterUser = ""; }
+                // if they are a student, filter exams, else, catch exception
+                try
+                {
+                    Student chosenStudent = (Student)chosenUser;
+                    var filteredExams = _examManager.GetStudentExams(
+                        chosenStudent,
+                        DateTime.Now,
+                        DateTime.Now.AddYears(1)
+                    );
+                    selectExamVM.SetList(new ObservableCollection<Exam>(filteredExams)); 
+
+                }
+                catch
+                {
+                    selectExamVM.FilterUser = "";
+                }
+
             });
 
             Content = selectExamVM;
