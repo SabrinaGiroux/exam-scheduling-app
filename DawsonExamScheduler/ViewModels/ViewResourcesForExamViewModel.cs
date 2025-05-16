@@ -1,4 +1,5 @@
 using ExamBooking.BusinessLogic;
+using ExamBooking.BusinessLogic.Users;
 using ReactiveUI;
 using System.Collections.ObjectModel;
 using System.Reactive;
@@ -8,63 +9,31 @@ namespace DawsonExamScheduler.ViewModels;
 
 public class ViewResourcesForExamViewModel : ViewModelBase
 {
-    private List<Resource> _originalResources;
-    public ObservableCollection<Resource> FilteredResources { get; }
+    private readonly Exam _exam;
+    private readonly ResourceManager _resourceManager;
 
-    public ReactiveCommand<Unit, Unit> FilterByCategoryCommand { get; }
-    public ReactiveCommand<Unit, Unit> SortByQuantityCommand { get; }
-    public ReactiveCommand<Unit, Unit> SortByNameCommand { get; }
-    public ReactiveCommand<Unit, Unit> ResetFiltersCommand { get; }
-    public ReactiveCommand<Unit, Unit> BackCommand { get; }
-
+    public ObservableCollection<Resource> ExamResources { get; } = new();
     private readonly Subject<Unit> _backRequested = new();
     public IObservable<Unit> BackRequested => _backRequested;
 
-    public string CategoryFilter { get; set; } = "";
+    public ReactiveCommand<Unit, Unit> BackCommand { get; }
 
-    public ViewResourcesForExamViewModel(List<Resource> resources)
+    public ViewResourcesForExamViewModel(Exam exam, ResourceManager resourceManager)
     {
-        _originalResources = resources;
-        FilteredResources = new ObservableCollection<Resource>(_originalResources);
+        _exam = exam;
+        _resourceManager = resourceManager;
 
-        FilterByCategoryCommand = ReactiveCommand.Create(FilterByCategory);
-        SortByQuantityCommand = ReactiveCommand.Create(SortByQuantity);
-        SortByNameCommand = ReactiveCommand.Create(SortByName);
-        ResetFiltersCommand = ReactiveCommand.Create(ResetFilters);
+        LoadResources();
         BackCommand = ReactiveCommand.Create(() => _backRequested.OnNext(Unit.Default));
     }
 
-    private void FilterByCategory()
+    private void LoadResources()
     {
-        var filtered = _originalResources
-            .Where(r => r.Category.Contains(CategoryFilter, StringComparison.OrdinalIgnoreCase))
-            .ToList();
-
-        FilteredResources.Clear();
-        foreach (var r in filtered)
-            FilteredResources.Add(r);
-    }
-
-    private void SortByQuantity()
-    {
-        var sorted = FilteredResources.OrderByDescending(r => r.Quantity).ToList();
-        FilteredResources.Clear();
-        foreach (var r in sorted)
-            FilteredResources.Add(r);
-    }
-
-    private void SortByName()
-    {
-        var sorted = FilteredResources.OrderBy(r => r.Name).ToList();
-        FilteredResources.Clear();
-        foreach (var r in sorted)
-            FilteredResources.Add(r);
-    }
-
-    private void ResetFilters()
-    {
-        FilteredResources.Clear();
-        foreach (var r in _originalResources)
-            FilteredResources.Add(r);
+        var resources = _resourceManager.GetResourcesForExam(_exam.ExamID);
+        ExamResources.Clear();
+        foreach (var r in resources)
+        {
+            ExamResources.Add(r);
+        }
     }
 }
