@@ -429,7 +429,15 @@ namespace DawsonExamScheduler.ViewModels
             });
             vm.GoBackCommand.Subscribe(_ =>
             {
-                ShowManageExamMenu();
+                if (LoggedInUser.Role == "Teacher")
+                {
+                    ShowManageExamMenu();
+                }
+                else
+                {
+                    ShowStudentDashboard();
+                }
+                
             });
         }
 
