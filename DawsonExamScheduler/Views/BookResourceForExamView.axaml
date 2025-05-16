@@ -1,0 +1,39 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="DawsonExamScheduler.Views.BookResourceForExamView">
+
+
+    <StackPanel Margin="20" Spacing="10">
+        <TextBlock Text="Book Resource for Exam" FontSize="20" FontWeight="Bold"/>
+
+        <StackPanel>
+            <StackPanel Orientation="Horizontal" Spacing="10">
+                <TextBlock Text="Name" Width="120" FontWeight="Bold"/>
+                <TextBlock Text="Category" Width="80" FontWeight="Bold"/>
+                <TextBlock Text="Qty" Width="60" FontWeight="Bold"/>
+            </StackPanel>
+
+            <ItemsControl ItemsSource="{Binding AvailableResources}">
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate>
+                        <StackPanel Orientation="Horizontal" Spacing="10">
+                            <TextBlock Text="{Binding Name}" Width="120"/>
+                            <TextBlock Text="{Binding Category}" Width="80"/>
+                            <TextBlock Text="{Binding Quantity}" Width="60"/>
+                        </StackPanel>
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
+        </StackPanel>
+
+        <TextBox Watermark="Enter resource name" Text="{Binding ResourceNameInput}" />
+        <TextBox Watermark="Enter quantity" Text="{Binding QuantityInput}" />
+        
+        <TextBlock Text="{Binding StatusMsg}" Foreground="Orange" />
+        
+        <StackPanel Orientation="Horizontal" Spacing="10">
+            <Button Content="Book" Command="{Binding BookCommand}" />
+            <Button Content="Back" Command="{Binding BackCommand}" />
+        </StackPanel>
+    </StackPanel>
+</UserControl>
