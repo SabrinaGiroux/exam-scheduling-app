@@ -11,7 +11,6 @@ public class StudentDashboardViewModel : ViewModelBase
     public ReactiveCommand<Unit, Unit> ViewExamsCommand { get; }
     public ReactiveCommand<Unit, Unit> ViewResourcesCommand { get; }
     public ReactiveCommand<Unit, Unit> BookResourceCommand { get; }
-    public ReactiveCommand<Unit, Unit> ViewAttendeesCommand { get; }
     public ReactiveCommand<Unit, Unit> CancelExamCommand { get; }
     public ReactiveCommand<Unit, Unit> BackCommand { get; }
 
@@ -26,14 +25,17 @@ public class StudentDashboardViewModel : ViewModelBase
     public IObservable<Unit> BookResourceRequested => _bookResourceRequested;
     private readonly Subject<Unit> _bookResourceRequested = new();
 
-    public IObservable<Unit> ViewAttendeesRequested => _viewAttendeesRequested;
-    private readonly Subject<Unit> _viewAttendeesRequested = new();
-
     public IObservable<Unit> CancelExamRequested => _cancelExamRequested;
     private readonly Subject<Unit> _cancelExamRequested = new();
 
     public IObservable<Unit> BackRequested => _backRequested;
     private readonly Subject<Unit> _backRequested = new();
+
+    //view attendees
+    public ReactiveCommand<Unit, Unit> ViewAttendeesRequested { get; }
+    private readonly Subject<Unit> _viewAttendeesRequested = new();
+    public IObservable<Unit> ViewAttendees => _viewAttendeesRequested;
+
 
     //see all exams
     public IObservable<Unit> SeeAllExamsRequested => _seeAllExamsRequested;
@@ -47,7 +49,7 @@ public class StudentDashboardViewModel : ViewModelBase
         BookResourceCommand = ReactiveCommand.Create(() => _bookResourceRequested.OnNext(Unit.Default));
         CancelExamCommand = ReactiveCommand.Create(() => _cancelExamRequested.OnNext(Unit.Default));
         BackCommand = ReactiveCommand.Create(() => _backRequested.OnNext(Unit.Default));
-        ViewAttendeesCommand = ReactiveCommand.Create(() => _viewAttendeesRequested.OnNext(Unit.Default));
+        ViewAttendeesRequested = ReactiveCommand.Create(() => _viewAttendeesRequested.OnNext(Unit.Default));
         ViewExamsCommand = ReactiveCommand.Create(() => _viewExamsRequested.OnNext(Unit.Default));
     }
 }
