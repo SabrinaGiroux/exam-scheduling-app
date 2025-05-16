@@ -203,14 +203,22 @@ namespace ExamBooking.BusinessLogic
         }
 
         // Adds a student to the specified exam, if not already added
-        public void AddAttendee(int examId, Student student)
+        public string AddAttendee(int examId, Student student, List<Exam> studentExams)
         {
             var exam = _context.Exams.Include(e => e.Attendees).FirstOrDefault(e => e.ExamID == examId);
+
+            // Check for conflicts
+            if (CheckConflict(studentExams, exam) == true)
+            {
+                return "Error: you have another exam at this time!";
+            }
+
             if (exam != null && !exam.Attendees.Any(u => u.UserID == student.UserID))
             {
                 exam.Attendees.Add(student);
                 _context.SaveChanges();
             }
+            return "";
         }
 
         // Removes a student from the exam attendee list.
