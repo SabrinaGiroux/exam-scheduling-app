@@ -17,10 +17,30 @@
                 <DataTemplate>
                     <Border Margin="5" Padding="10">
                         <StackPanel>
-                            <TextBlock Text="{Binding EventTitle}" FontWeight="Bold" />
-                            <TextBlock Text="{Binding Date}" />
-                            <TextBlock Text="{Binding StartTime}" />
-                            <TextBlock Text="{Binding EndTime}" />
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock Text="Exam Id: " FontWeight="Bold"/>
+                                <TextBlock Text="{Binding ExamID}" />
+                            </StackPanel>
+
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock Text="Title: " FontWeight="Bold"/>
+                                <TextBlock Text="{Binding EventTitle}" />
+                            </StackPanel>
+
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock Text="Date: " FontWeight="Bold"/>
+                                <TextBlock Text="{Binding Date, StringFormat='{}{0:yyyy-MM-dd}'}" />
+                            </StackPanel>
+
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock Text="Start: " FontWeight="Bold"/>
+                                <TextBlock Text="{Binding StartTime}" />
+                            </StackPanel>
+
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock Text="End: " FontWeight="Bold"/>
+                                <TextBlock Text="{Binding EndTime}" />
+                            </StackPanel>
                         </StackPanel>
                     </Border>
                 </DataTemplate>
