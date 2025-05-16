@@ -225,7 +225,26 @@ namespace DawsonExamScheduler.ViewModels
             //show resources of a specific exams that student booked
             studentVM.ViewResourcesRequested.Subscribe(_ => { /* TODO */ });
             // Book a resource(s) that teacher provided for the specific exam
-            studentVM.BookResourceRequested.Subscribe(_ => { /* TODO */ });
+            studentVM.BookResourceRequested.Subscribe(_ =>
+            {
+                var exams = _examManager.GetStudentExams((Student)LoggedInUser, DateTime.Now, DateTime.Now.AddMonths(3));
+                if (exams.Count == 0)
+                {
+                    Console.WriteLine("You are not registered for any exams");
+                    return;
+                }
+
+                var selectExamVM = new SelectExamViewModel(exams);
+                selectExamVM.ExamSelected.Subscribe(exam =>
+                {
+                    var bookVM = new BookResourceForExamViewModel(exam, (Student)LoggedInUser, _resourceManager, _examManager);
+                    bookVM.BackRequested.Subscribe(__ => ShowStudentDashboard());
+                    Content = bookVM;
+                });
+                selectExamVM.BackRequested.Subscribe(__ => ShowStudentDashboard());
+
+                Content = selectExamVM;
+            });
             //cancel exam that student booked earlier
             studentVM.CancelExamRequested.Subscribe(_ =>
             {
