@@ -20,7 +20,6 @@ namespace ExamBooking.Tests{
         
             var manager = new ExamManager(mockContext.Object);
             var exam = new Exam(
-                examID: 1,
                 eventTitle: "Math Final",
                 eventDescription: "Algebra Exam",
                 date: new DateTime(2023, 12, 15),
@@ -31,7 +30,7 @@ namespace ExamBooking.Tests{
             );
 
             // Act
-            manager.CreateExam(exam);
+            manager.CreateExam(exam, []);
 
             // Assert
             mockSet.Verify(m => m.Add(It.IsAny<Exam>()), Times.Once());
@@ -41,7 +40,7 @@ namespace ExamBooking.Tests{
         public void AddAttendee_ShouldAddStudentAndSaveChanges(){
             // Arrange
             var listData = new List<Exam>();
-            listData.Add(new Exam(1, "Math", "Final", 
+            listData.Add(new Exam("Math", "descr", 
                       DateTime.Now, DateTime.Now, DateTime.Now.AddHours(2), 
                       1));
 
@@ -57,15 +56,15 @@ namespace ExamBooking.Tests{
             mockContext.Setup(m => m.Exams).Returns(mockSet.Object);
     
             var manager = new ExamManager(mockContext.Object);
-            var exam = new Exam(1, "Math", "Final", 
+            var exam = new Exam("Math", "descr", 
                       DateTime.Now, DateTime.Now, DateTime.Now.AddHours(2), 
                       1);
-            var student = new Student(1, "student1", "John", 20, "he/him", "my name is john", "123", "Compsci");
+            var student = new Student("student1", "John", 20, "he/him", "my name is john", "123", "Compsci");
 
             mockSet.Setup(m => m.Find(1)).Returns(exam);
 
             // Act
-            manager.AddAttendee(1, student);
+            manager.AddAttendee(1, student, []);
 
             // Assert
             mockContext.Verify(m => m.SaveChanges(), Times.Once());
@@ -78,7 +77,7 @@ namespace ExamBooking.Tests{
             mockContext.Setup(m => m.Exams).Returns(mockSet.Object);
     
             var manager = new ExamManager(mockContext.Object);
-            var exam = new Exam(1, "Old Title", "Old Desc", 
+            var exam = new Exam("Old Title", "Old Desc", 
                       DateTime.Now, DateTime.Now, DateTime.Now.AddHours(2), 
                       1);
 
@@ -94,7 +93,6 @@ namespace ExamBooking.Tests{
         {
             // Arrange
             var exam = new Exam(
-                examID: 3,
                 eventTitle: "Algorithms Final",
                 eventDescription: "Sorting and searching algorithms",
                 date: new DateTime(2023, 12, 20),
@@ -107,7 +105,7 @@ namespace ExamBooking.Tests{
             var result = exam.ToString();
 
             // Assert
-            StringAssert.Contains(result, "Exam ID: 3");
+            StringAssert.Contains(result, "Exam ID: 1");
             StringAssert.Contains(result, "Event Title: Algorithms Final");
             StringAssert.Contains(result, "Date: 2023-12-20");
             StringAssert.Contains(result, "Start Time: 18:00");
@@ -132,7 +130,7 @@ namespace ExamBooking.Tests{
             var result = service.ViewAllExams();
 
             // Assert
-            Assert.AreEqual("There are no exams.", result);
+            Assert.AreEqual([], result);
         }
          [TestMethod]
         public void GetTeacherExams_FiltersCorrectly()
@@ -144,11 +142,11 @@ namespace ExamBooking.Tests{
 
             var listData = new List<Exam>
             {
-                new Exam(5, "Exam A", "Desc A", new DateTime(2023, 12, 10), 
+                new Exam("Exam A", "Desc A", new DateTime(2023, 12, 10), 
                     new DateTime(2023, 12, 10, 9, 0, 0), new DateTime(2023, 12, 10, 11, 0, 0), teacherId),
-                new Exam(6, "Exam B", "Desc B", new DateTime(2023, 12, 15), 
+                new Exam("Exam B", "Desc B", new DateTime(2023, 12, 15), 
                     new DateTime(2023, 12, 15, 13, 0, 0), new DateTime(2023, 12, 15, 15, 0, 0), 999), // Different teacher
-                new Exam(7, "Exam C", "Desc C", new DateTime(2024, 1, 10),  // Outside date range
+                new Exam("Exam C", "Desc C", new DateTime(2024, 1, 10),  // Outside date range
                     new DateTime(2024, 1, 10, 9, 0, 0), new DateTime(2024, 1, 10, 11, 0, 0), teacherId)
             };
 
