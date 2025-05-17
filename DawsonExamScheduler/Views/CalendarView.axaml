@@ -4,7 +4,7 @@
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
              mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
              x:Class="DawsonExamScheduler.Views.CalendarView">
-  <StackPanel>
+  <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center">
     <StackPanel Orientation="Horizontal" Margin="10" HorizontalAlignment="Center"> 
         <Button Content="Show all exams" Command="{Binding ShowAll}" Margin="5"/>
         <Button Content="Show your exams" Command="{Binding ShowYourExams}" Margin="5"/>
