@@ -31,9 +31,22 @@ public class StudentDashboardViewModel : ViewModelBase
     public IObservable<Unit> BackRequested => _backRequested;
     private readonly Subject<Unit> _backRequested = new();
 
+    //view attendees
+    public ReactiveCommand<Unit, Unit> ViewAttendeesRequested { get; }
+    private readonly Subject<Unit> _viewAttendeesRequested = new();
+    public IObservable<Unit> ViewAttendees => _viewAttendeesRequested;
+
+
     //see all exams
     public IObservable<Unit> SeeAllExamsRequested => _seeAllExamsRequested;
     private readonly Subject<Unit> _seeAllExamsRequested = new();
+
+
+    // see calendar view
+    public ReactiveCommand<Unit, Unit> ViewCalendarRequested { get; }
+    private readonly Subject<Unit> _viewCalendarRequested = new();
+    public IObservable<Unit> ViewCalendar => _viewCalendarRequested;
+
 
     public StudentDashboardViewModel()
     {
@@ -43,7 +56,8 @@ public class StudentDashboardViewModel : ViewModelBase
         BookResourceCommand = ReactiveCommand.Create(() => _bookResourceRequested.OnNext(Unit.Default));
         CancelExamCommand = ReactiveCommand.Create(() => _cancelExamRequested.OnNext(Unit.Default));
         BackCommand = ReactiveCommand.Create(() => _backRequested.OnNext(Unit.Default));
-        ViewAttendeesCommand = ReactiveCommand.Create(() => _viewAttendeesRequested.OnNext(Unit.Default));
+        ViewAttendeesRequested = ReactiveCommand.Create(() => _viewAttendeesRequested.OnNext(Unit.Default));
         ViewExamsCommand = ReactiveCommand.Create(() => _viewExamsRequested.OnNext(Unit.Default));
+        ViewCalendarRequested = ReactiveCommand.Create(() => _viewCalendarRequested.OnNext(Unit.Default));
     }
 }

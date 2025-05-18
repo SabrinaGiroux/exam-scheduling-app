@@ -14,8 +14,8 @@ namespace ExamBooking.Tests
         private Teacher GetMockTeacher()
         {
             return new Teacher(
-                userID: 1234,
                 username: "teacher1",
+                description: "teacher",
                 name: "Teacher One",
                 age: 40,
                 pronouns: "she/her",

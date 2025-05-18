@@ -207,6 +207,32 @@ namespace DawsonExamScheduler.ViewModels
             List<Exam> exams = _examManager.ViewAllExams();
             List<Exam> studentExams = _examManager.GetStudentExams(LoggedInUser, DateTime.Now, DateTime.Now.AddYears(1));
 
+            // show calendar view of exams
+            studentVM.ViewCalendarRequested.Subscribe(_ =>
+            {
+                var exams = _examManager.ViewAllExams();
+                var vm = new CalendarViewModel(exams);
+                vm.GoBackCommand.Subscribe(_ => ShowStudentDashboard());
+                vm.ShowAll.Subscribe(_ =>
+                {
+                    vm.ExamMsg = "All Exams:";
+                    vm.SetList(new ObservableCollection<Exam>(exams));
+                });
+                vm.ShowYourExams.Subscribe(_ =>
+                {
+                    vm.ExamMsg = "Your Exams:";
+                    if (LoggedInUser.Role == "Student")
+                    {
+                        var studentExams = _examManager.GetStudentExams(
+                             (Student)LoggedInUser,
+                             DateTime.Now,
+                             DateTime.Now.AddYears(1)
+                             );
+                        vm.SetList(new ObservableCollection<Exam>(studentExams));
+                    }
+                });
+                Content = vm;
+            });
             //show all exams
             studentVM.SeeAllExamsRequested.Subscribe(_ =>
             {

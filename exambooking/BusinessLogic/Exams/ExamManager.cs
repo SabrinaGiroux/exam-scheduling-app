@@ -155,7 +155,7 @@ namespace ExamBooking.BusinessLogic
 
                 if (exam.Date != newExam.Date)
                 {
-                    return false;
+                    continue;
                 }
 
                 var existingStart = exam.StartTime;

@@ -22,7 +22,7 @@ namespace ExamBooking.Tests
             var listData = new List<User>();
 
             string HashedPassword = PasswordAuthenticator.HashPassword("password59654");
-            listData.Add(new Student(1032495, "user1439584", "name test 12935", 23, "prinouns", "descriptin", HashedPassword, "cs"));
+            listData.Add(new Student("user1439584", "name test 12935", 23, "prinouns", "descriptin", HashedPassword, "cs"));
 
             var data = listData.AsQueryable();
 
@@ -40,7 +40,7 @@ namespace ExamBooking.Tests
             var user = service.Login("user1439584", "password59654");
 
             // Assert
-            Assert.AreEqual(1032495, user.UserID);
+            Assert.AreEqual("prinouns", user.Pronouns);
             Assert.AreEqual("name test 12935", user.Name);
         }
 
@@ -51,7 +51,7 @@ namespace ExamBooking.Tests
             // Arrange
             var listData = new List<User>();
 
-            listData.Add(new Student(1032495, "user1439584", "name", 23, "prinouns", "descriptin", "Student", "password"));
+            listData.Add(new Student("user1439584", "name", 23, "prinouns", "descriptin", "Student", "password"));
 
             var data = listData.AsQueryable();
 
@@ -69,7 +69,7 @@ namespace ExamBooking.Tests
             var user = service.GetUserByUsername("user1439584");
 
             // Assert
-            Assert.AreEqual(1032495, user.UserID);
+            Assert.AreEqual("Student", user.Role);
             Assert.AreEqual("user1439584", user.Username);
 
         }
@@ -81,7 +81,7 @@ namespace ExamBooking.Tests
             var listData = new List<User>();
 
             string HashedPassword = PasswordAuthenticator.HashPassword("password");
-            listData.Add(new Student(1032495, "blahtest213923", "blah test", 23, "she/her", "description", HashedPassword, "electrical engineering"));
+            listData.Add(new Student("blahtest213923", "blah test", 23, "she/her", "description", HashedPassword, "electrical engineering"));
 
             var data = listData.AsQueryable();
 
@@ -95,7 +95,7 @@ namespace ExamBooking.Tests
             mockContext.Setup(m => m.Users).Returns(mockSet.Object);
             var service = new UserManager(mockContext.Object);
             
-            User updatedUser = new Student(1032495, "blahtest213923","blah test", 23, "she/her", "this is a new description!", HashedPassword, "electrical engineering");
+            User updatedUser = new Student("blahtest213923","blah test", 23, "she/her", "this is a new description!", HashedPassword, "electrical engineering");
             
             // Act 
             bool success =  service.UpdateUser(updatedUser);
@@ -113,7 +113,7 @@ namespace ExamBooking.Tests
             var listData = new List<User>();
 
             string HashedPassword = PasswordAuthenticator.HashPassword("delete");
-            listData.Add(new Student(4325945, "todelete", "user to delete", 56, "he/him", "delete", HashedPassword, "program"));
+            listData.Add(new Student("todelete", "user to delete", 56, "he/him", "delete", HashedPassword, "program"));
 
             var data = listData.AsQueryable();
 
